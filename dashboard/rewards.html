@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- SEO Meta -->
+    <title>Rewards - Ace Varsity JAMB | Badges, XP & Streaks</title>
+    <meta name="description" content="Track your XP points, streak, and achievement badges on Ace Varsity JAMB." />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-rewards.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">Rewards</h1>
+                    <p class="dashboard-subtitle">Earn XP by studying, keep your streak alive, and unlock badges.</p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PAGE GUIDELINE -->
+            <!-- ======================================== -->
+            <div class="page-guideline reveal-up">
+                <i class="fas fa-circle-info"></i>
+                <p>
+                    You earn XP automatically for practicing, keeping your streak alive, unlocking achievements, and
+                    referring friends — there's nothing to redeem or spend it on yet, it's simply a running record of
+                    your progress and effort. Get your referral link on the
+                    <a href="/dashboard/referrals.html">Refer &amp; Earn</a> page.
+                </p>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- TOP STAT CARDS -->
+            <!-- ======================================== -->
+            <div class="rewards-stats-grid reveal-up">
+                <div class="rewards-stat-card rewards-stat-wallet">
+                    <div class="rewards-stat-icon"><i class="fas fa-wallet"></i></div>
+                    <div>
+                        <span class="rewards-stat-number" id="walletXP">0</span>
+                        <span class="rewards-stat-label">XP Points</span>
+                    </div>
+                </div>
+                <div class="rewards-stat-card rewards-stat-streak">
+                    <div class="rewards-stat-icon"><i class="fas fa-fire"></i></div>
+                    <div>
+                        <span class="rewards-stat-number" id="rewardsStreak">0</span>
+                        <span class="rewards-stat-label">Day Streak</span>
+                    </div>
+                </div>
+                <div class="rewards-stat-card rewards-stat-referrals">
+                    <div class="rewards-stat-icon"><i class="fas fa-user-group"></i></div>
+                    <div>
+                        <span class="rewards-stat-number" id="rewardsReferrals">0</span>
+                        <span class="rewards-stat-label">Friends Referred</span>
+                    </div>
+                </div>
+                <div class="rewards-stat-card rewards-stat-badges">
+                    <div class="rewards-stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div>
+                        <span class="rewards-stat-number" id="rewardsBadgeCount">0/72</span>
+                        <span class="rewards-stat-label">Badges Unlocked</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RECENT XP ACTIVITY -->
+            <!-- ======================================== -->
+            <div class="rewards-section reveal-up">
+                <h2><i class="fas fa-receipt"></i> Recent XP Activity</h2>
+                <div id="xpActivityList" class="xp-activity-list">
+                    <p class="rewards-empty-note">Loading…</p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- REFERRAL MILESTONES -->
+            <!-- ======================================== -->
+            <div class="rewards-section reveal-up" id="milestones">
+                <div class="rewards-section-header-row">
+                    <h2><i class="fas fa-gift"></i> Referral Milestones</h2>
+                    <a href="/dashboard/referrals.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-share-nodes"></i> Get My Referral Link
+                    </a>
+                </div>
+                <p class="rewards-section-note">Invite friends using your referral link — each milestone below unlocks automatically as your referral count grows.</p>
+                <div class="milestones-grid" id="milestonesGrid">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- BADGES -->
+            <!-- ======================================== -->
+            <div class="rewards-section reveal-up">
+                <div class="rewards-section-header-row">
+                    <h2><i class="fas fa-award"></i> Achievements</h2>
+                    <div class="badges-filter" id="badgesFilter">
+                        <button class="badges-filter-btn active" data-filter="all">All</button>
+                        <button class="badges-filter-btn" data-filter="unlocked">Unlocked</button>
+                        <button class="badges-filter-btn" data-filter="locked">Locked</button>
+                    </div>
+                </div>
+                <div class="badges-grid" id="badgesGrid">
+                    <p class="rewards-empty-note">Loading badges…</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/dashboard-rewards.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

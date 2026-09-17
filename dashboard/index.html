@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Dashboard - Ace Varsity JAMB | Your Learning Progress</title>
+    <meta name="description" content="Track your JAMB practice progress, view your performance analytics, and manage your learning journey on Ace Varsity JAMB." />
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/reviews.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- ======================================== -->
+            <!-- DASHBOARD HEADER -->
+            <!-- ======================================== -->
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title"><span id="dashboardGreeting">Welcome back,</span> <span id="userDisplayName">Student</span>!</h1>
+                    <p class="dashboard-subtitle">Welcome back — here's your learning progress.</p>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="btn btn-primary btn-sm" id="startPracticeBtn">
+                        <i class="fas fa-play"></i> Start Practice
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- JAMB COUNTDOWN + MOTIVATION -->
+            <!-- ======================================== -->
+            <div class="dashboard-countdown-card reveal-up">
+                <div class="dashboard-countdown-icon">
+                    <i class="fas fa-calendar-days"></i>
+                </div>
+                <div class="dashboard-countdown-content">
+                    <span class="dashboard-countdown-months" id="examCountdown">Loading countdown…</span>
+                    <span class="dashboard-countdown-motivation" id="examMotivation"></span>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- TODAY'S CHALLENGE -->
+            <!-- ======================================== -->
+            <div class="daily-challenge-card reveal-up" id="dailyChallengeCard">
+                <div class="daily-challenge-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="daily-challenge-content">
+                    <p class="daily-challenge-label">Today's Challenge</p>
+                    <p class="daily-challenge-text" id="dailyChallengeText">Loading…</p>
+                </div>
+                <div class="daily-challenge-status-area">
+                    <span class="daily-challenge-xp" id="dailyChallengeXP"></span>
+                    <span class="daily-challenge-status" id="dailyChallengeStatus"><i class="fas fa-circle-notch"></i> In progress</span>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- REFER & EARN CTA -->
+            <!-- ======================================== -->
+            <a href="/dashboard/referrals.html" class="dashboard-refer-cta reveal-up">
+                <span class="dashboard-refer-cta-icon"><i class="fas fa-share-nodes"></i></span>
+                <span class="dashboard-refer-cta-text">
+                    <strong>Invite friends, earn XP & badges</strong>
+                    <span>Get your referral link and share it in seconds.</span>
+                </span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <!-- ======================================== -->
+            <!-- STATS CARDS -->
+            <!-- ======================================== -->
+            <div class="stats-grid reveal-stagger">
+                <div class="stat-card stat-card-total reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="totalPractices">0</span>
+                        <span class="stat-card-label">Total Practices</span>
+                    </div>
+                    <span class="stat-card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> 12%
+                    </span>
+                </div>
+                
+                <div class="stat-card stat-card-questions reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="totalQuestions">0</span>
+                        <span class="stat-card-label">Questions Answered</span>
+                    </div>
+                    <span class="stat-card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> 8%
+                    </span>
+                </div>
+                
+                <div class="stat-card stat-card-score reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-percent"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="averageScore">0%</span>
+                        <span class="stat-card-label">Average Score</span>
+                    </div>
+                    <span class="stat-card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> 5%
+                    </span>
+                </div>
+                
+                <div class="stat-card stat-card-streak reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="streakDays">0</span>
+                        <span class="stat-card-label">Day Streak</span>
+                    </div>
+                    <span class="stat-card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> 3%
+                    </span>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PERFORMANCE CHART -->
+            <!-- ======================================== -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div class="dashboard-card-header-left">
+                        <h3 class="dashboard-card-title">Performance Overview</h3>
+                        <p class="dashboard-card-subtitle">Your weekly progress across all subjects</p>
+                    </div>
+                    <div class="dashboard-card-header-right">
+                        <select class="chart-filter" id="chartFilter" aria-label="Chart time period">
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dashboard-card-body">
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RECENT ACTIVITY & SUBJECT PROGRESS -->
+            <!-- ======================================== -->
+            <div class="dashboard-grid-2">
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-header-left">
+                            <h3 class="dashboard-card-title">Recent Activity</h3>
+                            <p class="dashboard-card-subtitle">Your latest practice sessions</p>
+                        </div>
+                        <a href="/dashboard/practice.html" class="btn btn-sm btn-outline">View All</a>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Progress -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-header-left">
+                            <h3 class="dashboard-card-title">Subject Progress</h3>
+                            <p class="dashboard-card-subtitle">Your performance by subject</p>
+                        </div>
+                        <a href="/subjects/" class="btn btn-sm btn-outline">View All</a>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="subject-progress-list" id="subjectProgressList">
+                            <!-- Subject progress items will be rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- QUICK ACTIONS -->
+            <!-- ======================================== -->
+            <div class="quick-actions">
+                <h3 class="quick-actions-title">Quick Actions</h3>
+                <div class="quick-actions-grid reveal-stagger">
+                    <a href="/practice/configure.html?difficulty=easy" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-seedling"></i>
+                        <span>Easy Practice</span>
+                    </a>
+                    <a href="/practice/configure.html?difficulty=moderate" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Moderate Practice</span>
+                    </a>
+                    <a href="/practice/configure.html?difficulty=advanced" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-rocket"></i>
+                        <span>Advanced Practice</span>
+                    </a>
+                    <a href="/subjects/" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-book"></i>
+                        <span>Browse Subjects</span>
+                    </a>
+                    <a href="/syllabus/" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-list-check"></i>
+                        <span>View Syllabus</span>
+                    </a>
+                    <a href="/materials/" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Study Materials</span>
+                    </a>
+                    <a href="/materials/novels.html" class="quick-action-card reveal-up hover-lift">
+                        <i class="fas fa-book-open"></i>
+                        <span>JAMB Novels</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="review-form-card reveal-up" id="dashboardReviewForm" style="margin-top: 1.5rem;">
+                <h3><i class="fas fa-star" aria-hidden="true" style="color: #F59E0B;"></i> Rate Your Experience</h3>
+                <p class="review-form-hint">Your feedback helps other students and helps us improve.</p>
+                <form>
+                    <div class="star-rating-input" role="radiogroup" aria-label="Star rating"></div>
+                    <textarea placeholder="What do you think of Ace Varsity JAMB? (optional)" maxlength="500" aria-label="Your review (optional)"></textarea>
+                    <div class="review-form-actions">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Review
+                        </button>
+                        <span class="review-form-status"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Chart.js for Performance Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/reviews.js"></script>
+    <script src="/js/pages/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.AceReviews) window.AceReviews.initReviewForm('dashboardReviewForm');
+        });
+    </script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "name": "Ace Varsity JAMB - Prepare Smart. Score Higher.",
+  "short_name": "Ace Varsity JAMB",
+  "description": "Ace Varsity JAMB helps Nigerian students prepare for JAMB with CBT-style practice questions, a full syllabus, study materials, progress tracking, and a WhatsApp community.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "theme_color": "#1E3A8A",
+  "background_color": "#ffffff",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/assets/images/favicon/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/favicon/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/favicon/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/favicon/maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Practice",
+      "short_name": "Practice",
+      "description": "Jump straight into a JAMB practice session",
+      "url": "/practice/configure.html?source=pwa_shortcut",
+      "icons": [{ "src": "/assets/images/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your progress and results",
+      "url": "/dashboard/?source=pwa_shortcut",
+      "icons": [{ "src": "/assets/images/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Subjects",
+      "short_name": "Subjects",
+      "description": "Browse all JAMB subjects",
+      "url": "/subjects/?source=pwa_shortcut",
+      "icons": [{ "src": "/assets/images/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Leaderboard",
+      "short_name": "Leaderboard",
+      "description": "See top performers",
+      "url": "/leaderboard/?source=pwa_shortcut",
+      "icons": [{ "src": "/assets/images/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

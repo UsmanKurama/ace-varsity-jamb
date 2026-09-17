@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Private / logged-in-only areas — no value to search engines
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /practice/configure.html
+Disallow: /practice/session.html
+Disallow: /practice/result.html
+Disallow: /practice/instructions.html
+Disallow: /practice/quick-start.html
+
+Sitemap: https://jamb.acevarsity.com.ng/sitemap.xml

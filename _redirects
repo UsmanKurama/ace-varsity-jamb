@@ -1,0 +1,9 @@
+# Pretty public-profile URLs (Netlify). If this site isn't hosted on
+# Netlify, this file is simply ignored — js/pages/public-profile.js also
+# reads the username from ?u= directly, so /u/index.html?u=username
+# always works regardless of host.
+/u/:username  /u/index.html?u=:username  200
+
+# Short referral links (Netlify). Same fallback note as above — /r/index.html
+# also reads ?ref= directly.
+/r/:username  /r/index.html?ref=:username  200

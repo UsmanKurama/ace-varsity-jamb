@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/u/:username", "destination": "/u/index.html?u=:username" },
+    { "source": "/r/:username", "destination": "/r/index.html?ref=:username" }
+  ]
+}

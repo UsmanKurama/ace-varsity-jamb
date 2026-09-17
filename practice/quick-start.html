@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <title>Starting Your Practice - Ace Varsity JAMB</title>
+    <meta name="description" content="Your JAMB practice session is being prepared. Get ready to start answering questions." />
+    <meta name="robots" content="noindex" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <style>
+        .quick-start-screen {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-6, 2rem) var(--space-4, 1rem);
+        }
+        .quick-start-card {
+            text-align: center;
+            max-width: 420px;
+        }
+        .quick-start-spinner {
+            font-size: 2.5rem;
+            color: var(--primary-blue, #1E3A8A);
+            margin-bottom: 1.25rem;
+        }
+        .quick-start-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary, #1E293B);
+        }
+        [data-theme="dark"] .quick-start-title {
+            color: #E2E8F0;
+        }
+        .quick-start-subtitle {
+            color: var(--text-secondary, #64748B);
+            margin-bottom: 1.5rem;
+        }
+        .quick-start-error {
+            display: none;
+            color: #DC2626;
+            background: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(220, 38, 38, 0.25);
+            border-radius: var(--radius-md, 10px);
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <section class="quick-start-screen">
+            <div class="quick-start-card">
+                <div id="quickStartLoading">
+                    <div class="quick-start-spinner"><i class="fas fa-circle-notch fa-spin"></i></div>
+                    <h1 class="quick-start-title" id="quickStartTitle">Preparing your exam&hellip;</h1>
+                    <p class="quick-start-subtitle">Hang tight, we're setting up your practice session.</p>
+                </div>
+                <div id="quickStartError" class="quick-start-error"></div>
+                <div id="quickStartActions" style="display:none;">
+                    <a href="/practice/configure.html" class="btn btn-primary">
+                        <i class="fas fa-sliders"></i> Go to Full Setup
+                    </a>
+                    <a href="/subjects/" class="btn btn-outline" style="margin-left: 0.5rem;">
+                        <i class="fas fa-arrow-left"></i> Back to Subjects
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/quick-start.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

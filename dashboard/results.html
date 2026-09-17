@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Results - Ace Varsity JAMB | Your Performance Analytics</title>
+    <meta name="description" content="View detailed results and performance analytics for your JAMB practice sessions on Ace Varsity JAMB." />
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-results.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- ======================================== -->
+            <!-- DASHBOARD HEADER -->
+            <!-- ======================================== -->
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">Results</h1>
+                    <p class="dashboard-subtitle">View detailed performance analytics for all your practice sessions.</p>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="btn btn-primary btn-sm" id="exportResults">
+                        <i class="fas fa-download"></i> Export Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- OVERALL PERFORMANCE -->
+            <!-- ======================================== -->
+            <div class="performance-card reveal-up">
+                <div class="performance-header">
+                    <h3 class="performance-title">Overall Performance</h3>
+                    <span class="performance-period" id="performancePeriod">All Time</span>
+                </div>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <div class="performance-circle" id="overallCircle">
+                            <svg viewBox="0 0 120 120">
+                                <circle class="circle-bg" cx="60" cy="60" r="52" />
+                                <circle class="circle-progress" cx="60" cy="60" r="52" id="overallRing" />
+                            </svg>
+                            <div class="circle-text">
+                                <span class="circle-number" id="overallScore">0%</span>
+                                <span class="circle-label">Average Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="performance-stats">
+                        <div class="perf-stat">
+                            <span class="perf-stat-number" id="totalSessions">0</span>
+                            <span class="perf-stat-label">Total Sessions</span>
+                        </div>
+                        <div class="perf-stat">
+                            <span class="perf-stat-number" id="totalQuestionsAnswered">0</span>
+                            <span class="perf-stat-label">Questions Answered</span>
+                        </div>
+                        <div class="perf-stat">
+                            <span class="perf-stat-number" id="correctPercentage">0%</span>
+                            <span class="perf-stat-label">Accuracy Rate</span>
+                        </div>
+                        <div class="perf-stat">
+                            <span class="perf-stat-number" id="bestScoreResult">0%</span>
+                            <span class="perf-stat-label">Best Score</span>
+                        </div>
+                        <div class="perf-stat">
+                            <span class="perf-stat-number" id="streakDays">0</span>
+                            <span class="perf-stat-label">Day Streak</span>
+                        </div>
+                        <div class="perf-stat">
+                            <span class="perf-stat-number" id="totalTimeSpent">0h 0m</span>
+                            <span class="perf-stat-label">Time Spent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PERFORMANCE CHART -->
+            <!-- ======================================== -->
+            <div class="chart-card reveal-up">
+                <div class="chart-header">
+                    <h3 class="chart-title">Performance Trend</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-period="week">Week</button>
+                        <button class="chart-btn" data-period="month">Month</button>
+                        <button class="chart-btn" data-period="all">All</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SUBJECT PERFORMANCE -->
+            <!-- ======================================== -->
+            <div class="subject-performance reveal-up">
+                <h3 class="subject-perf-title">Subject Performance</h3>
+                <div class="subject-perf-grid" id="subjectPerfGrid">
+                    <!-- Subject performance items will be rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- LEVEL PERFORMANCE -->
+            <!-- ======================================== -->
+            <div class="level-performance reveal-up">
+                <h3 class="level-perf-title">Level Performance</h3>
+                <div class="level-perf-grid" id="levelPerfGrid">
+                    <!-- Level performance items will be rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RECENT RESULTS TABLE -->
+            <!-- ======================================== -->
+            <div class="results-card reveal-up">
+                <div class="results-card-header">
+                    <h3 class="results-title">Recent Results</h3>
+                    <a href="/dashboard/practice.html" class="btn btn-sm btn-outline">View All</a>
+                </div>
+                <div class="results-table-wrapper">
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Level</th>
+                                <th>Score</th>
+                                <th>Questions</th>
+                                <th>Correct</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <!-- Rows will be rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Chart.js for Performance Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/dashboard-results.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

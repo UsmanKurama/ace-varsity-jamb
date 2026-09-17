@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Profile - Ace Varsity JAMB | Your Account Settings</title>
+    <meta name="description" content="Manage your Ace Varsity JAMB profile, update personal information, and customize your learning preferences." />
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-profile.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- ======================================== -->
+            <!-- DASHBOARD HEADER -->
+            <!-- ======================================== -->
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">Profile</h1>
+                    <p class="dashboard-subtitle">Manage your account information and preferences.</p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PAGE GUIDELINE -->
+            <!-- ======================================== -->
+            <div class="page-guideline reveal-up">
+                <i class="fas fa-circle-info"></i>
+                <p>
+                    Your username and bio appear on your public profile and are visible to other students who
+                    view your achievements or follow you. Your username also becomes your referral link
+                    (<code>acevarsity.com.ng/u/yourusername</code>), so choose one you're comfortable sharing.
+                    Usernames can be changed once every 30 days; your bio, once every 7 days.
+                </p>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PROFILE CARD -->
+            <!-- ======================================== -->
+            <div class="profile-card reveal-up">
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <img id="avatarImage" alt="Profile photo" width="100" height="100" hidden />
+                        <span id="avatarInitials">JD</span>
+                    </div>
+                    <button class="btn btn-outline btn-sm" id="changeAvatar">
+                        <i class="fas fa-camera"></i> Change Photo
+                    </button>
+                    <input type="file" id="avatarFileInput" accept="image/png,image/jpeg,image/jpg,image/webp" aria-label="Upload profile photo" hidden />
+                </div>
+                <div class="profile-info">
+                    <h2 class="profile-name" id="profileName"><span class="skeleton" style="display:inline-block;width:140px;height:1.2em;"></span></h2>
+                    <p class="profile-username" id="profileUsernameDisplay" hidden>
+                        @<span id="profileUsernameText"></span>
+                        <a href="#" id="viewPublicProfileLink" class="profile-public-link" target="_blank" rel="noopener">
+                            <i class="fas fa-arrow-up-right-from-square"></i> View public profile
+                        </a>
+                    </p>
+                    <p class="profile-email" id="profileEmail"><span class="skeleton" style="display:inline-block;width:180px;height:1em;"></span></p>
+                    <p class="profile-member-since"><i class="fas fa-calendar-alt"></i> Member since <span id="memberSince"><span class="skeleton" style="display:inline-block;width:80px;height:1em;"></span></span></p>
+                    <div class="profile-badges">
+                        <span class="badge badge-gray" id="premiumBadge"><i class="fas fa-circle-user"></i> Basic</span>
+                        <span class="badge badge-blue" id="verifiedBadge" hidden><i class="fas fa-check-circle"></i> Verified</span>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <span class="profile-stat-number" id="profilePractices">0</span>
+                        <span class="profile-stat-label">Practices</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat-number" id="profileStreak">0</span>
+                        <span class="profile-stat-label">Day Streak</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat-number" id="profileScore">0%</span>
+                        <span class="profile-stat-label">Average Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SETTINGS TABS -->
+            <!-- ======================================== -->
+            <div class="settings-tabs">
+                <button class="settings-tab active" data-tab="personal">Personal</button>
+                <button class="settings-tab" data-tab="security">Security</button>
+                <button class="settings-tab" data-tab="preferences">Preferences</button>
+                <button class="settings-tab" data-tab="notifications">Notifications</button>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- TAB CONTENT -->
+            <!-- ======================================== -->
+            <div class="settings-content reveal-up">
+                <!-- Personal Tab -->
+                <div class="settings-pane active" id="pane-personal">
+                    <form class="settings-form" id="personalForm">
+                        <div class="form-group">
+                            <label class="form-label" for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" value="John Doe" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="username">Username <span class="required">*</span></label>
+                            <div class="input-prefix-group">
+                                <span class="input-prefix">@</span>
+                                <input type="text" id="username" placeholder="e.g. chidi_umeh" maxlength="20" pattern="[a-zA-Z][a-zA-Z0-9_]{2,19}" autocomplete="off" />
+                                <span class="input-status" id="usernameStatus" aria-live="polite"></span>
+                            </div>
+                            <p class="form-hint" id="usernameHint">3-20 characters: letters, numbers, and underscores. This becomes your referral link.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="emailAddress">Email Address <span class="required">*</span></label>
+                            <input type="email" id="emailAddress" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" value="+234 800 000 0000" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="parentContact">Parent/Guardian Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="parentContact" placeholder="e.g. 08012345678" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="jambYear">JAMB Year</label>
+                            <select id="jambYear">
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="schoolName">School / Institution</label>
+                            <input type="text" id="schoolName" placeholder="Enter your school name" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bio">Bio</label>
+                            <textarea id="bio" rows="3" maxlength="280" placeholder="Tell other students a bit about yourself..."></textarea>
+                            <p class="form-hint" id="bioHint">Shown on your public profile. Max 280 characters.</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="settings-pane" id="pane-security">
+                    <form class="settings-form" id="securityForm">
+                        <div class="form-group">
+                            <label class="form-label" for="currentPassword">Current Password <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="password" id="currentPassword" placeholder="Enter current password" required />
+                                <button type="button" class="password-toggle" data-target="currentPassword" aria-label="Show password">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="newPassword">New Password <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="password" id="newPassword" placeholder="Enter new password" required />
+                                <button type="button" class="password-toggle" data-target="newPassword" aria-label="Show password">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="password-requirements" id="passwordRequirements">
+                                <span class="req-item" data-rule="length">
+                                    <i class="fas fa-circle"></i> At least 8 characters
+                                </span>
+                                <span class="req-item" data-rule="uppercase">
+                                    <i class="fas fa-circle"></i> One uppercase letter
+                                </span>
+                                <span class="req-item" data-rule="lowercase">
+                                    <i class="fas fa-circle"></i> One lowercase letter
+                                </span>
+                                <span class="req-item" data-rule="number">
+                                    <i class="fas fa-circle"></i> One number
+                                </span>
+                                <span class="req-item" data-rule="special">
+                                    <i class="fas fa-circle"></i> One special character
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="password" id="confirmPassword" placeholder="Confirm new password" required />
+                                <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Show password">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="logoutDevices" />
+                                <label for="logoutDevices">Logout from all other devices</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-shield-alt"></i> Update Password
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="settings-pane" id="pane-preferences">
+                    <form class="settings-form" id="preferencesForm">
+                        <div class="form-group">
+                            <label class="form-label">Preferred Practice Level</label>
+                            <div class="radio-group">
+                                <input type="radio" id="prefEasy" name="prefLevel" value="easy" />
+                                <label for="prefEasy">Easy</label>
+                            </div>
+                            <div class="radio-group">
+                                <input type="radio" id="prefModerate" name="prefLevel" value="moderate" checked />
+                                <label for="prefModerate">Moderate</label>
+                            </div>
+                            <div class="radio-group">
+                                <input type="radio" id="prefAdvanced" name="prefLevel" value="advanced" />
+                                <label for="prefAdvanced">Advanced</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="prefSubjects">Preferred Subjects</label>
+                            <select id="prefSubjects" multiple>
+                                <option value="english" selected>Use of English</option>
+                                <option value="mathematics" selected>Mathematics</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="biology" selected>Biology</option>
+                                <option value="economics">Economics</option>
+                                <option value="government">Government</option>
+                            </select>
+                            <p class="form-help">Hold Ctrl (Cmd on Mac) to select multiple subjects</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Study Reminders</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="reminderDaily" checked />
+                                <label for="reminderDaily">Daily practice reminder</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="reminderWeekly" />
+                                <label for="reminderWeekly">Weekly progress report</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Preferences
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="settings-pane" id="pane-notifications">
+                    <form class="settings-form" id="notificationsForm">
+                        <div class="form-group">
+                            <label class="form-label">Email Notifications</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notifPracticeReminder" checked />
+                                <label for="notifPracticeReminder">Practice reminders</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notifResults" checked />
+                                <label for="notifResults">Results and performance updates</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notifCommunity" />
+                                <label for="notifCommunity">Community announcements</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notifPromotions" />
+                                <label for="notifPromotions">Promotions and offers</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Push Notifications</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pushPractice" checked />
+                                <label for="pushPractice">Practice reminders</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pushStreak" checked />
+                                <label for="pushStreak">Streak updates</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pushAchievements" checked />
+                                <label for="pushAchievements">Achievement unlocked</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Notification Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- DANGER ZONE -->
+            <!-- ======================================== -->
+            <div class="danger-zone">
+                <h3 class="danger-title"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                <div class="danger-actions">
+                    <div class="danger-item">
+                        <div class="danger-info">
+                            <h4>Reset All Progress</h4>
+                            <p>Clear your practice history, scores, and streak. Your account and profile stay intact.</p>
+                        </div>
+                        <button class="btn btn-danger" id="resetProgress">
+                            <i class="fas fa-rotate-left"></i> Reset Progress
+                        </button>
+                    </div>
+                    <div class="danger-item">
+                        <div class="danger-info">
+                            <h4>Delete Account</h4>
+                            <p>Deactivates your account — you'll be signed out immediately and won't be able to log back in with these details. Your data is kept, not deleted.</p>
+                        </div>
+                        <button class="btn btn-danger" id="deleteAccount">
+                            <i class="fas fa-trash"></i> Delete Account
+                        </button>
+                    </div>
+                    <div class="danger-item">
+                        <div class="danger-info">
+                            <h4>Export Data</h4>
+                            <p>Download all your personal data and practice history.</p>
+                        </div>
+                        <button class="btn btn-outline" id="exportData">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- UPGRADE TO PREMIUM -->
+            <!-- ======================================== -->
+            <div class="profile-upgrade-banner reveal-up" id="upgradeBanner">
+                <div class="profile-upgrade-text">
+                    <h3><i class="fas fa-crown"></i> Go Premium</h3>
+                    <p>Unlock full access to every subject, unlimited mock exams, and more.</p>
+                </div>
+                <a href="/pricing.html" class="btn btn-primary btn-lg" id="upgradeToPremiumBtn">
+                    Upgrade to Premium <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/dashboard-profile.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

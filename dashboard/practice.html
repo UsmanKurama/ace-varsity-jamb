@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Practice History - Ace Varsity JAMB | Your Progress</title>
+    <meta name="description" content="View your JAMB practice history, track your progress, and analyze your performance across all subjects and practice levels." />
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-practice.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- ======================================== -->
+            <!-- DASHBOARD HEADER -->
+            <!-- ======================================== -->
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">Practice History</h1>
+                    <p class="dashboard-subtitle">Track your JAMB practice sessions and monitor your progress over time.</p>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="btn btn-primary btn-sm" id="startPracticeBtn">
+                        <i class="fas fa-play"></i> New Practice
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- STATS CARDS -->
+            <!-- ======================================== -->
+            <div class="stats-grid reveal-stagger">
+                <div class="stat-card stat-card-total reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="totalPractices">0</span>
+                        <span class="stat-card-label">Total Practices</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card stat-card-questions reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="totalQuestions">0</span>
+                        <span class="stat-card-label">Questions Answered</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card stat-card-score reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-percent"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="averageScore">0%</span>
+                        <span class="stat-card-label">Average Score</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card stat-card-best reveal-up hover-lift">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-number" id="bestScore">0%</span>
+                        <span class="stat-card-label">Best Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- FILTERS -->
+            <!-- ======================================== -->
+            <div class="filters-section">
+                <div class="filters-wrapper">
+                    <div class="filter-group">
+                        <select id="levelFilter" class="filter-select" aria-label="Filter by difficulty level">
+                            <option value="all">All Levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="subjectFilter" class="filter-select" aria-label="Filter by subject">
+                            <option value="all">All Subjects</option>
+                            <option value="english">Use of English</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="biology">Biology</option>
+                            <option value="agricultural-science">Agricultural Science</option>
+                            <option value="economics">Economics</option>
+                            <option value="government">Government</option>
+                            <option value="geography">Geography</option>
+                            <option value="commerce">Commerce</option>
+                            <option value="accounts">Principles of Accounts</option>
+                            <option value="crs">Christian Religious Studies (CRS)</option>
+                            <option value="irs">Islamic Studies (IRS)</option>
+                            <option value="history">History</option>
+                            <option value="literature-in-english">Literature in English</option>
+                            <option value="ict">Computer Studies / ICT</option>
+                            <option value="yoruba">Yoruba</option>
+                            <option value="igbo">Igbo</option>
+                            <option value="hausa">Hausa</option>
+                            <option value="french">French</option>
+                            <option value="arabic">Arabic</option>
+                            <option value="music">Music</option>
+                            <option value="fine-arts">Art (Fine Arts)</option>
+                            <option value="home-economics">Home Economics</option>
+                            <option value="phe">Physical and Health Education (PHE)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="periodFilter" class="filter-select" aria-label="Filter by time period">
+                            <option value="all">All Time</option>
+                            <option value="month">This Month</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-outline" id="clearFilters">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PRACTICE HISTORY TABLE -->
+            <!-- ======================================== -->
+            <div class="history-card">
+                <div class="history-card-header">
+                    <h3 class="history-title">Practice Sessions</h3>
+                    <span class="history-count" id="sessionCount">0 sessions</span>
+                </div>
+                <div class="history-table-wrapper">
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Level</th>
+                                <th>Score</th>
+                                <th>Questions</th>
+                                <th>Correct</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- Rows will be rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Results -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-history"></i>
+                    <h3>No practice sessions yet</h3>
+                    <p>Start practicing to build your history and track your progress.</p>
+                    <button class="btn btn-primary" id="startPracticeEmpty">
+                        <i class="fas fa-play"></i> Start Practice
+                    </button>
+                </div>
+
+                <!-- Pagination -->
+                <div class="history-pagination" id="pagination">
+                    <!-- Pagination will be rendered by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/dashboard-practice.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

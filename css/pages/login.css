@@ -1,0 +1,578 @@
+/* ======================================== */
+/* LOGIN PAGE - Ace JAMB */
+/* Extends main-style.css & components.css */
+/* ======================================== */
+
+/* ======================================== */
+/* AUTH LAYOUT */
+/* ======================================== */
+.auth-main {
+    min-height: calc(100vh - var(--navbar-height-desktop) - 300px);
+    display: flex;
+    align-items: center;
+    padding: var(--space-8) 0;
+    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+}
+
+[data-theme="dark"] .auth-main {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark) 100%);
+}
+
+@media (max-width: 768px) {
+    .auth-main {
+        min-height: calc(100vh - var(--navbar-height-mobile) - 200px);
+        padding: var(--space-6) 0;
+    }
+}
+
+.auth-wrapper {
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ======================================== */
+/* AUTH CARD */
+/* ======================================== */
+.auth-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-10);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .auth-card {
+    background: var(--bg-dark);
+    border-color: var(--border-light);
+}
+
+/* ======================================== */
+/* AUTH BRAND */
+/* ======================================== */
+.auth-brand {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.auth-logo h2 {
+    font-size: var(--text-2xl);
+    margin: 0;
+    font-family: var(--font-heading);
+}
+
+/* Brand wordmark: ACE (navy) / VARSITY (gold) / JAMB (green) */
+.auth-logo .logo-ace {
+    color: var(--primary-blue);
+}
+
+.auth-logo .logo-varsity {
+    color: var(--primary-gold);
+}
+
+.auth-logo .logo-jamb {
+    color: var(--success-green);
+}
+
+[data-theme="dark"] .auth-logo .logo-ace {
+    color: #FFFFFF;
+}
+
+.auth-tagline {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: var(--space-1) 0 0 0;
+}
+
+/* ======================================== */
+/* AUTH HEADER */
+/* ======================================== */
+.auth-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.auth-title {
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.auth-subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ======================================== */
+/* AUTH FORM */
+/* ======================================== */
+.auth-form .form-group {
+    margin-bottom: var(--space-5);
+}
+
+.auth-form .form-label {
+    display: block;
+    font-weight: var(--font-semibold);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+    color: var(--text-primary);
+}
+
+.auth-form .required {
+    color: var(--error-red);
+    margin-left: var(--space-1);
+}
+
+.auth-form .input-wrapper {
+    position: relative;
+}
+
+.auth-form .input-icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: var(--text-base);
+    pointer-events: none;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 0.625rem 0.875rem 0.625rem 2.75rem;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    background: var(--bg-white);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    outline: none;
+    min-height: 48px;
+}
+
+[data-theme="dark"] .auth-form input {
+    background: var(--bg-dark);
+    border-color: var(--border-light);
+}
+
+.auth-form input:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.auth-form input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.auth-form .form-error {
+    font-size: var(--text-xs);
+    color: var(--error-red);
+    margin-top: var(--space-2);
+    display: none;
+}
+
+.auth-form .form-group.error .form-error {
+    display: block;
+}
+
+.auth-form .form-group.error input {
+    border-color: var(--error-red);
+}
+
+.auth-form .form-group.error .input-icon {
+    color: var(--error-red);
+}
+
+/* ======================================== */
+/* PASSWORD TOGGLE */
+/* ======================================== */
+.password-toggle {
+    position: absolute;
+    right: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: var(--space-1);
+    min-height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast);
+}
+
+.password-toggle:hover {
+    color: var(--text-primary);
+}
+
+.password-label-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot-password-link {
+    font-size: var(--text-sm);
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: var(--font-medium);
+    transition: color var(--transition-fast);
+}
+
+.forgot-password-link:hover {
+    color: var(--primary-gold);
+}
+
+[data-theme="dark"] .forgot-password-link {
+    color: var(--primary-gold-light);
+}
+
+[data-theme="dark"] .forgot-password-link:hover {
+    color: var(--primary-gold);
+}
+
+/* ======================================== */
+/* REMEMBER ME */
+/* ======================================== */
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+}
+
+.remember-me .checkbox-group input[type="checkbox"] {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--primary-gold);
+    cursor: pointer;
+    flex-shrink: 0;
+    min-height: auto;
+    min-width: auto;
+    padding: 0;
+}
+
+.remember-me .checkbox-group label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* ======================================== */
+/* FORM STATUS */
+/* ======================================== */
+.auth-form .form-status {
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    display: none;
+    font-size: var(--text-sm);
+}
+
+.auth-form .form-status.success {
+    display: block;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-dark);
+    border: 1px solid var(--success-green);
+}
+
+.auth-form .form-status.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--error-dark);
+    border: 1px solid var(--error-red);
+}
+
+.auth-form .btn-block {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+}
+
+/* ======================================== */
+/* AUTH DIVIDER */
+/* ======================================== */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: var(--space-6) 0;
+    gap: var(--space-4);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-light);
+}
+
+.auth-divider span {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ======================================== */
+/* SOCIAL LOGIN */
+/* ======================================== */
+.social-login {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-light);
+    background: var(--bg-white);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    min-height: 48px;
+}
+
+[data-theme="dark"] .social-btn {
+    background: var(--bg-dark);
+    border-color: var(--border-light);
+    color: var(--text-muted);
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.social-google:hover {
+    border-color: #EA4335;
+    color: #EA4335;
+}
+
+.social-facebook:hover {
+    border-color: #1877F2;
+    color: #1877F2;
+}
+
+.social-btn i {
+    font-size: 1.1rem;
+}
+
+.social-google i {
+    color: #EA4335;
+}
+
+.social-facebook i {
+    color: #1877F2;
+}
+
+.social-btn span {
+    font-size: var(--text-sm);
+}
+
+/* ======================================== */
+/* AUTH FOOTER */
+/* ======================================== */
+.auth-footer {
+    text-align: center;
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] .auth-footer {
+    border-top-color: var(--border-light);
+}
+
+.auth-footer p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.auth-footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: var(--font-semibold);
+    transition: color var(--transition-fast);
+}
+
+.auth-footer a:hover {
+    color: var(--primary-gold);
+}
+
+[data-theme="dark"] .auth-footer a {
+    color: var(--primary-gold-light);
+}
+
+[data-theme="dark"] .auth-footer a:hover {
+    color: var(--primary-gold);
+}
+
+/* ======================================== */
+/* LOADING STATE */
+/* ======================================== */
+.auth-form .btn.loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.auth-form .btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--primary-blue);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ======================================== */
+/* RESPONSIVE BREAKPOINTS */
+/* ======================================== */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: var(--space-6);
+        border-radius: var(--radius-md);
+    }
+
+    .auth-title {
+        font-size: var(--text-xl);
+    }
+
+    .auth-logo h2 {
+        font-size: var(--text-xl);
+    }
+
+    .social-login {
+        flex-direction: column;
+    }
+
+    .social-btn {
+        padding: 0.5rem 0.75rem;
+        min-height: 44px;
+    }
+
+    .auth-form input {
+        font-size: var(--text-sm);
+        min-height: 44px;
+        padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+    }
+
+    .auth-form .input-icon {
+        font-size: var(--text-sm);
+        left: 0.75rem;
+    }
+
+    .password-toggle {
+        right: 0.75rem;
+        min-height: 32px;
+        min-width: 32px;
+    }
+
+    .auth-form .btn-block {
+        min-height: 44px;
+        font-size: var(--text-sm);
+    }
+
+    .password-label-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+    }
+
+    .forgot-password-link {
+        font-size: var(--text-xs);
+    }
+
+    .auth-divider {
+        margin: var(--space-4) 0;
+    }
+}
+
+/* ======================================== */
+/* REDUCED MOTION */
+/* ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    .social-btn:hover {
+        transform: none;
+    }
+}
+
+/* ======================================== */
+/* PRINT STYLES */
+/* ======================================== */
+@media print {
+    .auth-main {
+        min-height: auto;
+        padding: 2rem 0;
+        background: white !important;
+    }
+
+    .auth-card {
+        border: 1px solid #ccc;
+        box-shadow: none !important;
+        padding: 2rem;
+    }
+
+    .social-login,
+    .auth-divider,
+    .auth-footer {
+        display: none;
+    }
+}
+/* Status icons (replacing emoji prefixes previously baked into the message text) */
+.auth-form .form-status {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+}
+.auth-form .form-status.success,
+.auth-form .form-status.error,
+.auth-form .form-status.info {
+    display: flex;
+}
+.auth-form .form-status::before {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    flex-shrink: 0;
+}
+.auth-form .form-status.success::before {
+    content: '\f058'; /* fa-circle-check */
+    color: var(--success-green);
+}
+.auth-form .form-status.error::before {
+    content: '\f06a'; /* fa-circle-exclamation */
+    color: var(--error-red);
+}
+.auth-form .form-status.info::before {
+    content: '\f05a'; /* fa-circle-info */
+    color: var(--primary-blue);
+}

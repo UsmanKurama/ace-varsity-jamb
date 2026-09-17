@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Results - Ace Varsity JAMB | Practice Results</title>
+    <meta name="description" content="View your practice exam results on Ace Varsity JAMB. See your score, performance breakdown, and areas for improvement." />
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/result.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main>
+        <!-- ======================================== -->
+        <!-- RESULT HEADER -->
+        <!-- ======================================== -->
+        <section class="result-header" aria-labelledby="result-heading">
+            <div class="container">
+                <div class="result-header-content">
+                    <div class="result-breadcrumb">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="separator">/</span>
+                        <a href="/practice/">Practice</a>
+                        <span class="separator">/</span>
+                        <span class="current">Results</span>
+                    </div>
+                    <div class="result-header-text">
+                        <h1 id="result-heading">Practice Results</h1>
+                        <p class="result-subtitle">Here's how you performed in your practice session.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- SCORE SUMMARY -->
+        <!-- ======================================== -->
+        <section class="score-summary" aria-labelledby="score-heading">
+            <div class="container">
+                <div class="score-card" id="scoreCard">
+                    <div class="score-circle">
+                        <svg class="score-ring" viewBox="0 0 120 120">
+                            <circle class="score-ring-bg" cx="60" cy="60" r="52" />
+                            <circle class="score-ring-progress" cx="60" cy="60" r="52" id="scoreRing" />
+                        </svg>
+                        <div class="score-text">
+                            <span class="score-number" id="scoreNumber">0%</span>
+                            <span class="score-label">Score</span>
+                        </div>
+                    </div>
+                    <div class="score-stats">
+                        <div class="score-stat">
+                            <span class="stat-value" id="correctCount">0</span>
+                            <span class="stat-label">Correct</span>
+                        </div>
+                        <div class="score-stat">
+                            <span class="stat-value" id="incorrectCount">0</span>
+                            <span class="stat-label">Incorrect</span>
+                        </div>
+                        <div class="score-stat">
+                            <span class="stat-value" id="totalQuestions">0</span>
+                            <span class="stat-label">Total Questions</span>
+                        </div>
+                        <div class="score-stat">
+                            <span class="stat-value" id="accuracyPercentage">0%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Message -->
+                <div class="performance-message reveal-up" id="performanceMessage">
+                    <i class="fas fa-trophy" id="perfIcon"></i>
+                    <h2 id="perfTitle">Great Job!</h2>
+                    <p id="perfDescription">You performed well in this practice session. Keep up the good work!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- SUBJECT PERFORMANCE -->
+        <!-- ======================================== -->
+        <section class="subject-performance" aria-labelledby="subject-perf-heading" id="subjectPerformanceSection" hidden>
+            <div class="container">
+                <h2 id="subject-perf-heading">Subject Performance</h2>
+                <div id="subjectPerformanceGrid" class="subject-performance-grid"></div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- DETAILED BREAKDOWN -->
+        <!-- ======================================== -->
+        <section class="detailed-breakdown" aria-labelledby="breakdown-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="breakdown-heading">Detailed Breakdown</h2>
+                    <p class="section-subtitle">Review each question and see the correct answers with explanations.</p>
+                    <div class="breakdown-controls">
+                        <button class="btn btn-sm btn-outline active" id="showAll">All Questions</button>
+                        <button class="btn btn-sm btn-outline" id="showCorrect">Correct</button>
+                        <button class="btn btn-sm btn-outline" id="showIncorrect">Incorrect</button>
+                    </div>
+                </div>
+
+                <div class="questions-review" id="questionsReview">
+                    <!-- Questions will be rendered by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- ACTION BUTTONS -->
+        <!-- ======================================== -->
+        <section class="result-actions" aria-labelledby="actions-heading">
+            <div class="container">
+                <div class="actions-grid">
+                    <a href="/practice/" class="action-card">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Practice</span>
+                    </a>
+                    <a href="/practice/instructions.html" class="action-card">
+                        <i class="fas fa-redo"></i>
+                        <span>Retry Practice</span>
+                    </a>
+                    <a href="/dashboard/" class="action-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>View Dashboard</span>
+                    </a>
+                    <a href="/subjects/" class="action-card">
+                        <i class="fas fa-book"></i>
+                        <span>Browse Subjects</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- SHARE SECTION -->
+        <!-- ======================================== -->
+        <section class="share-section" aria-labelledby="share-heading">
+            <div class="container">
+                <div class="share-card">
+                    <h3 id="share-heading">Share Your Results</h3>
+                    <p>Share your practice results with friends and keep each other motivated!</p>
+                    <div class="share-buttons">
+                        <button class="share-btn share-whatsapp" id="shareWhatsApp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="share-btn share-twitter" id="shareTwitter">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </button>
+                        <button class="share-btn share-copy" id="shareCopy">
+                            <i class="fas fa-link"></i> Copy Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/result.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

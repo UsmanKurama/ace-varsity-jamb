@@ -1,0 +1,187 @@
+/* ======================================== */
+/* REVIEWS & RATINGS - Ace JAMB */
+/* ======================================== */
+
+/* ---- Star rating display (read-only) ---- */
+.star-rating-display {
+    display: inline-flex;
+    gap: 0.15rem;
+    color: #F59E0B;
+}
+
+.star-rating-display i {
+    font-size: 1rem;
+}
+
+/* ---- Star rating input (interactive) ---- */
+/* Rendered in DOM order 5,4,3,2,1 with flex-direction: row-reverse so it displays
+   1..5 left-to-right, while letting the ~ sibling selector fill "this star and
+   everything before it" on hover using only CSS. */
+.star-rating-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.35rem;
+}
+
+.star-rating-input button {
+    background: none;
+    border: none;
+    padding: 0.15rem;
+    cursor: pointer;
+    color: var(--slate-300, #CBD5E1);
+    font-size: 1.75rem;
+    line-height: 1;
+    transition: color var(--motion-fast, 150ms) var(--ease-standard, ease), transform var(--motion-fast, 150ms) var(--ease-standard, ease);
+}
+
+.star-rating-input button.filled {
+    color: #F59E0B;
+}
+
+.star-rating-input:hover button {
+    color: var(--slate-300, #CBD5E1);
+}
+
+.star-rating-input button:hover,
+.star-rating-input button:hover ~ button {
+    color: #F59E0B;
+    transform: scale(1.15);
+}
+
+/* ---- Review submission card ---- */
+.review-form-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg, 12px);
+    padding: var(--space-5, 1.5rem);
+    max-width: 560px;
+}
+
+.review-form-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.review-form-card .review-form-hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.review-form-card textarea {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid var(--border-light);
+    background: var(--bg-light);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 90px;
+}
+
+.review-form-card textarea:focus {
+    outline: 2px solid var(--primary-blue-light, #3B82F6);
+    outline-offset: 2px;
+}
+
+.review-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.review-form-status {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.review-form-status.success { color: var(--success-green); }
+.review-form-status.error { color: var(--error-red); }
+
+/* ---- Public review list / testimonials ---- */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5, 1.5rem);
+}
+
+.review-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg, 12px);
+    padding: var(--space-4, 1.25rem);
+    transition: transform var(--motion-normal, 250ms) var(--ease-standard, ease), box-shadow var(--motion-normal, 250ms) var(--ease-standard, ease);
+}
+
+.review-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.review-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.review-card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.review-card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-card-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.review-card-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.review-card-text {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.reviews-empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+}
+
+.reviews-empty-state i {
+    font-size: 2rem;
+    color: var(--primary-gold, #F59E0B);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .review-card,
+    .star-rating-input button {
+        transition: none !important;
+    }
+}

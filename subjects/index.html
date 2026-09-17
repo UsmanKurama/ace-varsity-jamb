@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>All JAMB Subjects - Ace Varsity JAMB | 25 Subjects Covered</title>
+    <meta name="description" content="Access practice questions, syllabus, and study materials for all 25 JAMB subjects. From Use of English to Yoruba, we've got you covered." />
+    <meta name="keywords" content="JAMB subjects, JAMB syllabus, JAMB practice, UTME subjects, all JAMB subjects, Ace Varsity JAMB subjects" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng/subjects/" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="All JAMB Subjects - Ace Varsity JAMB" />
+    <meta property="og:description" content="Access practice questions, syllabus, and study materials for all 25 JAMB subjects." />
+    <meta property="og:url" content="https://jamb.acevarsity.com.ng/subjects/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://jamb.acevarsity.com.ng/assets/images/og-image.jpg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="All JAMB Subjects - Ace Varsity JAMB" />
+    <meta name="twitter:description" content="Access practice questions, syllabus, and study materials for all 25 JAMB subjects." />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/subjects.css" />
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jamb.acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Subjects",
+      "item": "https://jamb.acevarsity.com.ng/subjects/"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main>
+        <!-- ======================================== -->
+        <!-- PAGE HERO -->
+        <!-- ======================================== -->
+        <section class="page-hero" aria-labelledby="page-hero-heading">
+            <div class="container">
+                <div class="page-hero-content">
+                    <div class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">Subjects</span>
+                    </div>
+                    <h1 id="page-hero-heading">All <span id="subjectsHeroCount">0</span> JAMB Subjects</h1>
+                    <p class="page-hero-subtitle">
+                        Explore all <span id="subjectsSubtitleCount">0</span> JAMB subjects with practice questions, syllabus, and study materials.
+                        Whether you're preparing for Use of English or any other subject, we've got you covered.
+                    </p>
+                    <!-- Search & Filter -->
+                    <div class="subject-search-wrapper">
+                        <div class="subject-search">
+                            <i class="fas fa-search subject-search-icon"></i>
+                            <input 
+                                type="text" 
+                                id="subjectSearch" 
+                                placeholder="Search subjects..." 
+                                aria-label="Search for subjects"
+                            />
+                        </div>
+                        <div class="subject-filter">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="science">Science</button>
+                            <button class="filter-btn" data-filter="arts">Arts</button>
+                            <button class="filter-btn" data-filter="commercial">Commercial</button>
+                            <button class="filter-btn" data-filter="languages">Languages</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- SUBJECTS GRID -->
+        <!-- ======================================== -->
+        <section class="subjects-section" aria-labelledby="subjects-heading">
+            <div class="container">
+                <div class="subjects-grid" id="subjectsGrid">
+                    <!-- Subject cards will be generated by JavaScript -->
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No subjects found</h3>
+                    <p>We couldn't find any subjects matching your search. Try adjusting your search terms.</p>
+                    <button class="btn btn-outline" id="clearSearch">Clear Search</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="subjects-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="subjectCount">26</span>
+                        <span class="stat-label">Total Subjects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-stat="questions">0</span>
+                        <span class="stat-label">Practice Questions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">JAMB Syllabus Coverage</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- CTA SECTION -->
+        <!-- ======================================== -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-card reveal-up">
+                    <div class="cta-content">
+                        <h2 id="cta-heading">Ready to Start Practicing?</h2>
+                        <p>
+                            Access practice questions, syllabus, and study materials for all <span id="subjectsCtaCount">0</span> JAMB subjects.
+                            Start your preparation today!
+                        </p>
+                        <div class="cta-actions">
+                            <a href="/practice/" class="btn btn-primary btn-lg">
+                                Start Practice <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="/syllabus/" class="btn btn-outline-light btn-lg">
+                                View Syllabus <i class="fas fa-book"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/data/subjects-data.js"></script>
+    <script src="/js/pages/subjects.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

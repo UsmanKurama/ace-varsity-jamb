@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <title>Student Profile - Ace Varsity JAMB</title>
+    <meta name="description" content="View this student's achievements, activity, and progress on Ace Varsity JAMB." />
+    <meta name="robots" content="noindex, follow" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/public-profile.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <div class="container public-profile-container">
+
+            <!-- ======================================== -->
+            <!-- PAGE GUIDELINE -->
+            <!-- ======================================== -->
+            <div class="page-guideline reveal-up">
+                <i class="fas fa-circle-info"></i>
+                <p>
+                    This is a public student profile — anyone with the link can see this student's plan status,
+                    streak, and activity, and logged-in students can follow them. Nothing private (email, phone,
+                    individual answers) is ever shown here.
+                </p>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- LOADING STATE -->
+            <!-- ======================================== -->
+            <div id="profileLoading" class="public-profile-loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading profile…
+            </div>
+
+            <!-- ======================================== -->
+            <!-- NOT FOUND STATE -->
+            <!-- ======================================== -->
+            <div id="profileNotFound" class="public-profile-not-found" hidden>
+                <i class="fas fa-user-slash"></i>
+                <h2>Profile not found</h2>
+                <p>This student doesn't exist, or hasn't set up a username yet.</p>
+                <a href="/" class="btn btn-primary">Back to Home</a>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PROFILE CONTENT -->
+            <!-- ======================================== -->
+            <div id="profileContent" class="public-profile-card reveal-up" hidden>
+                <div class="public-profile-header">
+                    <div class="public-profile-avatar" id="publicAvatar">
+                        <img id="publicAvatarImage" alt="Profile photo" hidden />
+                        <span id="publicAvatarInitials">?</span>
+                    </div>
+                    <div class="public-profile-info">
+                        <h1 id="publicName">Loading…</h1>
+                        <p class="public-profile-username" id="publicUsername"></p>
+                        <p class="public-profile-bio" id="publicBio" hidden></p>
+                        <div class="public-profile-badges">
+                            <span class="badge badge-gray" id="publicPlanBadge"><i class="fas fa-circle-user"></i> Basic</span>
+                            <span class="public-profile-joined"><i class="fas fa-calendar-alt"></i> Joined <span id="publicJoined"></span></span>
+                        </div>
+                    </div>
+                    <div class="public-profile-follow-area" id="followArea">
+                        <!-- Follow button / own-profile note / login prompt rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="public-profile-stats">
+                    <a href="#" class="public-profile-stat" id="followersStatLink">
+                        <span class="public-profile-stat-number" id="publicFollowers">0</span>
+                        <span class="public-profile-stat-label">Followers</span>
+                    </a>
+                    <a href="#" class="public-profile-stat" id="followingStatLink">
+                        <span class="public-profile-stat-number" id="publicFollowing">0</span>
+                        <span class="public-profile-stat-label">Following</span>
+                    </a>
+                    <div class="public-profile-stat">
+                        <span class="public-profile-stat-number" id="publicStreak">0</span>
+                        <span class="public-profile-stat-label">Day Streak</span>
+                    </div>
+                    <div class="public-profile-stat">
+                        <span class="public-profile-stat-number" id="publicPractices">0</span>
+                        <span class="public-profile-stat-label">Practices</span>
+                    </div>
+                    <div class="public-profile-stat">
+                        <span class="public-profile-stat-number" id="publicAvgScore">0%</span>
+                        <span class="public-profile-stat-label">Avg. Score</span>
+                    </div>
+                </div>
+
+                <div class="public-profile-section">
+                    <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                    <p class="public-profile-section-note">Achievement badges are coming soon — this section will show every badge this student has earned.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/public-profile.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

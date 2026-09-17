@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Sign Up - Ace Varsity JAMB | Create Your Free Account</title>
+    <meta name="description" content="Create your free Ace Varsity JAMB account to access practice questions, track your progress, and start preparing for JAMB today." />
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/register.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main class="auth-main">
+        <div class="container">
+            <div class="auth-wrapper">
+                <!-- ======================================== -->
+                <!-- SIGN UP CARD -->
+                <!-- ======================================== -->
+                <div class="auth-card scale-in">
+                    <!-- Brand -->
+                    <div class="auth-brand">
+                        <div class="auth-logo">
+                            <h2><span class="logo-ace">Ace</span> <span class="logo-varsity">Varsity</span> <span class="logo-jamb">JAMB</span></h2>
+                            <p class="auth-tagline">Prepare Smart. Score Higher.</p>
+                        </div>
+                    </div>
+
+                    <!-- Header -->
+                    <div class="auth-header">
+                        <h1 class="auth-title">Create Your Account</h1>
+                        <p class="auth-subtitle">Start your JAMB preparation journey today. It's free!</p>
+                    </div>
+
+                    <!-- Referral banner (shown only when arriving via ?ref=username) -->
+                    <div class="referral-banner" id="referralBanner" hidden>
+                        <i class="fas fa-user-group"></i>
+                        <span>Invited by <strong>@<span id="referralBannerUsername"></span></strong></span>
+                    </div>
+
+                    <!-- Sign Up Form -->
+                    <form class="auth-form" id="registerForm" novalidate>
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="registerName">
+                                Full Name <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                                <input 
+                                    type="text" 
+                                    id="registerName" 
+                                    placeholder="Enter your full name" 
+                                    required 
+                                    autocomplete="name"
+                                    minlength="2"
+                                />
+                            </div>
+                            <div class="form-error" id="nameError">Please enter your full name</div>
+                        </div>
+
+                        <!-- Parent/Guardian Contact -->
+                        <div class="form-group">
+                            <label class="form-label" for="registerParentContact">
+                                Parent/Guardian Phone Number <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="tel"
+                                    id="registerParentContact"
+                                    placeholder="e.g. 08012345678"
+                                    required
+                                    autocomplete="tel"
+                                    minlength="7"
+                                />
+                            </div>
+                            <div class="form-error" id="parentContactError">Please enter your parent/guardian's phone number</div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label class="form-label" for="registerEmail">
+                                Email Address <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                                <input 
+                                    type="email" 
+                                    id="registerEmail" 
+                                    placeholder="youremail@example.com" 
+                                    required 
+                                    autocomplete="email"
+                                />
+                            </div>
+                            <div class="form-error" id="emailError">Please enter a valid email address</div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label class="form-label" for="registerPassword">
+                                Password <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                                <input 
+                                    type="password" 
+                                    id="registerPassword" 
+                                    placeholder="Create a password" 
+                                    required 
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                />
+                                <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                                </button>
+                            </div>
+                            <div class="password-requirements" id="passwordRequirements">
+                                <span class="req-item" data-rule="length">
+                                    <i class="fas fa-circle"></i> At least 8 characters
+                                </span>
+                                <span class="req-item" data-rule="uppercase">
+                                    <i class="fas fa-circle"></i> One uppercase letter
+                                </span>
+                                <span class="req-item" data-rule="lowercase">
+                                    <i class="fas fa-circle"></i> One lowercase letter
+                                </span>
+                                <span class="req-item" data-rule="number">
+                                    <i class="fas fa-circle"></i> One number
+                                </span>
+                                <span class="req-item" data-rule="special">
+                                    <i class="fas fa-circle"></i> One special character
+                                </span>
+                            </div>
+                            <div class="form-error" id="passwordError">Please enter a valid password</div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group">
+                            <label class="form-label" for="registerConfirmPassword">
+                                Confirm Password <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-check-circle input-icon" aria-hidden="true"></i>
+                                <input 
+                                    type="password" 
+                                    id="registerConfirmPassword" 
+                                    placeholder="Confirm your password" 
+                                    required 
+                                    autocomplete="new-password"
+                                />
+                            </div>
+                            <div class="form-error" id="confirmError">Passwords do not match</div>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="form-group terms-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="termsCheck" required />
+                                <label for="termsCheck">
+                                    I agree to the 
+                                    <a href="/terms.html" target="_blank">Terms of Service</a> 
+                                    and 
+                                    <a href="/privacy.html" target="_blank">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <div class="form-error" id="termsError">Please agree to the terms to continue</div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn">
+                            <i class="fas fa-user-plus"></i> Create Free Account
+                        </button>
+
+                        <!-- Form Status -->
+                        <div class="form-status" id="formStatus"></div>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="auth-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <!-- Social Sign Up -->
+                    <div class="social-login">
+                        <button class="social-btn social-google" id="googleSignUp">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </button>
+                        <button class="social-btn social-facebook" id="facebookSignUp">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </button>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="auth-footer">
+                        <p>
+                            Already have an account? <a href="/auth/login.html">Sign In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/register.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

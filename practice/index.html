@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>Practice - Ace Varsity JAMB | JAMB Practice Questions</title>
+    <meta name="description" content="Practice JAMB questions across all 25 subjects. Choose from Easy, Moderate, or Advanced practice levels and start preparing for JAMB today." />
+    <meta name="keywords" content="JAMB practice, JAMB questions, UTME practice, JAMB preparation, practice questions" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng/practice/" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Practice - Ace Varsity JAMB" />
+    <meta property="og:description" content="Practice JAMB questions across all 25 subjects." />
+    <meta property="og:url" content="https://jamb.acevarsity.com.ng/practice/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://jamb.acevarsity.com.ng/assets/images/og-image.jpg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Practice - Ace Varsity JAMB" />
+    <meta name="twitter:description" content="Practice JAMB questions across all 25 subjects." />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/practice.css" />
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jamb.acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Practice",
+      "item": "https://jamb.acevarsity.com.ng/practice/"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main>
+        <!-- ======================================== -->
+        <!-- PAGE HERO -->
+        <!-- ======================================== -->
+        <section class="page-hero" aria-labelledby="page-hero-heading">
+            <div class="container">
+                <div class="page-hero-content">
+                    <div class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">Practice</span>
+                    </div>
+                    <h1 id="page-hero-heading">JAMB Practice</h1>
+                    <p class="page-hero-subtitle">
+                        Practice with <span data-stat="questions">0</span> questions across all <span data-stat="subjects">0</span> JAMB subjects. 
+                        Choose your level and start preparing for success.
+                    </p>
+                    <!-- Quick Stats -->
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="hero-stat-number" data-stat="questions">0</span>
+                            <span class="hero-stat-label">Questions</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-number" data-stat="subjects">0</span>
+                            <span class="hero-stat-label">Subjects</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-number">3</span>
+                            <span class="hero-stat-label">Practice Levels</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- PRACTICE LEVELS -->
+        <!-- ======================================== -->
+        <section class="practice-levels-section" aria-labelledby="practice-levels-heading">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Choose Your Level</span>
+                    <h2 id="practice-levels-heading">Find the Right Practice Level for You</h2>
+                    <p class="section-subtitle">
+                        Whether you're just starting or aiming for the top, we have the perfect 
+                        practice level to help you succeed.
+                    </p>
+                </div>
+
+                <div class="practice-levels-grid reveal-stagger">
+                    <!-- Easy Level -->
+                    <div class="practice-level-card level-easy reveal-up hover-lift" data-level="easy">
+                        <div class="level-card-header">
+                            <div class="level-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <span class="level-badge badge-green">Beginner</span>
+                        </div>
+                        <h3 class="level-name">Easy</h3>
+                        <p class="level-description">
+                            Beginner-friendly practice with explanations during the test. 
+                            Perfect for learning and building confidence.
+                        </p>
+                        <ul class="level-features">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Simple questions</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Explanations available during practice</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Learning-focused experience</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clear feedback on answers</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Progress tracking</span>
+                            </li>
+                        </ul>
+                        <div class="level-footer">
+                            <a href="/practice/configure.html?difficulty=easy" class="btn btn-outline btn-block">
+                                <i class="fas fa-play"></i> Start Easy Practice
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Moderate Level -->
+                    <div class="practice-level-card level-moderate featured reveal-up hover-lift" data-level="moderate">
+                        <div class="level-card-header">
+                            <div class="level-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <span class="level-badge badge-gold">Recommended</span>
+                        </div>
+                        <h3 class="level-name">Moderate</h3>
+                        <p class="level-description">
+                            Intermediate JAMB preparation with randomized questions 
+                            and timed practice sessions.
+                        </p>
+                        <ul class="level-features">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Moderate difficulty questions</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Randomized questions for every attempt</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Explanations after completion</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Timed practice sessions</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Score calculation & performance analysis</span>
+                            </li>
+                        </ul>
+                        <div class="level-footer">
+                            <a href="/practice/configure.html?difficulty=moderate" class="btn btn-primary btn-block">
+                                <i class="fas fa-play"></i> Start Moderate Practice
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Level -->
+                    <div class="practice-level-card level-advanced reveal-up hover-lift" data-level="advanced">
+                        <div class="level-card-header">
+                            <div class="level-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <span class="level-badge badge-purple">Challenging</span>
+                        </div>
+                        <h3 class="level-name">Advanced</h3>
+                        <p class="level-description">
+                            High-level JAMB preparation with difficult questions 
+                            and full exam simulations.
+                        </p>
+                        <ul class="level-features">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Difficult questions</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Randomized questions every attempt</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Explanations after completion</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Timed examination simulation</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Detailed performance analysis</span>
+                            </li>
+                        </ul>
+                        <div class="level-footer">
+                            <a href="/practice/configure.html?difficulty=advanced" class="btn btn-outline btn-block">
+                                <i class="fas fa-play"></i> Start Advanced Practice
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- SUBJECT QUICK SELECT -->
+        <!-- ======================================== -->
+        <section class="subject-quick-select" aria-labelledby="subject-select-heading">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Subjects</span>
+                    <h2 id="subject-select-heading">Practice by Subject</h2>
+                    <p class="section-subtitle">
+                        Choose a subject to start practicing specific questions.
+                    </p>
+                </div>
+
+                <div class="subject-grid reveal-stagger">
+                    <a href="/subjects/english.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-book"></i></div>
+                        <h4>Use of English</h4>
+                        <span class="subject-questions" data-subject-stat="english">0 Questions</span>
+                    </a>
+                    <a href="/subjects/mathematics.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-calculator"></i></div>
+                        <h4>Mathematics</h4>
+                        <span class="subject-questions" data-subject-stat="mathematics">0 Questions</span>
+                    </a>
+                    <a href="/subjects/physics.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-atom"></i></div>
+                        <h4>Physics</h4>
+                        <span class="subject-questions" data-subject-stat="physics">0 Questions</span>
+                    </a>
+                    <a href="/subjects/chemistry.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-flask"></i></div>
+                        <h4>Chemistry</h4>
+                        <span class="subject-questions" data-subject-stat="chemistry">0 Questions</span>
+                    </a>
+                    <a href="/subjects/biology.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-dna"></i></div>
+                        <h4>Biology</h4>
+                        <span class="subject-questions" data-subject-stat="biology">0 Questions</span>
+                    </a>
+                    <a href="/subjects/economics.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h4>Economics</h4>
+                        <span class="subject-questions" data-subject-stat="economics">0 Questions</span>
+                    </a>
+                    <a href="/subjects/government.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-gavel"></i></div>
+                        <h4>Government</h4>
+                        <span class="subject-questions" data-subject-stat="government">0 Questions</span>
+                    </a>
+                    <a href="/subjects/crs.html" class="subject-card reveal-up hover-lift">
+                        <div class="subject-icon"><i class="fas fa-church"></i></div>
+                        <h4>CRS</h4>
+                        <span class="subject-questions" data-subject-stat="crs">0 Questions</span>
+                    </a>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="/subjects/" class="btn btn-outline">
+                        View All <span data-stat="subjects">0</span> Subjects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- QUICK STATS & TIPS -->
+        <!-- ======================================== -->
+        <section class="practice-tips-section" aria-labelledby="tips-heading">
+            <div class="container">
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Start with Easy</h4>
+                        <p>Begin with Easy practice to build confidence and understand question patterns.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Manage Your Time</h4>
+                        <p>Practice with timers to improve your speed and time management skills.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>Track Progress</h4>
+                        <p>Monitor your performance and focus on areas that need improvement.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Join Community</h4>
+                        <p>Connect with other students in our WhatsApp community for support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- CTA SECTION -->
+        <!-- ======================================== -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-card">
+                    <div class="cta-content">
+                        <h2 id="cta-heading">Ready to Start Practicing?</h2>
+                        <p>
+                            Join fellow students already preparing for JAMB with Ace Varsity JAMB. 
+                            It's completely free to start!
+                        </p>
+                        <div class="cta-actions">
+                            <a href="/auth/register.html" class="btn btn-primary btn-lg">
+                                Create Free Account <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#practice-levels-heading" class="btn btn-outline-light btn-lg">
+                                Browse Levels <i class="fas fa-chevron-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/data/subjects-data.js"></script>
+    <script src="/js/pages/practice.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

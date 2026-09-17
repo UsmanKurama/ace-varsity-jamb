@@ -1,0 +1,269 @@
+/* ======================================== */
+/* PAGE HERO (navy brand gradient) */
+/* This file (subject-detail.css) is the ONLY page-specific stylesheet
+   loaded on individual subject and syllabus pages — unlike every other
+   page-hero on the site, .page-hero here had no background/text rules of
+   its own, so it fell through to the plain page background instead of the
+   intended navy hero band. In light mode that background is near-white,
+   in dark mode it's near-black — which is exactly why hero content (and
+   the white-styled buttons above) looked fine in one theme and vanished
+   in the other. Defining it explicitly here, identical to every other
+   page's hero, makes it theme-independent and on-brand everywhere. */
+.page-hero {
+    padding: var(--space-12) 0 var(--space-8);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245,158,11,0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 1;
+    color: var(--text-white);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--space-4);
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-gold);
+}
+
+.breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.breadcrumb-current {
+    color: var(--text-white);
+    font-weight: var(--font-medium);
+}
+
+.page-hero h1 {
+    color: var(--text-white);
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: var(--space-3);
+}
+
+.page-hero-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(1rem, 2vw, var(--text-base));
+    max-width: 650px;
+    margin: 0 0 var(--space-6);
+    line-height: var(--leading-relaxed);
+}
+
+/* ======================================== */
+/* INDIVIDUAL SUBJECT PAGE - Ace JAMB */
+/* ======================================== */
+
+.subject-detail-hero {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4, 1.5rem);
+    flex-wrap: wrap;
+}
+
+.subject-detail-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-lg, 16px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.subject-detail-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.subject-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-3, 1rem);
+    margin: var(--space-6, 2rem) 0;
+}
+
+.subject-detail-stat-card {
+    background: var(--bg-card, #fff);
+    border: 1px solid var(--border-color, #E2E8F0);
+    border-radius: var(--radius-lg, 12px);
+    padding: var(--space-4, 1.25rem);
+    text-align: center;
+}
+
+[data-theme="dark"] .subject-detail-stat-card {
+    background: #1E293B;
+    border-color: #334155;
+}
+
+.subject-detail-stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-blue, #1E3A8A);
+    line-height: 1;
+    display: block;
+}
+
+.subject-detail-stat-card.easy .subject-detail-stat-number { color: #059669; }
+.subject-detail-stat-card.moderate .subject-detail-stat-number { color: #D97706; }
+.subject-detail-stat-card.advanced .subject-detail-stat-number { color: #DC2626; }
+
+.subject-detail-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #64748B);
+    margin-top: 0.35rem;
+    display: block;
+}
+
+.subject-detail-note {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.subject-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3, 1rem);
+    margin: var(--space-5, 1.5rem) 0;
+}
+
+.subject-detail-quick-practice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: var(--space-6, 2rem);
+}
+
+/* These action rows live inside the blue .page-hero on every subject and
+   syllabus page. The generic .btn-outline (dark blue text, grey border) is
+   built for a white background, so on this hero it was rendering as
+   near-invisible dark-on-dark text. Restyle it here to the same light/white
+   outline treatment already used for hero buttons elsewhere on the site
+   (e.g. .cta-actions .btn-outline-light), so it's on-brand and legible. */
+.subject-detail-actions .btn-outline,
+.subject-detail-quick-practice .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    color: var(--text-white, #ffffff);
+}
+
+.subject-detail-actions .btn-outline:hover,
+.subject-detail-quick-practice .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--text-white, #ffffff);
+    color: var(--text-white, #ffffff);
+    transform: translateY(-2px);
+}
+
+.subject-detail-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4, 1.25rem);
+    margin-top: var(--space-6, 2rem);
+}
+
+.subject-detail-link-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: var(--space-4, 1.25rem);
+    background: var(--bg-card, #fff);
+    border: 1px solid var(--border-color, #E2E8F0);
+    border-radius: var(--radius-lg, 12px);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subject-detail-link-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .subject-detail-link-card {
+    background: #1E293B;
+    border-color: #334155;
+}
+
+.subject-detail-link-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md, 10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.subject-detail-link-title {
+    font-weight: 700;
+    color: var(--text-primary, #1E293B);
+    margin-bottom: 0.15rem;
+}
+
+[data-theme="dark"] .subject-detail-link-title {
+    color: #E2E8F0;
+}
+
+.subject-detail-link-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #64748B);
+}
+
+.btn.disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .subject-detail-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .subject-detail-actions,
+    .subject-detail-quick-practice {
+        flex-direction: column;
+    }
+    .subject-detail-actions .btn,
+    .subject-detail-quick-practice .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

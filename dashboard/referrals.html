@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <title>Refer & Earn - Ace Varsity JAMB</title>
+    <meta name="description" content="Invite friends to Ace Varsity JAMB and track your referrals." />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-referrals.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">Refer & Earn</h1>
+                    <p class="dashboard-subtitle">Invite friends and earn XP + badges for every milestone.</p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- PAGE GUIDELINE -->
+            <!-- ======================================== -->
+            <div class="page-guideline reveal-up">
+                <i class="fas fa-circle-info"></i>
+                <p>
+                    Share your link below — anyone who signs up through it counts as your referral. You'll earn XP
+                    and unlock referral badges automatically as your count grows (see the Rewards page for milestones).
+                    Referrals are counted the moment someone creates an account using your link, not when they start practicing.
+                </p>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- NO USERNAME YET -->
+            <!-- ======================================== -->
+            <div class="referral-setup-note reveal-up" id="noUsernameNote" hidden>
+                <i class="fas fa-circle-exclamation"></i>
+                <p>You need a username before you can get your referral link.</p>
+                <a href="/dashboard/profile.html" class="btn btn-primary btn-sm">Set Username</a>
+            </div>
+
+            <div id="referralContent" hidden>
+                <!-- ======================================== -->
+                <!-- TOTAL REFERRALS -->
+                <!-- ======================================== -->
+                <div class="referral-stat-banner reveal-up">
+                    <div class="referral-stat-icon"><i class="fas fa-user-group"></i></div>
+                    <div>
+                        <span class="referral-stat-number" id="totalReferrals">0</span>
+                        <span class="referral-stat-label">Friends Referred</span>
+                    </div>
+                    <a href="/dashboard/rewards.html#milestones" class="btn btn-outline btn-sm referral-milestones-link">
+                        View Milestones <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- ======================================== -->
+                <!-- SHARE & EARN -->
+                <!-- ======================================== -->
+                <div class="rewards-section reveal-up">
+                    <h2><i class="fas fa-share-nodes"></i> Share & Earn</h2>
+
+                    <div class="referral-link-row">
+                        <input type="text" id="referralLinkInput" readonly aria-label="Your referral link" />
+                        <button class="btn btn-primary" id="copyReferralLinkBtn">
+                            <i class="fas fa-copy"></i> Copy Link
+                        </button>
+                    </div>
+
+                    <div class="referral-share-layout">
+                        <div class="referral-qr-box">
+                            <div id="referralQrCode" class="referral-qr-canvas"></div>
+                            <p class="referral-qr-label">Scan to open your link</p>
+                        </div>
+
+                        <div class="referral-share-buttons">
+                            <a href="#" target="_blank" rel="noopener" class="share-btn share-whatsapp" id="shareWhatsApp">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="#" target="_blank" rel="noopener" class="share-btn share-facebook" id="shareFacebook">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </a>
+                            <a href="#" target="_blank" rel="noopener" class="share-btn share-x" id="shareX">
+                                <i class="fab fa-x-twitter"></i> X
+                            </a>
+                            <a href="#" target="_blank" rel="noopener" class="share-btn share-telegram" id="shareTelegram">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </a>
+                            <button type="button" class="share-btn share-instagram" id="shareInstagram">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </button>
+                            <button type="button" class="share-btn share-tiktok" id="shareTikTok">
+                                <i class="fab fa-tiktok"></i> TikTok
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="referral-share-note" id="instagramTikTokNote" hidden>
+                        <i class="fas fa-circle-info"></i>
+                        Instagram and TikTok don't support pre-filled share links. On a phone, tap the button again to
+                        use your device's share sheet; on desktop, your link has been copied — paste it into your post,
+                        story, or bio.
+                    </p>
+
+                    <div class="referral-card-download">
+                        <div>
+                            <h3>Your Shareable Card</h3>
+                            <p>Download an image with your name and stats to post anywhere.</p>
+                        </div>
+                        <button class="btn btn-outline" id="downloadShareCardBtn">
+                            <i class="fas fa-download"></i> Download Card
+                        </button>
+                    </div>
+                    <canvas id="shareCardCanvas" width="1080" height="1080" hidden></canvas>
+                </div>
+
+                <!-- ======================================== -->
+                <!-- REFERRED USERS -->
+                <!-- ======================================== -->
+                <div class="rewards-section reveal-up">
+                    <h2><i class="fas fa-people-group"></i> People You've Referred</h2>
+                    <div id="referredList" class="referred-list">
+                        <p class="rewards-empty-note">Loading…</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/dashboard-referrals.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

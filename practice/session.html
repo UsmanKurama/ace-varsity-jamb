@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <title>Practice Session - Ace Varsity JAMB</title>
+    <meta name="description" content="Take your JAMB practice session with Ace Varsity JAMB." />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/session.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <header class="exam-header" id="examHeader">
+            <div class="container">
+                <div class="exam-header-content">
+                    <div class="exam-header-left">
+                        <div class="exam-breadcrumb">
+                            <a href="/" class="breadcrumb-home-link">Home</a>
+                            <span class="separator">/</span>
+                            <a href="/practice/">Practice</a>
+                            <span class="separator">/</span>
+                            <span class="current">Session</span>
+                        </div>
+                        <h1 class="exam-title" id="examTitle">Loading...</h1>
+                        <p class="exam-subject" id="examSubject">Preparing your questions</p>
+                    </div>
+                    <div class="exam-header-right">
+                        <div class="exam-timer" id="examTimer">
+                            <i class="fas fa-clock"></i>
+                            <span id="timerDisplay">--:--</span>
+                        </div>
+                        <div class="exam-progress">
+                            <span id="questionCounter">0 / 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="exam-body" aria-labelledby="session-heading">
+            <div class="container">
+                <div id="sessionLoadingState" style="text-align:center; padding: 3rem;">
+                    <i class="fas fa-spinner fa-pulse" style="font-size:2rem;"></i>
+                    <p>Loading your session...</p>
+                </div>
+
+                <div id="sessionErrorState" style="text-align:center; padding: 3rem;" hidden>
+                    <i class="fas fa-triangle-exclamation" style="font-size:2rem; color: var(--error-red);"></i>
+                    <p id="sessionErrorText">Something went wrong.</p>
+                    <a href="/practice/configure.html" class="btn btn-primary">Start a New Session</a>
+                </div>
+
+                <div class="exam-layout" id="sessionLayout" hidden>
+                    <div class="exam-question-area">
+                        <div class="subject-tabs" id="subjectTabs" role="tablist" aria-label="Switch subject" hidden></div>
+
+                        <div class="question-card" id="questionCard">
+                            <div class="question-header">
+                                <span class="question-number" id="questionNumber">Question 1</span>
+                                <span class="question-subject" id="questionSubjectLabel"></span>
+                                <span class="question-status" id="questionStatus">
+                                    <i class="fas fa-flag"></i> Not Answered
+                                </span>
+                                <button type="button" class="save-question-btn" id="saveQuestionBtn" aria-pressed="false" aria-label="Save this question for later review">
+                                    <i class="far fa-bookmark"></i> <span>Save</span>
+                                </button>
+                            </div>
+                            <div class="question-text" id="questionText">
+                                Loading question...
+                            </div>
+                            <div class="question-options" id="questionOptions"></div>
+                            <div class="question-actions">
+                                <button class="btn btn-outline" id="clearAnswer">
+                                    <i class="fas fa-undo"></i> Clear Answer
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="question-navigation">
+                            <button class="btn btn-outline" id="prevQuestion">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <button class="btn btn-primary" id="nextQuestion">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="exam-submit-area">
+                            <button class="btn btn-success btn-lg" id="submitExam">
+                                <i class="fas fa-check-circle"></i> Submit Practice
+                            </button>
+                            <p class="submit-note">
+                                <i class="fas fa-info-circle"></i>
+                                You have <span id="remainingQuestions">0</span> unanswered questions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="exam-palette">
+                        <div class="palette-header">
+                            <h3>Question Navigator</h3>
+                            <button class="palette-toggle" id="paletteToggle" aria-label="Toggle palette">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </div>
+                        <div class="palette-grid" id="paletteGrid"></div>
+                        <div class="palette-legend">
+                            <div class="legend-item">
+                                <span class="legend-color answered"></span>
+                                <span>Answered</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color unanswered"></span>
+                                <span>Unanswered</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color current"></span>
+                                <span>Current</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="submitModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Submit Practice?</h3>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="submit-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Total Questions</span>
+                        <span class="summary-value" id="summaryTotal">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Answered</span>
+                        <span class="summary-value" id="summaryAnswered">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Unanswered</span>
+                        <span class="summary-value" id="summaryUnanswered">0</span>
+                    </div>
+                </div>
+                <p class="submit-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    You have <span id="modalUnansweredCount">0</span> unanswered questions.
+                    Are you sure you want to submit?
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelSubmit">Review Again</button>
+                <button class="btn btn-success" id="confirmSubmit">
+                    <i class="fas fa-check-circle"></i> Submit Practice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/session.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

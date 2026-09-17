@@ -1,0 +1,159 @@
+/* ======================================== */
+/* MOTION SYSTEM - Ace JAMB */
+/* Centralized animation tokens + reusable utility classes.
+   See js side: components.js observes [class*="reveal"] elements via
+   IntersectionObserver and adds .is-visible when they enter the viewport. */
+/* ======================================== */
+
+:root {
+    --motion-fast: 150ms;
+    --motion-normal: 250ms;
+    --motion-slow: 450ms;
+
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- Scroll-reveal utilities ---- */
+/* Usage: <div class="reveal">, <div class="reveal reveal-up">, etc.
+   Starts hidden/offset, animates in once .is-visible is added by JS. */
+.reveal,
+.reveal-up,
+.reveal-scale,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transition: opacity var(--motion-slow) var(--ease-emphasized),
+                transform var(--motion-slow) var(--ease-emphasized);
+    will-change: opacity, transform;
+}
+
+.reveal-up { transform: translateY(24px); }
+.reveal-scale { transform: scale(0.94); }
+.reveal-left { transform: translateX(-24px); }
+.reveal-right { transform: translateX(24px); }
+
+.reveal.is-visible,
+.reveal-up.is-visible,
+.reveal-scale.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Staggered children: apply .reveal-stagger to a container; each direct child
+   gets an increasing transition-delay (capped so long lists never feel like
+   they're making the user wait). */
+.reveal-stagger > * {
+    transition-delay: calc(var(--stagger-index, 0) * 60ms);
+}
+
+/* ---- Hover-lift utility (cards, buttons) ---- */
+.hover-lift {
+    transition: transform var(--motion-normal) var(--ease-standard),
+                box-shadow var(--motion-normal) var(--ease-standard);
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Simple entrance keyframes for page-load reveals ---- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+.fade-in { animation: fadeIn var(--motion-normal) var(--ease-standard) both; }
+.slide-up { animation: slideUp var(--motion-slow) var(--ease-emphasized) both; }
+.scale-in { animation: scaleIn var(--motion-normal) var(--ease-standard) both; }
+
+/* Page-load hero sequence: apply to hero children in order for a staggered
+   entrance (navbar -> heading -> subtitle -> actions), 60-140ms apart. */
+.hero-entrance-1 { animation: slideUp var(--motion-slow) var(--ease-emphasized) 60ms both; }
+.hero-entrance-2 { animation: slideUp var(--motion-slow) var(--ease-emphasized) 140ms both; }
+.hero-entrance-3 { animation: slideUp var(--motion-slow) var(--ease-emphasized) 220ms both; }
+.hero-entrance-4 { animation: slideUp var(--motion-slow) var(--ease-emphasized) 300ms both; }
+
+/* ---- Icon micro-interactions ---- */
+/* Chevron rotates when its dropdown/accordion is open */
+.icon-rotate {
+    transition: transform var(--motion-normal) var(--ease-standard);
+}
+[aria-expanded="true"] .icon-rotate {
+    transform: rotate(180deg);
+}
+
+/* Bookmark/like "pop" when toggled on */
+@keyframes iconPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+.icon-pop-on {
+    animation: iconPop var(--motion-normal) var(--ease-emphasized);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .fade-in, .slide-up, .scale-in,
+    .hero-entrance-1, .hero-entrance-2, .hero-entrance-3, .hero-entrance-4,
+    .icon-pop-on {
+        animation: none !important;
+    }
+    .icon-rotate {
+        transition: none !important;
+    }
+    .hover-lift:hover {
+        transform: none !important;
+    }
+}
+
+/* ---- Skeleton loading placeholders ---- */
+/* Usage: give a placeholder element class="skeleton" plus an explicit
+   width/height (inline style or a page-specific class) matching the
+   dimensions of the real content, so nothing jumps when it swaps in. */
+@keyframes skeletonShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.skeleton {
+    display: block;
+    border-radius: var(--radius-sm, 6px);
+    background: linear-gradient(90deg,
+        rgba(148, 163, 184, 0.15) 25%,
+        rgba(148, 163, 184, 0.3) 37%,
+        rgba(148, 163, 184, 0.15) 63%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.4s ease-in-out infinite;
+    color: transparent !important;
+    pointer-events: none;
+    user-select: none;
+}
+[data-theme="dark"] .skeleton {
+    background: linear-gradient(90deg,
+        rgba(71, 85, 105, 0.25) 25%,
+        rgba(71, 85, 105, 0.45) 37%,
+        rgba(71, 85, 105, 0.25) 63%);
+    background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none !important;
+        opacity: 0.6;
+    }
+}

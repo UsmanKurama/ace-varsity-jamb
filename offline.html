@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <title>You're Offline - Ace Varsity JAMB</title>
+    <meta name="robots" content="noindex" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#1E3A8A" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+
+    <style>
+        .offline-screen {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-6, 2rem) var(--space-4, 1rem);
+            text-align: center;
+        }
+        .offline-card {
+            max-width: 440px;
+        }
+        .offline-icon {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto var(--space-6, 1.5rem);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue, #1E3A8A) 0%, var(--primary-blue-light, #2D5B9E) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+        }
+        .offline-card h1 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-3, 0.75rem);
+            color: var(--text-primary, #1E293B);
+        }
+        .offline-card p {
+            color: var(--text-secondary, #475569);
+            line-height: 1.6;
+            margin-bottom: var(--space-6, 1.5rem);
+        }
+        .offline-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3, 0.75rem);
+            justify-content: center;
+        }
+        .offline-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md, 8px);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+        .offline-btn-primary {
+            background: var(--primary-blue, #1E3A8A);
+            color: #fff;
+        }
+        .offline-btn-secondary {
+            background: transparent;
+            color: var(--primary-blue, #1E3A8A);
+            border: 1px solid var(--border-medium, #CBD5E1);
+        }
+        .offline-status {
+            margin-top: var(--space-6, 1.5rem);
+            font-size: 0.85rem;
+            color: var(--text-muted, #64748B);
+        }
+        .offline-status .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--error-red, #EF4444);
+            margin-right: 6px;
+        }
+        .offline-status.is-online .dot {
+            background: var(--success-green, #10B981);
+        }
+    </style>
+</head>
+<body>
+    <main class="offline-screen">
+        <div class="offline-card">
+            <div class="offline-icon"><i class="fas fa-wifi" style="opacity:0.9;"></i></div>
+            <h1>You're offline</h1>
+            <p>
+                We can't reach Ace Varsity JAMB right now. Pages, practice sessions, and results that
+                need a live connection won't load until you're back online — but anything you've
+                already opened on this device may still be available from cache.
+            </p>
+            <div class="offline-actions">
+                <button class="offline-btn offline-btn-primary" onclick="location.reload()">
+                    <i class="fas fa-rotate-right"></i> Try Again
+                </button>
+                <a href="/" class="offline-btn offline-btn-secondary">
+                    <i class="fas fa-home"></i> Go Home
+                </a>
+            </div>
+            <div class="offline-status" id="offlineStatus">
+                <span class="dot"></span><span id="offlineStatusText">Still offline</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateStatus() {
+            const el = document.getElementById('offlineStatus');
+            const text = document.getElementById('offlineStatusText');
+            if (navigator.onLine) {
+                el.classList.add('is-online');
+                text.textContent = 'Back online — tap "Try Again"';
+            } else {
+                el.classList.remove('is-online');
+                text.textContent = 'Still offline';
+            }
+        }
+        window.addEventListener('online', updateStatus);
+        window.addEventListener('offline', updateStatus);
+        updateStatus();
+    </script>
+</body>
+</html>

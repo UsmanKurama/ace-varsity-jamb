@@ -1,0 +1,314 @@
+/* ======================================== */
+/* CONFIGURE PRACTICE WIZARD */
+/* ======================================== */
+
+.configure-section {
+    padding: 1rem 0 4rem;
+}
+
+/* Step indicator */
+.config-steps {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.config-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--slate-100);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.config-step .step-num {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--slate-300);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.config-step.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.config-step.active .step-num {
+    background: white;
+    color: var(--primary-blue);
+}
+
+.config-step.done .step-num {
+    background: var(--success-green);
+    color: white;
+}
+
+/* Panels */
+.config-panel {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.config-panel h2 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.config-hint {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.config-selected-count {
+    text-align: center;
+    font-weight: 600;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.config-error {
+    background: #FEF2F2;
+    color: var(--error-dark);
+    border: 1px solid var(--error-light);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Difficulty options */
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.difficulty-option {
+    background: white;
+    border: 2px solid var(--slate-200);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    color: var(--text-primary);
+}
+
+.difficulty-option i {
+    font-size: 1.75rem;
+    color: var(--primary-blue);
+    margin-bottom: 0.75rem;
+}
+
+.difficulty-option h3 {
+    margin: 0 0 0.5rem;
+    color: var(--text-primary);
+}
+
+.difficulty-option p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.difficulty-option:hover {
+    border-color: var(--primary-blue-light);
+    transform: translateY(-2px);
+}
+
+.difficulty-option[aria-checked="true"] {
+    border-color: var(--primary-blue);
+    background: #EFF6FF;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+/* Subject grid */
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.subject-chip {
+    background: white;
+    border: 2px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.subject-chip:hover {
+    border-color: var(--primary-blue-light);
+}
+
+.subject-chip[aria-pressed="true"] {
+    border-color: var(--primary-blue);
+    background: var(--primary-blue);
+    color: white;
+}
+
+.subject-chip:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.subject-chip .required-tag {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 400;
+    opacity: 0.8;
+    margin-top: 0.2rem;
+}
+
+/* Duration grid */
+.duration-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.duration-option {
+    background: white;
+    border: 2px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 1.1rem 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+
+.duration-option:hover {
+    border-color: var(--primary-blue-light);
+}
+
+.duration-option[aria-checked="true"] {
+    border-color: var(--primary-blue);
+    background: #EFF6FF;
+}
+
+/* Review */
+.review-card {
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.review-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--slate-100);
+    gap: 1rem;
+}
+
+.review-row:last-child {
+    border-bottom: none;
+}
+
+.review-row span {
+    color: var(--text-muted);
+}
+
+.review-row strong {
+    text-align: right;
+    color: var(--text-primary);
+}
+
+/* Nav buttons */
+.config-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (max-width: 640px) {
+    .config-steps .step-label { display: none; }
+    .review-row { flex-direction: column; }
+    .review-row strong { text-align: left; }
+}
+
+/* Feature: hide the footer entirely through the exam flow (configure -> instructions -> session -> result),
+   so students aren't distracted mid-practice or mid-exam. */
+#footer-placeholder,
+.main-footer {
+    display: none !important;
+}
+
+/* ======================================== */
+/* DARK MODE FIXES */
+/* These cards used a hardcoded white background with variable-driven text,
+   which meant near-white text became invisible against a still-white card
+   once dark mode flips --text-primary to a light color. Give them a real
+   dark surface color and swap the light info/success tints for readable
+   dark equivalents. */
+/* ======================================== */
+[data-theme="dark"] .difficulty-option,
+[data-theme="dark"] .subject-chip,
+[data-theme="dark"] .duration-option,
+[data-theme="dark"] .review-card {
+    background: var(--bg-white);
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .difficulty-option[aria-checked="true"],
+[data-theme="dark"] .duration-option[aria-checked="true"] {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: var(--primary-blue-light);
+}
+
+[data-theme="dark"] .config-error {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Quick-start panel: shown instead of the wizard for ?subject=X&difficulty=Y links */
+.quick-start-panel {
+    max-width: 480px;
+    margin: 3rem auto;
+    text-align: center;
+}
+
+.quick-start-spinner {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 1.25rem;
+}
+
+.quick-start-panel h2 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.quick-start-panel .config-error {
+    text-align: left;
+    margin-top: 1.5rem;
+}

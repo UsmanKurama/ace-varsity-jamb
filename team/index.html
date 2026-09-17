@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- SEO Meta -->
+    <title>Our Team - Ace Varsity JAMB | Prepare Smart. Score Higher.</title>
+    <meta name="description" content="Meet the team behind Ace Varsity JAMB — the people building tools to help Nigerian students prepare for JAMB with confidence." />
+    <meta name="keywords" content="Ace Varsity JAMB team, About Ace Varsity JAMB, Ace Varsity JAMB staff" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng/team/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Our Team - Ace Varsity JAMB" />
+    <meta property="og:description" content="Meet the team behind Ace Varsity JAMB." />
+    <meta property="og:url" content="https://jamb.acevarsity.com.ng/team/" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Our Team - Ace Varsity JAMB" />
+    <meta name="twitter:description" content="Meet the team behind Ace Varsity JAMB." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/team.css" />
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jamb.acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Our Team",
+      "item": "https://jamb.acevarsity.com.ng/team/"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main>
+        <!-- PAGE HERO -->
+        <section class="page-hero" aria-labelledby="page-hero-heading">
+            <div class="container">
+                <div class="page-hero-content">
+                    <div class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">Our Team</span>
+                    </div>
+                    <h1 id="page-hero-heading">Meet the Ace Varsity JAMB Team</h1>
+                    <p class="page-hero-subtitle">
+                        The people working to help Nigerian students prepare smart and score higher.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAM GRID -->
+        <section class="team-section" aria-labelledby="team-heading">
+            <div class="container">
+                <h2 id="team-heading" class="sr-only">Team Members</h2>
+
+                <!-- Loading state -->
+                <div class="team-status" id="teamLoading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading team members…</p>
+                </div>
+
+                <!-- Empty state -->
+                <div class="team-status" id="teamEmpty" hidden>
+                    <i class="fas fa-users"></i>
+                    <p>Team members will appear here once they're added.</p>
+                </div>
+
+                <!-- Error state -->
+                <div class="team-status" id="teamError" hidden>
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <p>Couldn't load the team right now. Please refresh the page.</p>
+                </div>
+
+                <div class="team-grid" id="teamGrid" hidden></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/team.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>
