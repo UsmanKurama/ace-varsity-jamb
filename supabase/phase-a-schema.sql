@@ -254,6 +254,7 @@ declare
   v_english_id uuid;
   v_target_per_subject int;
   v_subj uuid;
+  v_subj_slug text;
   v_pos int := 0;
 begin
   if v_user_id is null then
@@ -280,9 +281,6 @@ begin
     end if;
   end if;
 
-  -- Target questions per subject, paced roughly 1.5 min/question, capped by availability
-  v_target_per_subject := greatest(1, round(p_duration_minutes / (1.5 * v_subject_count)))::int;
-
   insert into public.practice_sessions (user_id, difficulty, duration_seconds, status, started_at, expires_at)
   values (v_user_id, p_difficulty, p_duration_minutes * 60, 'active', now(), now() + make_interval(mins => p_duration_minutes))
   returning id into v_session_id;
@@ -290,8 +288,14 @@ begin
   foreach v_subj in array p_subject_ids loop
     insert into public.practice_session_subjects (session_id, subject_id) values (v_session_id, v_subj);
 
+    select slug into v_subj_slug from public.subjects where id = v_subj;
+
+    -- Fixed per-attempt question count, independent of duration: 20 for
+    -- every subject, 30 for Use of English, across all three difficulties.
+    v_target_per_subject := case when v_subj_slug = 'english' then 30 else 20 end;
+
     insert into public.practice_session_questions (session_id, question_id, subject_id, position)
-    select v_session_id, q.id, v_subj, row_number() over () + v_pos
+    select v_session_id, q.id, v_subj, row_number() over (order by random()) + v_pos
     from (
       select id from public.questions
       where subject_id = v_subj and difficulty = p_difficulty
