@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <title>Course Requirements | Ace Varsity JAMB</title>
+    <meta name="description" content="JAMB subject combination, admission score information and O'Level requirements for this course." />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/universities.css" />
+    <link rel="stylesheet" href="/css/pages/university-course.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <div class="uni-loading-state" id="courseLoading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading course…</p>
+        </div>
+
+        <div class="uni-notfound-state" id="courseNotFound" style="display:none;">
+            <i class="fas fa-circle-question"></i>
+            <h2>Course not found</h2>
+            <p>We couldn't find that course at that university.</p>
+            <a href="/universities/" class="btn btn-primary">Back to University Finder</a>
+        </div>
+
+        <div id="courseContent" style="display:none;">
+            <section class="course-hero">
+                <div class="container">
+                    <div class="breadcrumb" aria-label="Breadcrumb" style="justify-content:flex-start; margin-bottom: var(--space-3);">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <a href="/universities/">University Finder</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <a href="#" id="courseBreadcrumbUni"></a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span id="courseBreadcrumbName"></span>
+                    </div>
+                    <h1 id="courseTitle"></h1>
+                    <p class="course-hero-sub">
+                        At <a href="#" id="courseUniLink"></a> · Faculty: <span id="courseFaculty"></span>
+                    </p>
+                </div>
+            </section>
+
+            <section class="course-body">
+                <div class="container">
+                    <div class="uni-disclaimer">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <p>Admission requirements and cut-off marks change by institution and admission year. Ace Varsity
+                        JAMB does not guarantee admission. Always verify current requirements with JAMB and the
+                        university before making admission decisions.</p>
+                    </div>
+
+                    <div class="course-section">
+                        <h2><i class="fas fa-list-check"></i> JAMB UTME Subject Combination</h2>
+                        <div id="courseJambCombo"></div>
+                    </div>
+
+                    <div class="course-section">
+                        <h2><i class="fas fa-chart-line"></i> Admission / JAMB Score Information</h2>
+                        <div id="courseScores"></div>
+                    </div>
+
+                    <div class="course-section">
+                        <h2><i class="fas fa-certificate"></i> O'Level Requirements</h2>
+                        <div id="courseOlevel"></div>
+                    </div>
+
+                    <div class="course-section">
+                        <h2><i class="fas fa-arrow-right"></i> Prepare for This Course</h2>
+                        <p style="color:var(--text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-4);">
+                            General practice suggestions for this field of study — not the confirmed official
+                            combination for this specific course/university until verified data is added above.
+                        </p>
+                        <div class="prepare-grid" id="coursePrepareGrid"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/university-course.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>

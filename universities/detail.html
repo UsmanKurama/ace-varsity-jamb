@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <title>University Profile | Ace Varsity JAMB</title>
+    <meta name="description" content="Explore this university's faculties, courses and JAMB requirements on Ace Varsity JAMB." />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/university-detail.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <div class="uni-loading-state" id="uniDetailLoading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading university…</p>
+        </div>
+
+        <div class="uni-notfound-state" id="uniDetailNotFound" style="display:none;">
+            <i class="fas fa-circle-question"></i>
+            <h2>University not found</h2>
+            <p>We couldn't find that university. It may not be in the database yet.</p>
+            <a href="/universities/" class="btn btn-primary">Back to University Finder</a>
+        </div>
+
+        <div id="uniDetailContent" style="display:none;">
+            <section class="uni-detail-hero">
+                <div class="container">
+                    <div class="breadcrumb" aria-label="Breadcrumb" style="justify-content:flex-start; margin-bottom: var(--space-4);">
+                        <a href="/" class="breadcrumb-home-link" style="color:rgba(255,255,255,0.7);">Home</a>
+                        <span class="breadcrumb-separator" style="color:rgba(255,255,255,0.4);">/</span>
+                        <a href="/universities/" style="color:rgba(255,255,255,0.7); text-decoration:none;">University Finder</a>
+                        <span class="breadcrumb-separator" style="color:rgba(255,255,255,0.4);">/</span>
+                        <span id="uniBreadcrumbName" style="color:#fff;"></span>
+                    </div>
+                    <div class="uni-detail-top">
+                        <div>
+                            <h1 class="uni-detail-name" id="uniDetailName"></h1>
+                            <div class="uni-detail-badges">
+                                <span class="uni-type-badge" id="uniDetailType"></span>
+                                <span class="uni-sample-tag" id="uniDetailSampleTag" style="display:none;">Sample data — not yet verified</span>
+                            </div>
+                            <div class="uni-detail-location"><i class="fas fa-location-dot"></i> <span id="uniDetailLocation"></span></div>
+                        </div>
+                        <div class="uni-detail-actions">
+                            <a href="#" id="uniDetailWebsite" target="_blank" rel="noopener" class="btn btn-outline-light" style="display:none;"><i class="fas fa-globe"></i> Official Website</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="uni-detail-meta-strip">
+                <div class="container">
+                    <div class="uni-meta-row">
+                        <div class="uni-meta-item"><span class="uni-meta-num" id="uniMetaFaculties">0</span><span class="uni-meta-label">Faculties</span></div>
+                        <div class="uni-meta-item"><span class="uni-meta-num" id="uniMetaCourses">0</span><span class="uni-meta-label">Courses</span></div>
+                        <div class="uni-meta-item"><span class="uni-meta-num" id="uniMetaState">—</span><span class="uni-meta-label">State</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="uni-detail-body">
+                <div class="container">
+                    <div class="uni-disclaimer">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <p>Faculty and course listings marked <strong>"Sample data"</strong> are illustrative placeholders for
+                        development/testing and are not verified NUC/university records. Always confirm current offerings
+                        directly with the university and JAMB.</p>
+                    </div>
+
+                    <div class="uni-detail-layout">
+                        <div>
+                            <div class="uni-section">
+                                <h2 class="uni-section-title"><i class="fas fa-building-columns"></i> Faculties & Courses</h2>
+                                <div id="uniFacultiesList"></div>
+                            </div>
+                        </div>
+
+                        <aside>
+                            <div class="uni-sidebar-card">
+                                <h4><i class="fas fa-arrow-right"></i> Prepare for JAMB</h4>
+                                <p style="font-size:var(--text-sm); color:var(--text-secondary);">Practice the subjects most Nigerian universities require, tailored to this course when you open a course page.</p>
+                                <a href="/practice/" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Start Practicing</a>
+                            </div>
+                            <div class="uni-sidebar-card">
+                                <h4><i class="fas fa-university"></i> Other Universities</h4>
+                                <ul class="uni-related-list" id="uniRelatedList"><li style="color:var(--text-muted);">Loading…</li></ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/university-detail.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>
