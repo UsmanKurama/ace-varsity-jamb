@@ -1,5 +1,6 @@
 <!-- ======================================== -->
 <!-- NAVBAR COMPONENT - Ace Varsity JAMB -->
+<!-- Enhanced with Early Access Badge & Accessibility -->
 <!-- ======================================== -->
 <header>
   <nav class="navbar auth-pending" id="navbar" role="navigation" aria-label="Main navigation">
@@ -11,155 +12,191 @@
         <a href="/" class="logo" id="navLogoLink" aria-label="Ace Varsity JAMB Home">
           <div class="logo">
             <h3><span class="logo-ace">Ace</span> <span class="logo-varsity">Varsity</span> <span class="logo-jamb">JAMB</span></h3>
+            <!-- Early Access Badge - Subtle, professional, and accessible -->
+            <span class="early-access-badge" 
+                  aria-label="Early Access version 2026" 
+                  title="This is an early access version. We're actively developing new features.">
+              Early Access
+            </span>
           </div>
         </a>
 
         <!-- User Menu (moved here from the right side once signed in, so it
              replaces the logo instead of being duplicated) -->
         <div class="user-menu" id="userMenu" hidden>
-          <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+          <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
             <span class="user-avatar" id="userAvatar">
               <img id="userAvatarImage" alt="" width="30" height="30" hidden />
               <span id="userAvatarInitial">A</span>
             </span>
             <span class="user-name" id="userName">Account</span>
-            <i class="fas fa-chevron-down dropdown-arrow icon-rotate"></i>
+            <i class="fas fa-chevron-down dropdown-arrow icon-rotate" aria-hidden="true"></i>
           </button>
           <div class="user-dropdown" role="menu">
-            <a href="/dashboard/" role="menuitem"><i class="fas fa-gauge"></i> Dashboard</a>
-            <a href="/dashboard/practice.html" role="menuitem"><i class="fas fa-history"></i> Practice History</a>
-            <a href="/dashboard/results.html" role="menuitem"><i class="fas fa-chart-bar"></i> Results</a>
-            <a href="/dashboard/progress.html" role="menuitem"><i class="fas fa-arrow-trend-up"></i> Progress</a>
-            <a href="/dashboard/saved.html" role="menuitem"><i class="fas fa-bookmark"></i> Saved Questions</a>
-            <a href="/dashboard/rewards.html" role="menuitem"><i class="fas fa-trophy"></i> Rewards</a>
-            <a href="/dashboard/referrals.html" role="menuitem"><i class="fas fa-share-nodes"></i> Refer &amp; Earn</a>
-            <hr class="dropdown-divider">
-            <a href="/dashboard/profile.html" role="menuitem"><i class="fas fa-user"></i> Profile</a>
-            <hr class="dropdown-divider">
-            <a href="#" id="navLogoutBtn" role="menuitem"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <a href="/dashboard/" role="menuitem" tabindex="0"><i class="fas fa-gauge" aria-hidden="true"></i> Dashboard</a>
+            <a href="/dashboard/practice.html" role="menuitem" tabindex="0"><i class="fas fa-history" aria-hidden="true"></i> Practice History</a>
+            <a href="/dashboard/results.html" role="menuitem" tabindex="0"><i class="fas fa-chart-bar" aria-hidden="true"></i> Results</a>
+            <a href="/dashboard/progress.html" role="menuitem" tabindex="0"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i> Progress</a>
+            <a href="/dashboard/saved.html" role="menuitem" tabindex="0"><i class="fas fa-bookmark" aria-hidden="true"></i> Saved Questions</a>
+            <a href="/dashboard/rewards.html" role="menuitem" tabindex="0"><i class="fas fa-trophy" aria-hidden="true"></i> Rewards</a>
+            <a href="/dashboard/referrals.html" role="menuitem" tabindex="0"><i class="fas fa-share-nodes" aria-hidden="true"></i> Refer &amp; Earn</a>
+            <hr class="dropdown-divider" aria-hidden="true">
+            <a href="/dashboard/profile.html" role="menuitem" tabindex="0"><i class="fas fa-user" aria-hidden="true"></i> Profile</a>
+            <hr class="dropdown-divider" aria-hidden="true">
+            <a href="#" id="navLogoutBtn" role="menuitem" tabindex="0"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</a>
           </div>
         </div>
       </div>
 
       <!-- Desktop Navigation Links -->
-      <ul class="nav-links desktop-nav" id="desktopNav">
-        <li class="nav-item">
-          <a href="/" class="nav-link active" data-page="home" id="navHomeLink">
-            <i class="fas fa-home nav-icon"></i>
+      <ul class="nav-links desktop-nav" id="desktopNav" role="menubar">
+        <li class="nav-item" role="none">
+          <a href="/" class="nav-link active" data-page="home" id="navHomeLink" role="menuitem">
+            <i class="fas fa-home nav-icon" aria-hidden="true"></i>
             <span>Home</span>
           </a>
         </li>
-        <li class="nav-item dropdown">
-          <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-            <i class="fas fa-layer-group nav-icon"></i>
+        <li class="nav-item dropdown" role="none">
+          <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="menuitem">
+            <i class="fas fa-layer-group nav-icon" aria-hidden="true"></i>
             <span>Practice</span>
-            <i class="fas fa-chevron-down dropdown-arrow icon-rotate"></i>
+            <i class="fas fa-chevron-down dropdown-arrow icon-rotate" aria-hidden="true"></i>
           </button>
           <div class="dropdown-menu" role="menu">
-            <a href="/practice/configure.html?difficulty=easy" class="dropdown-item" role="menuitem">
-              <i class="fas fa-seedling"></i> Easy Practice
+            <a href="/practice/configure.html?difficulty=easy" class="dropdown-item" role="menuitem" tabindex="0">
+              <i class="fas fa-seedling" aria-hidden="true"></i> Easy Practice
             </a>
-            <a href="/practice/configure.html?difficulty=moderate" class="dropdown-item" role="menuitem">
-              <i class="fas fa-chart-line"></i> Moderate Practice
+            <a href="/practice/configure.html?difficulty=moderate" class="dropdown-item" role="menuitem" tabindex="0">
+              <i class="fas fa-chart-line" aria-hidden="true"></i> Moderate Practice
             </a>
-            <a href="/practice/configure.html?difficulty=advanced" class="dropdown-item" role="menuitem">
-              <i class="fas fa-rocket"></i> Advanced Practice
+            <a href="/practice/configure.html?difficulty=advanced" class="dropdown-item" role="menuitem" tabindex="0">
+              <i class="fas fa-rocket" aria-hidden="true"></i> Advanced Practice
             </a>
-            <hr class="dropdown-divider">
-            <a href="/practice/instructions.html" class="dropdown-item" role="menuitem">
-              <i class="fas fa-info-circle"></i> Instructions
+            <hr class="dropdown-divider" aria-hidden="true">
+            <a href="/practice/instructions.html" class="dropdown-item" role="menuitem" tabindex="0">
+              <i class="fas fa-info-circle" aria-hidden="true"></i> Instructions
             </a>
           </div>
         </li>
-        <li class="nav-item">
-          <a href="/what-to-study/" class="nav-link" data-page="what-to-study">
-            <i class="fas fa-compass nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/what-to-study/" class="nav-link" data-page="what-to-study" role="menuitem">
+            <i class="fas fa-compass nav-icon" aria-hidden="true"></i>
             <span>What to Study</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a href="/subjects/" class="nav-link" data-page="subjects">
-            <i class="fas fa-book nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/subjects/" class="nav-link" data-page="subjects" role="menuitem">
+            <i class="fas fa-book nav-icon" aria-hidden="true"></i>
             <span>Subjects</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a href="/syllabus/" class="nav-link" data-page="syllabus">
-            <i class="fas fa-list-check nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/syllabus/" class="nav-link" data-page="syllabus" role="menuitem">
+            <i class="fas fa-list-check nav-icon" aria-hidden="true"></i>
             <span>Syllabus</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a href="/universities/" class="nav-link" data-page="universities">
-            <i class="fas fa-graduation-cap nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/universities/" class="nav-link" data-page="universities" role="menuitem">
+            <i class="fas fa-graduation-cap nav-icon" aria-hidden="true"></i>
             <span>Universities</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a href="/materials/" class="nav-link" data-page="materials">
-            <i class="fas fa-file-alt nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/materials/" class="nav-link" data-page="materials" role="menuitem">
+            <i class="fas fa-file-alt nav-icon" aria-hidden="true"></i>
             <span>Materials</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a href="/materials/novels.html" class="nav-link" data-page="novels">
-            <i class="fas fa-book-open nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/materials/novels.html" class="nav-link" data-page="novels" role="menuitem">
+            <i class="fas fa-book-open nav-icon" aria-hidden="true"></i>
             <span>Novels</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a href="/materials/recommended.html" class="nav-link" data-page="recommended-materials">
-            <i class="fas fa-list-ul nav-icon"></i>
+        <li class="nav-item" role="none">
+          <a href="/materials/recommended.html" class="nav-link" data-page="recommended-materials" role="menuitem">
+            <i class="fas fa-list-ul nav-icon" aria-hidden="true"></i>
             <span>Recommended Materials</span>
           </a>
         </li>
-        <li class="nav-item marketing-link">
-          <a href="/leaderboard/" class="nav-link" data-page="leaderboard">
-            <i class="fas fa-trophy nav-icon"></i>
+        <li class="nav-item marketing-link" role="none">
+          <a href="/leaderboard/" class="nav-link" data-page="leaderboard" role="menuitem">
+            <i class="fas fa-trophy nav-icon" aria-hidden="true"></i>
             <span>Leaderboard</span>
           </a>
         </li>
-        <li class="nav-item marketing-link">
-          <a href="/whatsapp/" class="nav-link whatsapp-nav-link" data-page="whatsapp">
-            <i class="fab fa-whatsapp nav-icon"></i>
+        <li class="nav-item marketing-link" role="none">
+          <a href="/whatsapp/" class="nav-link whatsapp-nav-link" data-page="whatsapp" role="menuitem">
+            <i class="fab fa-whatsapp nav-icon" aria-hidden="true"></i>
             <span>Community</span>
           </a>
         </li>
         <!-- App Links -->
-        <li class="nav-item app-link">
-          <a href="/dashboard/" class="nav-link" data-page="dashboard">
-            <i class="fas fa-gauge nav-icon"></i>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/" class="nav-link" data-page="dashboard" role="menuitem">
+            <i class="fas fa-gauge nav-icon" aria-hidden="true"></i>
             <span>Dashboard</span>
           </a>
         </li>
-        <li class="nav-item app-link">
-          <a href="/dashboard/practice.html" class="nav-link" data-page="practice-history">
-            <i class="fas fa-history nav-icon"></i>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/practice.html" class="nav-link" data-page="practice-history" role="menuitem">
+            <i class="fas fa-history nav-icon" aria-hidden="true"></i>
             <span>Practice History</span>
+          </a>
+        </li>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/results.html" class="nav-link" data-page="results" role="menuitem">
+            <i class="fas fa-chart-bar nav-icon" aria-hidden="true"></i>
+            <span>Results</span>
+          </a>
+        </li>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/progress.html" class="nav-link" data-page="progress" role="menuitem">
+            <i class="fas fa-arrow-trend-up nav-icon" aria-hidden="true"></i>
+            <span>Progress</span>
+          </a>
+        </li>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/saved.html" class="nav-link" data-page="saved" role="menuitem">
+            <i class="fas fa-bookmark nav-icon" aria-hidden="true"></i>
+            <span>Saved Questions</span>
+          </a>
+        </li>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/rewards.html" class="nav-link" data-page="rewards" role="menuitem">
+            <i class="fas fa-trophy nav-icon" aria-hidden="true"></i>
+            <span>Rewards</span>
+          </a>
+        </li>
+        <li class="nav-item app-link" role="none">
+          <a href="/dashboard/referrals.html" class="nav-link" data-page="referrals" role="menuitem">
+            <i class="fas fa-share-nodes nav-icon" aria-hidden="true"></i>
+            <span>Refer &amp; Earn</span>
+          </a>
+        </li>
+        <!-- Auth Links -->
+        <li class="nav-item auth-link" id="desktopGuestActions" role="none">
+          <a href="/auth/login.html" class="nav-link" role="menuitem">
+            <i class="fas fa-sign-in-alt nav-icon" aria-hidden="true"></i>
+            <span>Login</span>
+          </a>
+        </li>
+        <li class="nav-item auth-link" id="desktopSignupLink" role="none">
+          <a href="/auth/register.html" class="nav-link nav-signup" role="menuitem">
+            <i class="fas fa-user-plus nav-icon" aria-hidden="true"></i>
+            <span>Sign Up Free</span>
           </a>
         </li>
       </ul>
 
-      <!-- Right Actions -->
-      <div class="nav-actions">
-        <!-- Search -->
-        <button class="action-btn search-toggle" id="searchToggle" aria-label="Search" aria-expanded="false">
-          <i class="fas fa-search"></i>
+      <!-- Right side: Search + Mobile Toggle -->
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <!-- Search Button (desktop) -->
+        <button class="search-btn" id="searchBtn" aria-label="Open search" aria-controls="navSearch">
+          <i class="fas fa-search" aria-hidden="true"></i>
         </button>
-
-        <!-- Theme Toggle -->
-        <button class="action-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <i class="fas fa-moon theme-icon"></i>
-          <span class="theme-text">Dark</span>
-        </button>
-
-        <!-- Guest Actions -->
-        <div class="auth-actions" id="guestActions">
-          <a href="/auth/login.html" class="btn-nav btn-nav-outline">Login</a>
-          <a href="/auth/register.html" class="btn-nav btn-nav-filled">Sign Up Free</a>
-        </div>
-
-        <!-- Mobile Hamburger Toggle -->
+        <!-- Mobile Menu Toggle -->
         <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <span class="toggle-bar"></span>
           <span class="toggle-bar"></span>
@@ -169,69 +206,69 @@
     </div>
 
     <!-- Mobile Menu (slide-in) -->
-    <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu" id="mobileMenu" role="region" aria-label="Mobile navigation">
       <div class="mobile-menu-header">
         <span class="mobile-menu-title">Menu</span>
         <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
-          <i class="fas fa-times"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
-      <ul class="mobile-nav-links">
-        <li><a href="/" class="mobile-nav-link active" data-page="home" id="mobileHomeLink"><i class="fas fa-home"></i> Home</a></li>
-        <li>
-          <button class="mobile-nav-link mobile-dropdown-toggle" data-target="mobilePractice" aria-expanded="false" aria-haspopup="true">
-            <i class="fas fa-layer-group"></i> Practice <i class="fas fa-chevron-down icon-rotate"></i>
+      <ul class="mobile-nav-links" role="menubar">
+        <li role="none"><a href="/" class="mobile-nav-link active" data-page="home" id="mobileHomeLink" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> Home</a></li>
+        <li role="none">
+          <button class="mobile-nav-link mobile-dropdown-toggle" data-target="mobilePractice" aria-expanded="false" aria-haspopup="true" role="menuitem">
+            <i class="fas fa-layer-group" aria-hidden="true"></i> Practice <i class="fas fa-chevron-down icon-rotate" aria-hidden="true"></i>
           </button>
-          <ul class="mobile-submenu" id="mobilePractice">
-            <li><a href="/practice/configure.html?difficulty=easy"><i class="fas fa-seedling"></i> Easy Practice</a></li>
-            <li><a href="/practice/configure.html?difficulty=moderate"><i class="fas fa-chart-line"></i> Moderate Practice</a></li>
-            <li><a href="/practice/configure.html?difficulty=advanced"><i class="fas fa-rocket"></i> Advanced Practice</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a href="/practice/instructions.html"><i class="fas fa-info-circle"></i> Instructions</a></li>
+          <ul class="mobile-submenu" id="mobilePractice" role="menu">
+            <li role="none"><a href="/practice/configure.html?difficulty=easy" role="menuitem"><i class="fas fa-seedling" aria-hidden="true"></i> Easy Practice</a></li>
+            <li role="none"><a href="/practice/configure.html?difficulty=moderate" role="menuitem"><i class="fas fa-chart-line" aria-hidden="true"></i> Moderate Practice</a></li>
+            <li role="none"><a href="/practice/configure.html?difficulty=advanced" role="menuitem"><i class="fas fa-rocket" aria-hidden="true"></i> Advanced Practice</a></li>
+            <li role="none"><hr class="dropdown-divider" aria-hidden="true"></li>
+            <li role="none"><a href="/practice/instructions.html" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> Instructions</a></li>
           </ul>
         </li>
-        <li><a href="/what-to-study/" class="mobile-nav-link" data-page="what-to-study"><i class="fas fa-compass"></i> What to Study</a></li>
-        <li><a href="/subjects/" class="mobile-nav-link" data-page="subjects"><i class="fas fa-book"></i> Subjects</a></li>
-        <li><a href="/syllabus/" class="mobile-nav-link" data-page="syllabus"><i class="fas fa-list-check"></i> Syllabus</a></li>
-        <li><a href="/universities/" class="mobile-nav-link" data-page="universities"><i class="fas fa-graduation-cap"></i> University Finder</a></li>
-        <li><a href="/materials/" class="mobile-nav-link" data-page="materials"><i class="fas fa-file-alt"></i> Materials</a></li>
-        <li><a href="/materials/novels.html" class="mobile-nav-link" data-page="novels"><i class="fas fa-book-open"></i> Novels</a></li>
-        <li><a href="/materials/recommended.html" class="mobile-nav-link" data-page="recommended-materials"><i class="fas fa-list-ul"></i> Recommended Materials</a></li>
-        <li><a href="/leaderboard/" class="mobile-nav-link" data-page="leaderboard"><i class="fas fa-trophy"></i> Leaderboard</a></li>
-        <li><a href="/whatsapp/" class="mobile-nav-link" data-page="whatsapp"><i class="fab fa-whatsapp"></i> Community</a></li>
-        <li class="mobile-divider"></li>
-        <li id="mobileAppLinks" hidden>
-          <a href="/dashboard/" class="mobile-nav-link" data-page="dashboard"><i class="fas fa-gauge"></i> Dashboard</a>
-          <a href="/dashboard/practice.html" class="mobile-nav-link" data-page="practice-history"><i class="fas fa-history"></i> Practice History</a>
-          <a href="/dashboard/results.html" class="mobile-nav-link" data-page="results"><i class="fas fa-chart-bar"></i> Results</a>
-          <a href="/dashboard/progress.html" class="mobile-nav-link" data-page="progress"><i class="fas fa-arrow-trend-up"></i> Progress</a>
-          <a href="/dashboard/saved.html" class="mobile-nav-link" data-page="saved"><i class="fas fa-bookmark"></i> Saved Questions</a>
-          <a href="/dashboard/rewards.html" class="mobile-nav-link" data-page="rewards"><i class="fas fa-trophy"></i> Rewards</a>
-          <a href="/dashboard/referrals.html" class="mobile-nav-link" data-page="referrals"><i class="fas fa-share-nodes"></i> Refer &amp; Earn</a>
+        <li role="none"><a href="/what-to-study/" class="mobile-nav-link" data-page="what-to-study" role="menuitem"><i class="fas fa-compass" aria-hidden="true"></i> What to Study</a></li>
+        <li role="none"><a href="/subjects/" class="mobile-nav-link" data-page="subjects" role="menuitem"><i class="fas fa-book" aria-hidden="true"></i> Subjects</a></li>
+        <li role="none"><a href="/syllabus/" class="mobile-nav-link" data-page="syllabus" role="menuitem"><i class="fas fa-list-check" aria-hidden="true"></i> Syllabus</a></li>
+        <li role="none"><a href="/universities/" class="mobile-nav-link" data-page="universities" role="menuitem"><i class="fas fa-graduation-cap" aria-hidden="true"></i> University Finder</a></li>
+        <li role="none"><a href="/materials/" class="mobile-nav-link" data-page="materials" role="menuitem"><i class="fas fa-file-alt" aria-hidden="true"></i> Materials</a></li>
+        <li role="none"><a href="/materials/novels.html" class="mobile-nav-link" data-page="novels" role="menuitem"><i class="fas fa-book-open" aria-hidden="true"></i> Novels</a></li>
+        <li role="none"><a href="/materials/recommended.html" class="mobile-nav-link" data-page="recommended-materials" role="menuitem"><i class="fas fa-list-ul" aria-hidden="true"></i> Recommended Materials</a></li>
+        <li role="none"><a href="/leaderboard/" class="mobile-nav-link" data-page="leaderboard" role="menuitem"><i class="fas fa-trophy" aria-hidden="true"></i> Leaderboard</a></li>
+        <li role="none"><a href="/whatsapp/" class="mobile-nav-link" data-page="whatsapp" role="menuitem"><i class="fab fa-whatsapp" aria-hidden="true"></i> Community</a></li>
+        <li class="mobile-divider" role="separator" aria-hidden="true"></li>
+        <li id="mobileAppLinks" hidden role="none">
+          <a href="/dashboard/" class="mobile-nav-link" data-page="dashboard" role="menuitem"><i class="fas fa-gauge" aria-hidden="true"></i> Dashboard</a>
+          <a href="/dashboard/practice.html" class="mobile-nav-link" data-page="practice-history" role="menuitem"><i class="fas fa-history" aria-hidden="true"></i> Practice History</a>
+          <a href="/dashboard/results.html" class="mobile-nav-link" data-page="results" role="menuitem"><i class="fas fa-chart-bar" aria-hidden="true"></i> Results</a>
+          <a href="/dashboard/progress.html" class="mobile-nav-link" data-page="progress" role="menuitem"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i> Progress</a>
+          <a href="/dashboard/saved.html" class="mobile-nav-link" data-page="saved" role="menuitem"><i class="fas fa-bookmark" aria-hidden="true"></i> Saved Questions</a>
+          <a href="/dashboard/rewards.html" class="mobile-nav-link" data-page="rewards" role="menuitem"><i class="fas fa-trophy" aria-hidden="true"></i> Rewards</a>
+          <a href="/dashboard/referrals.html" class="mobile-nav-link" data-page="referrals" role="menuitem"><i class="fas fa-share-nodes" aria-hidden="true"></i> Refer &amp; Earn</a>
         </li>
-        <li class="mobile-divider"></li>
+        <li class="mobile-divider" role="separator" aria-hidden="true"></li>
         <!-- Mobile Auth -->
-        <li id="mobileGuestActions">
-          <a href="/auth/login.html" class="mobile-nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
-          <a href="/auth/register.html" class="mobile-nav-link mobile-signup"><i class="fas fa-user-plus"></i> Sign Up Free</a>
+        <li id="mobileGuestActions" role="none">
+          <a href="/auth/login.html" class="mobile-nav-link" role="menuitem"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login</a>
+          <a href="/auth/register.html" class="mobile-nav-link mobile-signup" role="menuitem"><i class="fas fa-user-plus" aria-hidden="true"></i> Sign Up Free</a>
         </li>
-        <li id="mobileUserActions" hidden>
-          <a href="/dashboard/profile.html" class="mobile-nav-link"><i class="fas fa-user"></i> Profile</a>
-          <a href="#" id="mobileLogoutBtn" class="mobile-nav-link" style="color: #EF4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        <li id="mobileUserActions" hidden role="none">
+          <a href="/dashboard/profile.html" class="mobile-nav-link" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i> Profile</a>
+          <a href="#" id="mobileLogoutBtn" class="mobile-nav-link" style="color: #EF4444;" role="menuitem"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</a>
         </li>
       </ul>
     </div>
     <div class="mobile-overlay" id="mobileOverlay"></div>
 
     <!-- Expandable Search Bar -->
-    <div class="nav-search" id="navSearch">
+    <div class="nav-search" id="navSearch" role="search">
       <div class="nav-search-inner">
-        <i class="fas fa-search search-icon"></i>
+        <i class="fas fa-search search-icon" aria-hidden="true"></i>
         <input type="text" id="globalSearch" placeholder="Search subjects, users, materials, novels…"
-               aria-label="Search Ace Varsity JAMB" role="combobox" aria-expanded="false"
+               aria-label="Search Ace Varsity JAMB content" role="combobox" aria-expanded="false"
                aria-controls="searchResults" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-        <button class="search-clear-input" id="searchClearInput" aria-label="Clear search" hidden><i class="fas fa-circle-xmark"></i></button>
-        <button class="search-close" id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
+        <button class="search-clear-input" id="searchClearInput" aria-label="Clear search input" hidden><i class="fas fa-circle-xmark" aria-hidden="true"></i></button>
+        <button class="search-close" id="searchClose" aria-label="Close search"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
     </div>
@@ -242,31 +279,32 @@
 <!-- BOTTOM NAVIGATION (mobile, signed-in users only) -->
 <!-- Mirrors the user's dashboard shortcuts as thumb-reachable tabs.
      Hidden by default (and on desktop); initBottomNav()/initAuthState()
-     in components.js reveal it once we know the user is logged in. -->
+     in components.js reveal it once we know the user is logged in.
+     Enhanced with accessibility attributes. -->
 <!-- ======================================== -->
-<nav class="bottom-nav" id="bottomNav" aria-label="Bottom navigation" hidden>
-  <a href="/dashboard/" class="bottom-nav-link" data-bottom-page="dashboard">
-    <i class="fas fa-gauge"></i>
+<nav class="bottom-nav" id="bottomNav" aria-label="Bottom navigation" role="navigation" hidden>
+  <a href="/dashboard/" class="bottom-nav-link" data-bottom-page="dashboard" aria-label="Dashboard">
+    <i class="fas fa-gauge" aria-hidden="true"></i>
     <span>Dashboard</span>
   </a>
-  <a href="/practice/" class="bottom-nav-link" data-bottom-page="practice">
-    <i class="fas fa-layer-group"></i>
+  <a href="/practice/" class="bottom-nav-link" data-bottom-page="practice" aria-label="Practice">
+    <i class="fas fa-layer-group" aria-hidden="true"></i>
     <span>Practice</span>
   </a>
-  <a href="/dashboard/rewards.html" class="bottom-nav-link" data-bottom-page="rewards">
-    <i class="fas fa-trophy"></i>
+  <a href="/dashboard/rewards.html" class="bottom-nav-link" data-bottom-page="rewards" aria-label="Rewards">
+    <i class="fas fa-trophy" aria-hidden="true"></i>
     <span>Reward</span>
   </a>
-  <button type="button" class="bottom-nav-link" id="bottomNavMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="bottomSheet">
-    <i class="fas fa-ellipsis"></i>
+  <button type="button" class="bottom-nav-link" id="bottomNavMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="bottomSheet" aria-label="More options">
+    <i class="fas fa-ellipsis" aria-hidden="true"></i>
     <span>More</span>
   </button>
-  <a href="/dashboard/profile.html" class="bottom-nav-link" data-bottom-page="profile">
-    <i class="fas fa-user"></i>
+  <a href="/dashboard/profile.html" class="bottom-nav-link" data-bottom-page="profile" aria-label="Profile">
+    <i class="fas fa-user" aria-hidden="true"></i>
     <span>Profile</span>
   </a>
-  <button type="button" class="bottom-nav-link bottom-nav-logout" id="bottomNavLogoutBtn">
-    <i class="fas fa-sign-out-alt"></i>
+  <button type="button" class="bottom-nav-link bottom-nav-logout" id="bottomNavLogoutBtn" aria-label="Logout">
+    <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
     <span>Logout</span>
   </button>
 </nav>
@@ -277,24 +315,24 @@
   <div class="bottom-sheet-handle"></div>
   <div class="bottom-sheet-header">
     <span>More</span>
-    <button type="button" class="bottom-sheet-close" id="bottomSheetClose" aria-label="Close">
-      <i class="fas fa-times"></i>
+    <button type="button" class="bottom-sheet-close" id="bottomSheetClose" aria-label="Close more links">
+      <i class="fas fa-times" aria-hidden="true"></i>
     </button>
   </div>
-  <div class="bottom-sheet-grid">
-    <a href="/syllabus/" class="bottom-sheet-item"><i class="fas fa-list-check"></i><span>Syllabus</span></a>
-    <a href="/materials/recommended.html" class="bottom-sheet-item"><i class="fas fa-list-ul"></i><span>Recommended Materials</span></a>
-    <a href="/materials/novels.html" class="bottom-sheet-item"><i class="fas fa-book-open"></i><span>Novels</span></a>
-    <a href="/materials/" class="bottom-sheet-item"><i class="fas fa-file-alt"></i><span>Materials</span></a>
-    <a href="/dashboard/referrals.html" class="bottom-sheet-item"><i class="fas fa-share-nodes"></i><span>Refer &amp; Earn</span></a>
-    <a href="/dashboard/practice.html" class="bottom-sheet-item"><i class="fas fa-history"></i><span>Practice History</span></a>
-    <a href="/dashboard/results.html" class="bottom-sheet-item"><i class="fas fa-chart-bar"></i><span>Results</span></a>
-    <a href="/dashboard/progress.html" class="bottom-sheet-item"><i class="fas fa-arrow-trend-up"></i><span>Progress</span></a>
-    <a href="/dashboard/saved.html" class="bottom-sheet-item"><i class="fas fa-bookmark"></i><span>Saved Questions</span></a>
-    <a href="/subjects/" class="bottom-sheet-item"><i class="fas fa-book"></i><span>Subjects</span></a>
-    <a href="/what-to-study/" class="bottom-sheet-item"><i class="fas fa-compass"></i><span>What to Study</span></a>
-    <a href="/universities/" class="bottom-sheet-item"><i class="fas fa-graduation-cap"></i><span>University Finder</span></a>
-    <a href="/leaderboard/" class="bottom-sheet-item"><i class="fas fa-trophy"></i><span>Leaderboard</span></a>
-    <a href="/whatsapp/" class="bottom-sheet-item"><i class="fab fa-whatsapp"></i><span>Community</span></a>
+  <div class="bottom-sheet-grid" role="menu">
+    <a href="/syllabus/" class="bottom-sheet-item" role="menuitem"><i class="fas fa-list-check" aria-hidden="true"></i><span>Syllabus</span></a>
+    <a href="/materials/recommended.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-list-ul" aria-hidden="true"></i><span>Recommended Materials</span></a>
+    <a href="/materials/novels.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-book-open" aria-hidden="true"></i><span>Novels</span></a>
+    <a href="/materials/" class="bottom-sheet-item" role="menuitem"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Materials</span></a>
+    <a href="/dashboard/referrals.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Refer &amp; Earn</span></a>
+    <a href="/dashboard/practice.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-history" aria-hidden="true"></i><span>Practice History</span></a>
+    <a href="/dashboard/results.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>Results</span></a>
+    <a href="/dashboard/progress.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i><span>Progress</span></a>
+    <a href="/dashboard/saved.html" class="bottom-sheet-item" role="menuitem"><i class="fas fa-bookmark" aria-hidden="true"></i><span>Saved Questions</span></a>
+    <a href="/subjects/" class="bottom-sheet-item" role="menuitem"><i class="fas fa-book" aria-hidden="true"></i><span>Subjects</span></a>
+    <a href="/what-to-study/" class="bottom-sheet-item" role="menuitem"><i class="fas fa-compass" aria-hidden="true"></i><span>What to Study</span></a>
+    <a href="/universities/" class="bottom-sheet-item" role="menuitem"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>University Finder</span></a>
+    <a href="/leaderboard/" class="bottom-sheet-item" role="menuitem"><i class="fas fa-trophy" aria-hidden="true"></i><span>Leaderboard</span></a>
+    <a href="/whatsapp/" class="bottom-sheet-item" role="menuitem"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>Community</span></a>
   </div>
 </div>
