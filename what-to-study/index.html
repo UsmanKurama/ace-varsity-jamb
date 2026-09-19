@@ -1,1 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
 
+    <!-- SEO Meta -->
+    <title>What Do You Want to Study? | Ace Varsity JAMB</title>
+    <meta name="description" content="Explore Nigerian university courses, JAMB UTME subject combinations and admission requirements with Ace Varsity JAMB. Find the right course for your academic path." />
+    <meta name="keywords" content="JAMB courses, university courses Nigeria, UTME subject combination, what to study, course requirements, JAMB admission" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng/what-to-study/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="What Do You Want to Study? | Ace Varsity JAMB" />
+    <meta property="og:description" content="Explore Nigerian university courses, JAMB UTME subject combinations and admission requirements." />
+    <meta property="og:url" content="https://jamb.acevarsity.com.ng/what-to-study/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://jamb.acevarsity.com.ng/assets/images/og-image.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What Do You Want to Study? | Ace Varsity JAMB" />
+    <meta name="twitter:description" content="Explore Nigerian university courses, JAMB UTME subject combinations and admission requirements." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/what-to-study.css" />
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jamb.acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What Do You Want to Study?",
+      "item": "https://jamb.acevarsity.com.ng/what-to-study/"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main>
+        <!-- ======================================== -->
+        <!-- PAGE HERO -->
+        <!-- ======================================== -->
+        <section class="page-hero wts-hero" aria-labelledby="page-hero-heading">
+            <div class="container">
+                <div class="page-hero-content">
+                    <div class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">What to Study</span>
+                    </div>
+                    <h1 id="page-hero-heading">What Do You Want to Study?</h1>
+                    <p class="page-hero-subtitle">
+                        Explore university courses, discover the subjects you need for JAMB, and find the right academic path for you.
+                    </p>
+
+                    <!-- Search -->
+                    <div class="wts-search-wrapper">
+                        <label for="courseSearch" class="sr-only">Search courses</label>
+                        <div class="wts-search">
+                            <i class="fas fa-search wts-search-icon" aria-hidden="true"></i>
+                            <input
+                                type="text"
+                                id="courseSearch"
+                                placeholder="Search courses..."
+                                aria-label="Search for a course, e.g. Medicine, Law, Computer Science"
+                                autocomplete="off"
+                            />
+                            <button type="button" class="wts-search-clear" id="courseSearchClear" aria-label="Clear search" hidden>
+                                <i class="fas fa-xmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="wts-example-searches">
+                            <span class="wts-example-label">Try:</span>
+                            <button type="button" class="wts-example-chip" data-example="Medicine">Medicine</button>
+                            <button type="button" class="wts-example-chip" data-example="Law">Law</button>
+                            <button type="button" class="wts-example-chip" data-example="Computer Science">Computer Science</button>
+                            <button type="button" class="wts-example-chip" data-example="Accounting">Accounting</button>
+                            <button type="button" class="wts-example-chip" data-example="Engineering">Engineering</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- QUICK STATS -->
+        <!-- ======================================== -->
+        <section class="wts-stats-section" aria-label="Course discovery overview">
+            <div class="container">
+                <div class="wts-stats">
+                    <div class="wts-stat-item">
+                        <span class="wts-stat-number" id="statCourseCount">0</span>
+                        <span class="wts-stat-label">Courses to Explore</span>
+                    </div>
+                    <div class="wts-stat-item">
+                        <span class="wts-stat-number" id="statSubjectCount">0</span>
+                        <span class="wts-stat-label">JAMB Subjects</span>
+                    </div>
+                    <div class="wts-stat-item">
+                        <span class="wts-stat-number" id="statFieldCount">0</span>
+                        <span class="wts-stat-label">Academic Fields</span>
+                    </div>
+                    <div class="wts-stat-item">
+                        <span class="wts-stat-number"><i class="fas fa-list-check" aria-hidden="true"></i></span>
+                        <span class="wts-stat-label">Sample Course Requirements</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- BROWSE BY FIELD -->
+        <!-- ======================================== -->
+        <section class="wts-fields-section" aria-labelledby="fields-heading">
+            <div class="container">
+                <div class="wts-section-header">
+                    <h2 id="fields-heading">Browse by Field</h2>
+                    <p>Not sure exactly what course you want? Start with a broad field of interest.</p>
+                </div>
+                <div class="wts-fields-grid" id="fieldsGrid" role="list">
+                    <!-- Field cards rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- "NOT SURE WHAT TO STUDY?" (subject matching) -->
+        <!-- ======================================== -->
+        <section class="wts-match-section" aria-labelledby="match-heading">
+            <div class="container">
+                <div class="wts-match-card reveal-up">
+                    <div class="wts-match-icon">
+                        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                    </div>
+                    <div class="wts-match-content">
+                        <h2 id="match-heading">Not sure what to study?</h2>
+                        <p>Tell us the JAMB subjects you are comfortable with and explore courses that may fit your combination.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" id="openMatchModalBtn">
+                        Explore With My Subjects <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- COURSE RESULTS -->
+        <!-- ======================================== -->
+        <section class="wts-results-section" aria-labelledby="results-heading">
+            <div class="container">
+                <div class="wts-results-toolbar">
+                    <div class="wts-results-heading-group">
+                        <h2 id="results-heading">
+                            <span id="resultsHeadingText">All Courses</span>
+                            <span class="wts-results-count" id="resultsCount">(0)</span>
+                        </h2>
+                    </div>
+
+                    <div class="wts-toolbar-actions">
+                        <!-- Desktop inline filters -->
+                        <div class="wts-inline-filters" id="inlineFilters">
+                            <div class="wts-filter-group">
+                                <label for="fieldFilterSelect">Field</label>
+                                <select id="fieldFilterSelect">
+                                    <option value="all">All Fields</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm" id="subjectFilterBtn">
+                                <i class="fas fa-sliders" aria-hidden="true"></i> JAMB Subjects
+                                <span class="wts-filter-badge" id="subjectFilterBadge" hidden>0</span>
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" id="clearFiltersBtn" hidden>
+                                Clear Filters
+                            </button>
+                        </div>
+
+                        <!-- Mobile: opens the filter bottom sheet -->
+                        <button type="button" class="btn btn-outline btn-sm wts-mobile-filter-btn" id="mobileFilterBtn">
+                            <i class="fas fa-sliders" aria-hidden="true"></i> Filters
+                            <span class="wts-filter-badge" id="mobileFilterBadge" hidden>0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active filter chips -->
+                <div class="wts-active-chips" id="activeChips" hidden></div>
+
+                <!-- Loading state -->
+                <div class="wts-loading" id="coursesLoading" hidden>
+                    <div class="wts-course-grid">
+                        <div class="wts-skeleton-card loading-shimmer"></div>
+                        <div class="wts-skeleton-card loading-shimmer"></div>
+                        <div class="wts-skeleton-card loading-shimmer"></div>
+                    </div>
+                </div>
+
+                <!-- Course grid -->
+                <div class="wts-course-grid" id="courseGrid"></div>
+
+                <!-- Empty state -->
+                <div class="wts-empty-state" id="noCoursesFound" hidden>
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <h3>No course found</h3>
+                    <p>Try searching for another course or browse by field.</p>
+                    <button type="button" class="btn btn-outline" id="clearSearchBtn">Clear Search</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- MOBILE FILTER BOTTOM SHEET -->
+    <!-- ======================================== -->
+    <div class="bottom-sheet-overlay" id="wtsFilterOverlay" hidden></div>
+    <div class="bottom-sheet wts-filter-sheet" id="wtsFilterSheet" hidden role="dialog" aria-modal="true" aria-labelledby="wtsFilterSheetTitle">
+        <div class="bottom-sheet-handle"></div>
+        <div class="bottom-sheet-header">
+            <span id="wtsFilterSheetTitle">Filter Courses</span>
+            <button type="button" class="bottom-sheet-close" id="wtsFilterSheetClose" aria-label="Close filters">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="wts-filter-sheet-body">
+            <div class="wts-filter-block">
+                <h4>Field</h4>
+                <div class="wts-filter-pills" id="mobileFieldPills"></div>
+            </div>
+            <div class="wts-filter-block">
+                <h4>JAMB Subjects You Plan to Write</h4>
+                <div class="wts-filter-pills wts-subject-pills" id="mobileSubjectPills"></div>
+            </div>
+        </div>
+        <div class="wts-filter-sheet-footer">
+            <button type="button" class="btn btn-outline btn-block" id="mobileFilterClearBtn">Clear</button>
+            <button type="button" class="btn btn-primary btn-block" id="mobileFilterApplyBtn">Find Courses</button>
+        </div>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- DESKTOP SUBJECT FILTER POPOVER (as a modal for accessibility/simplicity) -->
+    <!-- ======================================== -->
+    <div class="modal-overlay" id="subjectFilterModal" hidden role="dialog" aria-modal="true" aria-labelledby="subjectFilterModalTitle">
+        <div class="modal wts-subject-modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="subjectFilterModalTitle">Filter by JAMB Subjects</h3>
+                <button type="button" class="modal-close" id="subjectFilterModalClose" aria-label="Close">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="wts-modal-help">Select subjects you intend to write. We'll show courses whose sample requirements include a match.</p>
+                <div class="wts-filter-pills wts-subject-pills" id="desktopSubjectPills"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="desktopSubjectClearBtn">Clear</button>
+                <button type="button" class="btn btn-primary" id="desktopSubjectApplyBtn">Find Courses</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- "I KNOW MY SUBJECTS" MODAL -->
+    <!-- ======================================== -->
+    <div class="modal-overlay" id="matchModal" hidden role="dialog" aria-modal="true" aria-labelledby="matchModalTitle">
+        <div class="modal wts-subject-modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="matchModalTitle">Explore With My Subjects</h3>
+                <button type="button" class="modal-close" id="matchModalClose" aria-label="Close">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="wts-modal-help">Select the JAMB subjects you're comfortable with. We'll suggest courses that may fit.</p>
+                <div class="wts-filter-pills wts-subject-pills" id="matchSubjectPills"></div>
+                <p class="wts-disclaimer">
+                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                    This is only a course discovery tool. Always verify the current requirements for your chosen institution and programme before registration.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="matchClearBtn">Clear</button>
+                <button type="button" class="btn btn-primary" id="matchApplyBtn">Explore With My Subjects</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course detail modal is created dynamically in JS (see what-to-study.js), matching the pattern used by materials.js -->
+
+    <!-- ======================================== -->
+    <!-- FOOTER - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="footer-placeholder"></div>
+
+    <!-- ======================================== -->
+    <!-- SCRIPTS -->
+    <!-- ======================================== -->
+    <script>
+        // Load navbar
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        // Load footer
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/data/subjects-data.js"></script>
+    <script src="/js/data/courses-data.js"></script>
+    <script src="/js/pages/what-to-study.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>
