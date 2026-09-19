@@ -28,6 +28,7 @@
     { title: 'Moderate Practice', subtitle: 'Practice', href: '/practice/configure.html?difficulty=moderate', icon: 'fa-chart-line' },
     { title: 'Advanced Practice', subtitle: 'Practice', href: '/practice/configure.html?difficulty=advanced', icon: 'fa-rocket' },
     { title: 'Practice Instructions', subtitle: 'Practice', href: '/practice/instructions.html', icon: 'fa-circle-info' },
+    { title: 'What Do You Want to Study?', subtitle: 'Browse', href: '/what-to-study/', icon: 'fa-compass' },
     { title: 'All Subjects', subtitle: 'Browse', href: '/subjects/', icon: 'fa-book' },
     { title: 'JAMB Syllabus', subtitle: 'Browse', href: '/syllabus/', icon: 'fa-list-check' },
     { title: 'Study Materials', subtitle: 'Browse', href: '/materials/', icon: 'fa-file-alt' },
