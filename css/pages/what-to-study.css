@@ -1,0 +1,918 @@
+/* ======================================== */
+/* WHAT DO YOU WANT TO STUDY? - Ace JAMB */
+/* Extends main-style.css & components.css */
+/* Reuses .page-hero, .btn, .card, .badge, .modal, .bottom-sheet */
+/* ======================================== */
+
+/* ======================================== */
+/* PAGE HERO (same pattern as every other css/pages/*.css file --
+   main-style.css does not define this globally) */
+/* ======================================== */
+.page-hero {
+    padding: var(--space-12) 0 var(--space-8);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245,158,11,0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--text-white);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--space-4);
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-gold);
+}
+
+.breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.breadcrumb-current {
+    color: var(--text-white);
+    font-weight: var(--font-medium);
+}
+
+.page-hero h1 {
+    color: var(--text-white);
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: var(--space-3);
+}
+
+.page-hero-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(1rem, 2vw, var(--text-base));
+    max-width: 650px;
+    margin: 0 auto var(--space-6);
+    line-height: var(--leading-relaxed);
+}
+
+/* ======================================== */
+/* HERO / SEARCH */
+/* ======================================== */
+.wts-hero {
+    padding-bottom: var(--space-10);
+}
+
+.wts-search-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.wts-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all var(--transition-base);
+    backdrop-filter: blur(4px);
+}
+
+.wts-search:focus-within {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+.wts-search-icon {
+    position: absolute;
+    left: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.wts-search input {
+    width: 100%;
+    padding: 0.75rem 3rem 0.75rem 3rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-white);
+    font-size: var(--text-base);
+    font-family: var(--font-body);
+    min-height: 52px;
+}
+
+.wts-search input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.wts-search-clear {
+    position: absolute;
+    right: 0.5rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: var(--space-2);
+    min-height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    transition: background var(--transition-fast);
+}
+
+.wts-search-clear:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+}
+
+.wts-example-searches {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-top: var(--space-4);
+}
+
+.wts-example-label {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: var(--text-sm);
+    margin-right: var(--space-1);
+}
+
+.wts-example-chip {
+    padding: 0.35rem 0.9rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 32px;
+}
+
+.wts-example-chip:hover,
+.wts-example-chip:focus-visible {
+    background: var(--primary-gold);
+    border-color: var(--primary-gold);
+    color: var(--primary-blue);
+}
+
+/* ======================================== */
+/* QUICK STATS */
+/* ======================================== */
+.wts-stats-section {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    padding: var(--space-6) 0;
+}
+
+[data-theme="dark"] .wts-stats-section {
+    background: var(--bg-dark);
+}
+
+.wts-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .wts-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-5);
+    }
+}
+
+.wts-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.wts-stat-number {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--primary-blue);
+}
+
+[data-theme="dark"] .wts-stat-number {
+    color: var(--primary-gold-light);
+}
+
+.wts-stat-number i {
+    color: var(--primary-gold);
+    font-size: var(--text-xl);
+}
+
+.wts-stat-label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: var(--font-medium);
+}
+
+/* ======================================== */
+/* SECTION HEADER (shared) */
+/* ======================================== */
+.wts-section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto var(--space-8);
+}
+
+.wts-section-header h2 {
+    margin-bottom: var(--space-2);
+}
+
+.wts-section-header p {
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* ======================================== */
+/* BROWSE BY FIELD */
+/* ======================================== */
+.wts-fields-section {
+    padding: var(--space-12) 0 var(--space-10);
+    background: var(--bg-light);
+}
+
+[data-theme="dark"] .wts-fields-section {
+    background: var(--bg-dark);
+}
+
+.wts-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+}
+
+.wts-field-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-body);
+    transition: all var(--transition-base);
+    min-height: 44px;
+}
+
+[data-theme="dark"] .wts-field-card {
+    background: var(--bg-dark);
+}
+
+.wts-field-card:hover,
+.wts-field-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+.wts-field-card.active {
+    border-color: var(--primary-gold);
+    background: rgba(245, 158, 11, 0.07);
+}
+
+.wts-field-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.wts-field-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    line-height: var(--leading-snug);
+}
+
+.wts-field-count {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: var(--font-normal);
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+}
+
+/* ======================================== */
+/* "NOT SURE WHAT TO STUDY?" CARD */
+/* ======================================== */
+.wts-match-section {
+    padding: 0 0 var(--space-10);
+}
+
+.wts-match-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    color: var(--text-white);
+}
+
+.wts-match-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: rgba(245, 158, 11, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    color: var(--primary-gold);
+    flex-shrink: 0;
+}
+
+.wts-match-content {
+    flex: 1;
+}
+
+.wts-match-content h2 {
+    color: var(--text-white);
+    margin-bottom: var(--space-2);
+    font-size: var(--text-2xl);
+}
+
+.wts-match-content p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+}
+
+.wts-match-card .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .wts-match-card {
+        flex-direction: column;
+        text-align: center;
+        padding: var(--space-6);
+    }
+
+    .wts-match-card .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ======================================== */
+/* RESULTS TOOLBAR */
+/* ======================================== */
+.wts-results-section {
+    padding: var(--space-4) 0 var(--space-16);
+}
+
+.wts-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.wts-results-heading-group h2 {
+    font-size: var(--text-xl);
+    margin-bottom: 0;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+}
+
+.wts-results-count {
+    font-size: var(--text-sm);
+    font-weight: var(--font-normal);
+    color: var(--text-muted);
+}
+
+.wts-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.wts-inline-filters {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.wts-filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.wts-filter-group label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-weight: var(--font-medium);
+}
+
+.wts-filter-group select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    min-height: 40px;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .wts-filter-group select {
+    background: var(--bg-dark);
+}
+
+.wts-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    background: var(--primary-gold);
+    color: var(--primary-blue);
+    font-size: 0.65rem;
+    font-weight: var(--font-bold);
+    margin-left: var(--space-1);
+}
+
+.wts-mobile-filter-btn {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .wts-inline-filters {
+        display: none;
+    }
+    .wts-mobile-filter-btn {
+        display: inline-flex;
+    }
+}
+
+/* ======================================== */
+/* ACTIVE FILTER CHIPS */
+/* ======================================== */
+.wts-active-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+}
+
+.wts-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.3rem 0.75rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .wts-chip {
+    background: var(--bg-dark);
+}
+
+.wts-chip button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    min-height: auto;
+    min-width: auto;
+}
+
+.wts-chip button:hover {
+    color: var(--error-red);
+}
+
+/* ======================================== */
+/* COURSE GRID & CARDS */
+/* ======================================== */
+.wts-course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-5);
+}
+
+.wts-course-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: all var(--transition-base);
+}
+
+[data-theme="dark"] .wts-course-card {
+    background: var(--bg-dark);
+}
+
+@media (min-width: 769px) {
+    .wts-course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(245, 158, 11, 0.3);
+    }
+}
+
+.wts-course-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.wts-course-name {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin-bottom: 0;
+    font-weight: var(--font-semibold);
+}
+
+.wts-course-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.wts-course-description {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.wts-course-card .btn {
+    align-self: flex-start;
+    margin-top: var(--space-1);
+}
+
+/* ======================================== */
+/* SKELETON / LOADING */
+/* ======================================== */
+.wts-skeleton-card {
+    height: 190px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+}
+
+/* ======================================== */
+/* EMPTY STATE */
+/* ======================================== */
+.wts-empty-state {
+    text-align: center;
+    padding: var(--space-12) 0;
+}
+
+.wts-empty-state i {
+    font-size: 3rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+    display: block;
+}
+
+.wts-empty-state h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.wts-empty-state p {
+    color: var(--text-muted);
+    max-width: 400px;
+    margin: 0 auto var(--space-4);
+}
+
+/* ======================================== */
+/* FILTER PILLS (shared: mobile sheet, desktop modal, match modal) */
+/* ======================================== */
+.wts-filter-block + .wts-filter-block {
+    margin-top: var(--space-6);
+}
+
+.wts-filter-block h4 {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+    font-weight: var(--font-semibold);
+}
+
+.wts-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.wts-filter-pill {
+    padding: 0.4rem 0.9rem;
+    background: var(--bg-light);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 40px;
+}
+
+[data-theme="dark"] .wts-filter-pill {
+    background: var(--slate-800);
+}
+
+.wts-filter-pill:hover {
+    border-color: var(--primary-gold);
+}
+
+.wts-filter-pill.active {
+    background: var(--primary-gold);
+    border-color: var(--primary-gold);
+    color: var(--primary-blue);
+}
+
+.wts-subject-pills {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: var(--space-1);
+}
+
+/* ======================================== */
+/* MOBILE FILTER BOTTOM SHEET */
+/* ======================================== */
+.wts-filter-sheet-body {
+    padding: var(--space-2) 1.25rem 1rem;
+}
+
+.wts-filter-sheet-footer {
+    display: flex;
+    gap: var(--space-3);
+    padding: 0.75rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] .wts-filter-sheet-footer {
+    border-top-color: var(--slate-700);
+}
+
+/* ======================================== */
+/* SUBJECT / MATCH MODALS */
+/* ======================================== */
+.wts-subject-modal {
+    max-width: 560px;
+}
+
+.wts-modal-help {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+}
+
+.wts-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-top: var(--space-5);
+    margin-bottom: 0;
+}
+
+.wts-disclaimer i {
+    color: var(--primary-gold-dark);
+    margin-top: 0.15rem;
+}
+
+/* ======================================== */
+/* COURSE DETAIL MODAL (created dynamically in JS) */
+/* ======================================== */
+.wts-detail-modal {
+    max-width: 640px;
+}
+
+.wts-detail-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-3);
+}
+
+.wts-detail-section {
+    margin-top: var(--space-5);
+}
+
+.wts-detail-section h4 {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-weight: var(--font-semibold);
+}
+
+.wts-detail-section h4 i {
+    color: var(--primary-gold);
+}
+
+.wts-detail-section p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+.wts-requirement-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.wts-requirement-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+}
+
+[data-theme="dark"] .wts-requirement-item {
+    background: var(--slate-800);
+}
+
+.wts-requirement-item .req-badge {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.req-badge.required {
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--error-dark);
+}
+
+.req-badge.alternative {
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--info-blue);
+}
+
+.wts-career-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.wts-career-tag {
+    padding: 0.3rem 0.75rem;
+    background: var(--bg-light);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] .wts-career-tag {
+    background: var(--slate-800);
+    border-color: var(--slate-700);
+}
+
+.wts-institution-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.wts-institution-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+}
+
+[data-theme="dark"] .wts-institution-item {
+    background: var(--slate-800);
+}
+
+.wts-institution-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.wts-institution-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+}
+
+.wts-institution-meta {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.wts-sample-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    background: rgba(148, 163, 184, 0.2);
+    color: var(--text-muted);
+}
+
+.wts-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+}
+
+/* ======================================== */
+/* RESPONSIVE TWEAKS */
+/* ======================================== */
+@media (max-width: 480px) {
+    .wts-course-grid {
+        grid-template-columns: 1fr;
+    }
+    .wts-fields-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .wts-field-card {
+        padding: var(--space-3) var(--space-4);
+    }
+}

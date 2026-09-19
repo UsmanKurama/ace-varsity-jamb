@@ -1,0 +1,57 @@
+/* ======================================== */
+/* UNIVERSITY DETAIL - Ace JAMB */
+/* ======================================== */
+
+.uni-detail-hero {
+    padding: var(--space-10) 0 var(--space-6);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    color: var(--text-white);
+}
+.uni-detail-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.uni-detail-name { font-family: var(--font-heading); font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: var(--space-2); }
+.uni-detail-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.uni-detail-location { display: flex; align-items: center; gap: var(--space-2); color: rgba(255,255,255,0.85); }
+.uni-detail-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+.uni-detail-meta-strip { background: var(--bg-white); border-bottom: 1px solid var(--border-light); padding: var(--space-4) 0; }
+.uni-meta-row { display: flex; gap: var(--space-8); flex-wrap: wrap; }
+.uni-meta-item { text-align: center; }
+.uni-meta-num { display: block; font-size: var(--text-xl); font-weight: var(--font-bold); color: var(--primary-blue); }
+.uni-meta-label { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; }
+
+.uni-detail-body { padding: var(--space-10) 0; }
+.uni-detail-layout { display: grid; grid-template-columns: 1fr 280px; gap: var(--space-8); align-items: start; }
+
+.uni-section { margin-bottom: var(--space-10); }
+.uni-section-title { font-size: var(--text-xl); margin-bottom: var(--space-5); display: flex; align-items: center; gap: var(--space-2); }
+
+.uni-faculty-card { background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); margin-bottom: var(--space-4); overflow: hidden; }
+.uni-faculty-header { padding: var(--space-4) var(--space-5); display: flex; align-items: center; justify-content: space-between; cursor: pointer; background: var(--slate-50); }
+.uni-faculty-header h3 { margin: 0; font-size: var(--text-base); }
+.uni-faculty-header i.chev { transition: transform 0.2s; }
+.uni-faculty-card.open .uni-faculty-header i.chev { transform: rotate(180deg); }
+.uni-faculty-courses { display: none; padding: var(--space-4) var(--space-5); }
+.uni-faculty-card.open .uni-faculty-courses { display: block; }
+.uni-course-chip-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.uni-course-chip { display: inline-flex; align-items: center; gap: var(--space-2); background: var(--slate-100); color: var(--text-primary); padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); text-decoration: none; font-size: var(--text-sm); transition: all var(--transition-fast); }
+.uni-course-chip:hover { background: var(--primary-blue); color: var(--text-white); }
+
+.uni-sidebar-card { background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); }
+.uni-sidebar-card h4 { font-size: var(--text-base); margin-bottom: var(--space-3); }
+.uni-related-list { list-style: none; padding: 0; margin: 0; }
+.uni-related-list li { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-light); }
+.uni-related-list li:last-child { border-bottom: none; }
+.uni-related-list a { color: var(--text-primary); text-decoration: none; font-size: var(--text-sm); }
+.uni-related-list a:hover { color: var(--primary-blue); }
+
+.uni-loading-state, .uni-notfound-state { text-align: center; padding: var(--space-20) var(--space-5); }
+.uni-loading-state i, .uni-notfound-state i { font-size: 2rem; color: var(--border-medium); margin-bottom: var(--space-4); }
+
+@media (max-width: 900px) {
+    .uni-detail-layout { grid-template-columns: 1fr; }
+}
+
+[data-theme="dark"] .uni-faculty-card,
+[data-theme="dark"] .uni-sidebar-card { background: var(--bg-dark); border-color: var(--slate-700); }
+[data-theme="dark"] .uni-faculty-header { background: var(--slate-800); }
+[data-theme="dark"] .uni-course-chip { background: var(--slate-700); color: var(--text-white); }
