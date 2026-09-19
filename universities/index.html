@@ -1,1 +1,323 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- SEO Meta -->
+    <title>Nigerian University Finder | Universities, Courses & JAMB Requirements | Ace Varsity JAMB</title>
+    <meta name="description" content="Find Nigerian Federal, State and Private Universities by state, explore courses and faculties, and check JAMB subject combinations and admission requirements with Ace Varsity JAMB." />
+    <meta name="keywords" content="Nigerian universities, JAMB university finder, federal universities Nigeria, state universities Nigeria, private universities Nigeria, JAMB subject combinations, JAMB cut off mark" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng/universities/" />
+
+    <meta property="og:title" content="Nigerian University Finder | Ace Varsity JAMB" />
+    <meta property="og:description" content="Explore Nigerian universities, states, courses, faculties, JAMB subject combinations and admission requirements — all in one place." />
+    <meta property="og:url" content="https://jamb.acevarsity.com.ng/universities/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://jamb.acevarsity.com.ng/assets/images/og-image.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nigerian University Finder | Ace Varsity JAMB" />
+    <meta name="twitter:description" content="Explore Nigerian universities, states, courses, faculties and JAMB requirements — all in one place." />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/universities.css" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jamb.acevarsity.com.ng/" },
+    { "@type": "ListItem", "position": 2, "name": "University Finder", "item": "https://jamb.acevarsity.com.ng/universities/" }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <!-- ======================================== -->
+        <!-- HERO + UNIFIED GLOBAL SEARCH -->
+        <!-- ======================================== -->
+        <section class="page-hero" aria-labelledby="page-hero-heading">
+            <div class="container">
+                <div class="page-hero-content">
+                    <div class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/" class="breadcrumb-home-link">Home</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">University Finder</span>
+                    </div>
+                    <h1 id="page-hero-heading">Find Your University</h1>
+                    <p class="page-hero-subtitle">
+                        Explore Nigerian universities, states, courses, faculties, JAMB subject combinations and
+                        admission requirements — all in one place.
+                    </p>
+
+                    <div class="uni-search-wrapper">
+                        <div class="uni-search">
+                            <i class="fas fa-search uni-search-icon"></i>
+                            <input type="text" id="uniGlobalSearch" placeholder="Search universities, courses, JAMB subjects, scores, or states..." aria-label="Search the university finder" autocomplete="off" />
+                            <button type="button" class="uni-search-clear" id="uniSearchClear" aria-label="Clear search"><i class="fas fa-xmark"></i></button>
+                        </div>
+                        <div class="uni-search-suggestions" id="uniSearchSuggestions"></div>
+                    </div>
+
+                    <div class="uni-search-examples">
+                        <button type="button" class="uni-example-chip" data-example="University of Maiduguri">University of Maiduguri</button>
+                        <button type="button" class="uni-example-chip" data-example="Computer Science">Computer Science</button>
+                        <button type="button" class="uni-example-chip" data-example="Medicine">Medicine</button>
+                        <button type="button" class="uni-example-chip" data-example="250">JAMB 250</button>
+                        <button type="button" class="uni-example-chip" data-example="Mathematics Physics Chemistry">Mathematics + Physics + Chemistry</button>
+                        <button type="button" class="uni-example-chip" data-example="Borno">Borno</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- STATS STRIP (dynamic — never hardcoded) -->
+        <!-- ======================================== -->
+        <section class="uni-stats-strip">
+            <div class="container">
+                <div class="uni-stats-row">
+                    <div><span class="uni-stat-num" data-uni-stat="total">—</span><span class="uni-stat-label">Universities</span></div>
+                    <div><span class="uni-stat-num" data-uni-stat="federal">—</span><span class="uni-stat-label">Federal</span></div>
+                    <div><span class="uni-stat-num" data-uni-stat="state">—</span><span class="uni-stat-label">State</span></div>
+                    <div><span class="uni-stat-num" data-uni-stat="private">—</span><span class="uni-stat-label">Private</span></div>
+                    <div><span class="uni-stat-num" data-uni-stat="courses">—</span><span class="uni-stat-label">Courses Tracked</span></div>
+                    <div><span class="uni-stat-num" data-uni-stat="states">—</span><span class="uni-stat-label">States Covered</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- FILTERS + RESULTS -->
+        <!-- ======================================== -->
+        <section class="uni-filters-section" id="uniResultsSection" aria-labelledby="uni-filters-heading">
+            <div class="container">
+
+                <div class="uni-disclaimer">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <p>
+                        <strong>About this data:</strong> Admission requirements and cut-off marks change by institution
+                        and admission year. Ace Varsity JAMB does not guarantee admission. Always verify current
+                        requirements with JAMB and the university before making admission decisions. Records currently
+                        marked <strong>"Sample data"</strong> are illustrative placeholders used while the verified
+                        NUC/JAMB dataset is being compiled — they are not official figures.
+                    </p>
+                </div>
+
+                <h2 class="uni-filters-heading" id="uni-filters-heading">Find a University</h2>
+
+                <!-- Mobile filter trigger -->
+                <div class="uni-mobile-filter-bar">
+                    <button type="button" class="uni-mobile-filter-btn" data-open-drawer>
+                        <i class="fas fa-sliders"></i> Filters <span class="uni-mobile-filter-count" id="uniMobileFilterCount">0</span>
+                    </button>
+                    <select class="uni-select" data-sort-select style="width:auto;">
+                        <option value="relevance">Relevance</option>
+                        <option value="name_asc">Name A–Z</option>
+                        <option value="name_desc">Name Z–A</option>
+                        <option value="state_asc">State A–Z</option>
+                    </select>
+                </div>
+
+                <div class="uni-filters-layout">
+                    <!-- Desktop sidebar -->
+                    <aside class="uni-filters-sidebar">
+                        <div class="uni-filter-group">
+                            <div class="uni-filter-group-title">University Type</div>
+                            <div class="uni-type-pills">
+                                <button type="button" class="uni-pill active" data-type-pill="all">All</button>
+                                <button type="button" class="uni-pill" data-type-pill="federal">Federal</button>
+                                <button type="button" class="uni-pill" data-type-pill="state">State</button>
+                                <button type="button" class="uni-pill" data-type-pill="private">Private</button>
+                            </div>
+                        </div>
+
+                        <div class="uni-filter-group">
+                            <div class="uni-filter-group-title">State</div>
+                            <select class="uni-select" data-state-select>
+                                <option value="">All States</option>
+                            </select>
+                        </div>
+
+                        <div class="uni-filter-group">
+                            <div class="uni-filter-group-title">Popular Courses</div>
+                            <div class="uni-popular-courses" data-popular-courses></div>
+                        </div>
+
+                        <div class="uni-filter-group">
+                            <div class="uni-filter-group-title">My JAMB Score</div>
+                            <input type="number" class="uni-score-input" data-score-input placeholder="Enter JAMB score e.g. 250" min="0" max="400" />
+                            <div class="uni-score-pills" data-score-pills></div>
+                        </div>
+
+                        <button type="button" class="btn btn-outline uni-clear-all-btn" data-clear-all>Clear Filters</button>
+                    </aside>
+
+                    <!-- Results -->
+                    <div>
+                        <div class="uni-active-filters" id="uniActiveFilters" style="display:none;"></div>
+
+                        <div class="uni-results-header">
+                            <div class="uni-results-count" id="uniResultsCount">Loading…</div>
+                            <div class="uni-sort-wrapper" data-desktop-sort>
+                                <label for="uniSortDesktop">Sort</label>
+                                <select class="uni-select" id="uniSortDesktop" data-sort-select style="width:auto;">
+                                    <option value="relevance">Relevance</option>
+                                    <option value="name_asc">Name A–Z</option>
+                                    <option value="name_desc">Name Z–A</option>
+                                    <option value="state_asc">State A–Z</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="uni-grid" id="uniGrid"></div>
+
+                        <div class="uni-empty-state" id="uniEmptyState" style="display:none;">
+                            <i class="fas fa-magnifying-glass"></i>
+                            <h3>No results found</h3>
+                            <p>Try a different university, course, JAMB subject, score or state.</p>
+                            <button type="button" class="btn btn-outline" data-clear-all>Clear Filters</button>
+                        </div>
+
+                        <div class="uni-empty-state" id="uniErrorState" style="display:none;">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <h3>Couldn't load universities</h3>
+                            <p>There was a problem reaching the database. Please try again.</p>
+                            <button type="button" class="btn btn-outline" onclick="window.location.reload()">Retry</button>
+                        </div>
+
+                        <div class="uni-pagination" id="uniPagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- CTA -->
+        <!-- ======================================== -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-card reveal-up">
+                    <div class="cta-content">
+                        <h2 id="cta-heading">Found Your Course? Start Preparing.</h2>
+                        <p>Practice the JAMB subjects your chosen course requires, right here on Ace Varsity JAMB.</p>
+                        <div class="cta-actions">
+                            <a href="/practice/" class="btn btn-primary btn-lg">Start Practicing <i class="fas fa-arrow-right"></i></a>
+                            <a href="/subjects/" class="btn btn-outline-light btn-lg">Browse Subjects <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- MOBILE FILTER DRAWER -->
+    <!-- ======================================== -->
+    <div class="uni-filter-drawer-overlay" id="uniFilterDrawerOverlay"></div>
+    <div class="uni-filter-drawer" id="uniFilterDrawer" role="dialog" aria-modal="true" aria-label="Filters">
+        <div class="uni-drawer-handle"></div>
+        <div class="uni-drawer-header">
+            <h3 style="margin:0;">Filters</h3>
+            <button type="button" class="uni-drawer-close" data-close-drawer aria-label="Close filters"><i class="fas fa-xmark"></i></button>
+        </div>
+
+        <div class="uni-filter-group">
+            <div class="uni-filter-group-title">University Type</div>
+            <div class="uni-type-pills">
+                <button type="button" class="uni-pill active" data-type-pill="all">All</button>
+                <button type="button" class="uni-pill" data-type-pill="federal">Federal</button>
+                <button type="button" class="uni-pill" data-type-pill="state">State</button>
+                <button type="button" class="uni-pill" data-type-pill="private">Private</button>
+            </div>
+        </div>
+
+        <div class="uni-filter-group">
+            <div class="uni-filter-group-title">State</div>
+            <select class="uni-select" data-state-select>
+                <option value="">All States</option>
+            </select>
+        </div>
+
+        <div class="uni-filter-group">
+            <div class="uni-filter-group-title">Popular Courses</div>
+            <div class="uni-popular-courses" data-popular-courses></div>
+        </div>
+
+        <div class="uni-filter-group">
+            <div class="uni-filter-group-title">My JAMB Score</div>
+            <input type="number" class="uni-score-input" data-score-input placeholder="Enter JAMB score e.g. 250" min="0" max="400" />
+            <div class="uni-score-pills" data-score-pills></div>
+        </div>
+
+        <div class="uni-drawer-apply-bar">
+            <button type="button" class="btn btn-outline" style="flex:1;" data-clear-all>Clear</button>
+            <button type="button" class="btn btn-primary" style="flex:2;" data-apply-drawer>Show Results</button>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/pages/universities.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>
