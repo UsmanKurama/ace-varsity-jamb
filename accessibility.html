@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-    
+    <!-- Pinch-zoom is intentionally NOT restricted on this page (WCAG 1.4.4). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
     <!-- SEO Meta -->
-    <title>Accessibility - Ace Varsity JAMB | Inclusive Learning Platform</title>
-    <meta name="description" content="Ace Varsity JAMB is committed to making our platform accessible to all students. Learn about our accessibility features, standards compliance, and commitment to inclusive education." />
-    <meta name="keywords" content="accessibility, inclusive education, WCAG compliance, accessible learning, Ace Varsity JAMB accessibility" />
+    <title>Accessibility Statement - Ace Varsity JAMB</title>
+    <meta name="description" content="Ace Varsity JAMB accessibility statement: our WCAG 2.1 AA target, what works today, known limitations, and how to report a problem." />
+    <meta name="keywords" content="Ace Varsity JAMB accessibility, WCAG 2.1, accessible JAMB practice, screen reader" />
     <link rel="canonical" href="https://jamb.acevarsity.com.ng/accessibility.html" />
-    
+
     <!-- Open Graph -->
-    <meta property="og:title" content="Accessibility - Ace Varsity JAMB | Inclusive Learning Platform" />
-    <meta property="og:description" content="Ace Varsity JAMB is committed to making our platform accessible to all students." />
+    <meta property="og:title" content="Accessibility Statement - Ace Varsity JAMB" />
+    <meta property="og:description" content="What works, what does not yet, and how to report an accessibility problem at Ace Varsity JAMB." />
     <meta property="og:url" content="https://jamb.acevarsity.com.ng/accessibility.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://jamb.acevarsity.com.ng/assets/images/og-image.jpg" />
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Accessibility - Ace Varsity JAMB" />
-    <meta name="twitter:description" content="Ace Varsity JAMB is committed to making our platform accessible to all students." />
-    
+    <meta name="twitter:title" content="Accessibility Statement - Ace Varsity JAMB" />
+    <meta name="twitter:description" content="What works, what does not yet, and how to report an accessibility problem at Ace Varsity JAMB." />
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
@@ -32,7 +32,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
     <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
-    
+
     <!-- Stylesheets -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="/components/components.css" />
     <link rel="stylesheet" href="/css/animations.css" />
     <link rel="stylesheet" href="/css/pages/accessibility.css" />
+    <link rel="stylesheet" href="/css/pages/legal-shared.css" />
 
     <!-- Structured Data: Breadcrumb -->
     <script type="application/ld+json">
@@ -49,481 +50,169 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://jamb.acevarsity.com.ng/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Accessibility",
-      "item": "https://jamb.acevarsity.com.ng/accessibility.html"
-    }
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jamb.acevarsity.com.ng/"},
+    {"@type": "ListItem", "position": 2, "name": "Accessibility Statement", "item": "https://jamb.acevarsity.com.ng/accessibility.html"}
   ]
+}
+    </script>
+    <!-- Structured Data: WebPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Accessibility Statement",
+  "url": "https://jamb.acevarsity.com.ng/accessibility.html",
+  "dateModified": "2026-09-19",
+  "inLanguage": "en-NG",
+  "isPartOf": {"@type": "WebSite", "name": "Ace Varsity JAMB", "url": "https://jamb.acevarsity.com.ng/"}
 }
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- ======================================== -->
     <!-- NAVBAR - dynamic placeholder -->
-    <!-- ======================================== -->
     <div id="nav-bar"></div>
 
     <script>
-        // Safety net: if the reveal engine (components.js) never loads for any
-        // reason (network hiccup, blocked script, etc.), make sure .reveal
-        // content never stays invisible forever.
+        // Safety net: if the reveal engine (components.js) never loads,
+        // make sure .reveal content never stays invisible forever.
         setTimeout(function () {
             document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
                 .forEach(function (el) { el.classList.add('is-visible'); });
         }, 2500);
     </script>
 
-    <!-- ======================================== -->
-    <!-- MAIN CONTENT -->
-    <!-- ======================================== -->
-    <main>
-        <!-- ======================================== -->
+    <main id="main-content" class="legal-page" tabindex="-1">
         <!-- PAGE HERO -->
-        <!-- ======================================== -->
         <section class="page-hero" aria-labelledby="page-hero-heading">
             <div class="container">
                 <div class="page-hero-content">
-                    <div class="breadcrumb" aria-label="Breadcrumb">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
                         <a href="/" class="breadcrumb-home-link">Home</a>
-                        <span class="breadcrumb-separator">/</span>
-                        <span class="breadcrumb-current">Accessibility</span>
-                    </div>
+                        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                        <span class="breadcrumb-current" aria-current="page">Accessibility Statement</span>
+                    </nav>
                     <h1 id="page-hero-heading">Accessibility Statement</h1>
-                    <p class="page-hero-subtitle">
-                        Ace Varsity JAMB is committed to ensuring our platform is accessible to all students, 
-                        regardless of ability or disability. We believe in inclusive education for everyone.
-                    </p>
+                    <p class="page-hero-subtitle">Ace Varsity JAMB should work for every student. Here is what works today, what does not yet, and how to tell us.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ======================================== -->
-        <!-- ACCESSIBILITY CONTENT -->
-        <!-- ======================================== -->
-        <section class="accessibility-content-section" aria-labelledby="accessibility-heading">
+        <!-- CONTENT -->
+        <section class="accessibility-content-section" aria-label="Accessibility Statement text">
             <div class="container">
                 <div class="accessibility-wrapper">
-                    <!-- Last Updated & Quick Stats -->
-                    <div class="accessibility-header-info">
-                        <div class="accessibility-last-updated">
-                            <i class="fas fa-clock"></i>
-                            <span>Last Updated: <strong id="lastUpdatedDate">August 30, 2026</strong></span>
-                        </div>
-                        <div class="accessibility-quick-stats">
-                            <div class="quick-stat">
-                                <span class="quick-stat-number">WCAG</span>
-                                <span class="quick-stat-label">2.1 AA Compliant</span>
-                            </div>
-                            <div class="quick-stat">
-                                <span class="quick-stat-number">100%</span>
-                                <span class="quick-stat-label">Inclusive Design</span>
-                            </div>
-                            <div class="quick-stat">
-                                <span class="quick-stat-number">24/7</span>
-                                <span class="quick-stat-label">Accessibility Support</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Accessibility Content -->
+                    <div class="accessibility-header-info"><div class="accessibility-last-updated"><i class="fas fa-clock" aria-hidden="true"></i><span>Last updated: <time datetime="2026-09-19"><strong>September 19, 2026</strong></time></span></div></div>
+                    <aside class="legal-summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading"><i class="fas fa-bolt" aria-hidden="true"></i>The short version</h2>
+    <ul><li><strong>We aim for WCAG 2.1 Level AA</strong> and currently <strong>partially conform</strong>.</li><li><strong>This is our own review,</strong> not an independent audit.</li><li><strong>Every practice session is timed</strong> (you choose the length before you start).</li><li><strong>Known gaps are listed openly,</strong> such as the skip link, zoom on some pages and single-key shortcuts.</li><li><strong>Tell us about any barrier</strong> and we aim to reply within 2 business days.</li></ul>
+    <p class="legal-summary-note">This summary is for convenience only. The full text below is what applies.</p>
+</aside>
+                    <dl class="legal-facts">
+    <div class="legal-fact"><dt>Target standard</dt><dd>WCAG 2.1 Level AA</dd></div>
+    <div class="legal-fact"><dt>Status</dt><dd>Partially conforms</dd></div>
+    <div class="legal-fact"><dt>Reviewed</dt><dd>September 2026 (self-review)</dd></div>
+    <div class="legal-fact"><dt>We aim to reply within</dt><dd>2 business days</dd></div>
+</dl>
+                    <nav class="legal-toc" aria-label="On this page">
+    <details>
+        <summary><i class="fas fa-list-ul" aria-hidden="true"></i>On this page<span class="legal-toc-count">11 sections</span></summary>
+        <ol><li><a href="#section-1">1. Our commitment</a></li><li><a href="#section-2">2. Conformance status</a></li><li><a href="#section-3">3. What works today</a></li><li><a href="#section-4">4. Timed practice</a></li><li><a href="#section-5">5. Known limitations</a></li><li><a href="#section-6">6. Assistive technology and browsers</a></li><li><a href="#section-7">7. Make the Platform easier to use</a></li><li><a href="#section-8">8. Feedback and help</a></li><li><a href="#section-9">9. What we plan to fix</a></li><li><a href="#section-10">10. Technical details</a></li><li><a href="#section-11">11. Contact us</a></li></ol>
+    </details>
+</nav>
                     <div class="accessibility-content">
-                        <!-- Section 1 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-1">1. Our Commitment</h2>
-                            <p>
-                                At Ace Varsity JAMB, we believe that every student deserves equal access to 
-                                quality education and learning resources. We are committed to making our platform 
-                                accessible to all users, including those with disabilities, and we continuously 
-                                work to improve the accessibility of our services.
-                            </p>
-                            <div class="accessibility-highlight">
-                                <i class="fas fa-universal-access"></i>
-                                <div>
-                                    <strong>Our Promise:</strong> We are dedicated to ensuring that Ace Varsity JAMB 
-                                    is accessible to everyone, regardless of their abilities or disabilities.
-                                </div>
-                            </div>
-                        </div>
+<div class="accessibility-section legal-section"><h2 id="section-1">1. Our commitment</h2>
+<p>Ace Varsity JAMB is for every student preparing for JAMB, including students with disabilities, students using older or low-cost phones, and students with slow connections. We want everyone to be able to read our pages, practise, and understand their results. We support the aims of Nigeria's Discrimination Against Persons with Disabilities (Prohibition) Act 2018.</p>
+<p>This statement tells you honestly what works today, what does not yet, and how to reach us if you get stuck.</p>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-2">2. Conformance status</h2>
+<p>We aim to meet the <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.1</a> at Level AA. <strong>The Platform partially conforms</strong> with that standard: many parts meet it, and some do not yet (see "Known limitations").</p>
+<div class="accessibility-highlight"><i class="fas fa-info-circle" aria-hidden="true"></i><div><p><strong>How this statement was prepared.</strong> It is based on our own review of the Platform's pages and code in September 2026. It has not yet been checked by an independent accessibility auditor, and we have not yet run a full test with screen reader users. We will update it when we do.</p></div></div>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-3">3. What works today</h2>
+<ul class="legal-check">
+<li><strong>Keyboard use.</strong> Menus, forms and practice answers can be used with a keyboard. Answer options are standard radio buttons, so arrow keys and the space bar work. The <kbd>Esc</kbd> key closes menus.</li>
+<li><strong>Visible focus.</strong> Interactive elements show a focus outline. On the legal pages we have strengthened it so it stays clearly visible on light and dark backgrounds.</li>
+<li><strong>Forms.</strong> Form fields have visible labels, and error messages appear next to the field.</li>
+<li><strong>Images.</strong> Images have text alternatives. Most of the interface uses icons that sit beside a text label.</li>
+<li><strong>Readable text.</strong> Main text has strong colour contrast, and text sizes use relative units so they follow your browser's text-size setting.</li>
+<li><strong>Light and dark mode.</strong> A theme switch (labelled Dark or Light) is in the menu.</li>
+<li><strong>Reduced motion.</strong> Animations are switched off if your device is set to reduce motion.</li>
+<li><strong>Phones first.</strong> Layouts adapt to small screens, and the app can be installed and shows a helpful page when you are offline.</li>
+<li><strong>Structure.</strong> Pages use headings and page regions, and the legal pages have a "Skip to main content" link and an "On this page" menu.</li>
+</ul>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-4">4. Timed practice</h2>
+<p>Every practice session is timed, including Easy. You choose the length (from 5 to 120 minutes, depending on how many subjects you pick; the JAMB Mock Exam is always 1 or 2 hours) before you start, and the session is submitted when time is up. The timer runs on our servers and cannot currently be paused or extended.</p>
+<p>If a disability means you need more time to practise, please <a href="#section-8">tell us</a>. We would like to offer more flexibility and want your input. Please note that exam-day arrangements for candidates with disabilities are decided by JAMB, so contact JAMB directly about those.</p>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-5">5. Known limitations</h2>
+<p>We would rather tell you about these than hide them.</p>
+<ul class="legal-warn">
+<li><strong>Skip link.</strong> The "Skip to main content" link is on the legal pages only. It is not yet on every page.</li>
+<li><strong>Single-key shortcuts.</strong> Some pages (for example Practice, Results, Login, Sign Up and the dashboard) use single-letter or number keys as shortcuts. They cannot yet be turned off or changed, which can trigger by accident for voice-control and some assistive technology users. We removed them from the legal pages.</li>
+<li><strong>Zooming on mobile.</strong> On most pages other than the legal pages, pinch-to-zoom is restricted by the page settings. Your browser or phone's text-size and display-zoom settings still work.</li>
+<li><strong>Colour contrast.</strong> On some pages, secondary text in dark mode and some gold accents (such as hover and focus colours) are below the recommended contrast level. We fixed this on the legal pages.</li>
+<li><strong>Charts.</strong> Charts on the dashboard are drawn on a canvas and may not have a text alternative. The main figures (practices, questions answered, average score and streak) also appear as text on the dashboard.</li>
+<li><strong>Formulas and diagrams.</strong> Questions in subjects such as Mathematics, Physics and Fine Arts may use formulas or diagrams that are hard for screen reader users. If you find one, please report it so we can add a description.</li>
+<li><strong>Study materials.</strong> Materials are currently text pages on the site. If we add PDFs or videos later, we cannot promise they will be fully accessible (for example, that videos have captions).</li>
+<li><strong>Third parties.</strong> Our WhatsApp community, Google and Facebook sign-in, and embedded maps are run by others and are outside our control.</li>
+</ul>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-6">6. Assistive technology and browsers</h2>
+<p>We build for current versions of Chrome, Safari, Firefox and Edge on Android, iOS, Windows and macOS, and for common assistive technology such as TalkBack, VoiceOver and NVDA. We have not yet carried out a formal test with each of them, so if something does not work for you, please tell us which browser, device and assistive technology you use.</p>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-7">7. Make the Platform easier to use</h2><p>Tips for adjusting the Platform to suit you. Tap one to open it.</p><details class="guide"><summary><i class="fas fa-moon" aria-hidden="true"></i>Switch to dark or light mode</summary><div class="guide-body"><ol class="guide-steps"><li>Open the menu (on a phone, tap the menu button at the top).</li><li>Choose <strong>Dark</strong> or <strong>Light</strong>. Your choice is remembered on this device.</li></ol></div></details><details class="guide"><summary><i class="fas fa-text-height" aria-hidden="true"></i>Make text bigger</summary><div class="guide-body"><ol class="guide-steps"><li><strong>Computer:</strong> hold <kbd>Ctrl</kbd> (or <kbd>Cmd</kbd> on Mac) and press <kbd>+</kbd>.</li><li><strong>Android:</strong> Settings → Display → Font size and style.</li><li><strong>iPhone:</strong> Settings → Display &amp; Brightness → Text Size.</li></ol><p class="guide-tip">The legal pages also allow pinch-to-zoom on your phone.</p></div></details><details class="guide"><summary><i class="fas fa-wind" aria-hidden="true"></i>Reduce animations</summary><div class="guide-body"><ol class="guide-steps"><li><strong>iPhone:</strong> Settings → Accessibility → Motion → Reduce Motion.</li><li><strong>Android:</strong> Settings → Accessibility → Remove animations.</li><li><strong>Windows or Mac:</strong> turn on the system's "reduce motion" (or "show animations" off) setting.</li><li>We follow your device setting automatically.</li></ol></div></details><details class="guide"><summary><i class="fas fa-keyboard" aria-hidden="true"></i>Use the keyboard</summary><div class="guide-body"><ul class="guide-bullets"><li><kbd>Tab</kbd> moves forward and <kbd>Shift</kbd> + <kbd>Tab</kbd> moves back through links and buttons.</li><li><kbd>Enter</kbd> opens a link or button. <kbd>Space</kbd> also presses buttons.</li><li>On practice questions, use the arrow keys to move between answer options and <kbd>Space</kbd> to choose one.</li><li><kbd>Esc</kbd> closes menus.</li><li>On the Subjects, Syllabus, Materials, Novels and FAQ pages, <kbd>Ctrl</kbd> (or <kbd>Cmd</kbd>) + <kbd>K</kbd> moves you to the page search.</li></ul></div></details><details class="guide"><summary><i class="fas fa-assistive-listening-systems" aria-hidden="true"></i>Use a screen reader</summary><div class="guide-body"><ol class="guide-steps"><li><strong>Android:</strong> turn on TalkBack in Settings → Accessibility.</li><li><strong>iPhone:</strong> turn on VoiceOver in Settings → Accessibility.</li><li><strong>Windows:</strong> use NVDA or Narrator.</li><li>On the legal pages, use the "On this page" menu to jump between sections.</li></ol></div></details></div>
+<div class="accessibility-section legal-section"><h2 id="section-8">8. Feedback and help</h2>
+<p>If you find a barrier, or you need something in a different format, please tell us. We treat accessibility reports as a priority and aim to reply <strong>within 2 business days</strong>.</p>
+<details class="guide"><summary><i class="fas fa-universal-access" aria-hidden="true"></i>How to report an accessibility problem</summary><div class="guide-body"><ol class="guide-steps"><li>Email <a href="mailto:acevarsityng@gmail.com?subject=Accessibility%20feedback">acevarsityng@gmail.com</a> with <strong>Accessibility feedback</strong> in the subject, or use the <a href='/contact.html'>Contact page</a>.</li><li>Tell us the page address, what you were trying to do, and what got in the way.</li><li>Tell us your device, browser and any assistive technology you use (optional but helpful).</li><li>Tell us how you would like us to reply.</li></ol></div></details>
+<p>If you are not happy with our reply, email us again with <strong>Accessibility escalation</strong> in the subject and we will look at it again.</p>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-9">9. What we plan to fix</h2>
+<p>These are the improvements we are working towards. We will update this page as they are done:</p>
+<ul>
+<li>Add the "Skip to main content" link to every page.</li>
+<li>Allow pinch-to-zoom on all pages.</li>
+<li>Remove or allow turning off single-key shortcuts.</li>
+<li>Raise colour contrast to at least 4.5:1 for text everywhere, including dark mode.</li>
+<li>Add text alternatives for charts, and descriptions for diagrams in questions.</li>
+<li>Test with screen reader users and arrange an independent accessibility review.</li>
+</ul>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-10">10. Technical details</h2>
+<p>The Platform is built with HTML, CSS and JavaScript, and uses WAI-ARIA where needed. Its accessibility depends on those technologies working in your browser. We assessed it against WCAG 2.1 Level AA using code review and browser checks.</p>
+</div>
+<div class="accessibility-section legal-section"><h2 id="section-11">11. Contact us</h2>
+<p>Accessibility questions or requests:</p>
+<div class="accessibility-contact">
+    <div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:acevarsityng@gmail.com">acevarsityng@gmail.com</a></div>
+    <div class="contact-item"><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/2349034363005" target="_blank" rel="noopener">WhatsApp: +234 903 436 3005</a></div>
+    <div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+2349034363005">Call: +234 903 436 3005</a></div>
+</div>
+<p class="legal-note">Support hours: Monday to Friday, 9:00 am to 6:00 pm (WAT). Email is usually answered within one business day. You can also use our <a href="/contact.html">contact form</a>.</p>
+</div>
 
-                        <!-- Section 2 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-2">2. Accessibility Standards</h2>
-                            <p>
-                                We strive to meet and exceed the Web Content Accessibility Guidelines (WCAG) 2.1 
-                                Level AA standards. Our accessibility goals include:
-                            </p>
-                            <ul>
-                                <li><strong>Perceivable:</strong> Content is presented in ways that all users can perceive</li>
-                                <li><strong>Operable:</strong> Interface components are operable by all users</li>
-                                <li><strong>Understandable:</strong> Information and operation are understandable</li>
-                                <li><strong>Robust:</strong> Content is robust enough to work with assistive technologies</li>
-                            </ul>
-                            <p>
-                                We regularly test our platform using automated tools and manual testing to ensure 
-                                compliance with these standards.
-                            </p>
-                        </div>
-
-                        <!-- Section 3 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-3">3. Accessibility Features</h2>
-                            <p>
-                                Ace Varsity JAMB includes the following accessibility features:
-                            </p>
-                            
-                            <h3>3.1 Keyboard Navigation</h3>
-                            <ul>
-                                <li>All interactive elements are accessible via keyboard</li>
-                                <li>Clear focus indicators for keyboard navigation</li>
-                                <li>Logical tab order throughout the platform</li>
-                                <li>Skip-to-content links for easier navigation</li>
-                            </ul>
-
-                            <h3>3.2 Screen Reader Compatibility</h3>
-                            <ul>
-                                <li>Semantic HTML structure for proper screen reader interpretation</li>
-                                <li>ARIA labels and landmarks for enhanced navigation</li>
-                                <li>Alternative text for all meaningful images</li>
-                                <li>Proper heading hierarchy for content structure</li>
-                            </ul>
-
-                            <h3>3.3 Visual Accessibility</h3>
-                            <ul>
-                                <li>Sufficient color contrast (meeting WCAG AA standards)</li>
-                                <li>Resizable text without loss of content or functionality</li>
-                                <li>Clear and readable typography</li>
-                                <li>Alternative text for visual content</li>
-                            </ul>
-
-                            <h3>3.4 Cognitive Accessibility</h3>
-                            <ul>
-                                <li>Clear and consistent navigation throughout the platform</li>
-                                <li>Simple and intuitive user interface</li>
-                                <li>Plain language content with clear explanations</li>
-                                <li>Predictable and consistent interaction patterns</li>
-                            </ul>
-                            
-                            <div class="accessibility-highlight">
-                                <i class="fas fa-keyboard"></i>
-                                <div>
-                                    <strong>Keyboard Users:</strong> Press <kbd>Tab</kbd> to navigate through 
-                                    interactive elements. Press <kbd>Space</kbd> or <kbd>Enter</kbd> to activate 
-                                    buttons and links. Press <kbd>Ctrl+K</kbd> to access the search feature.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 4 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-4">4. Color Contrast</h2>
-                            <p>
-                                We maintain high color contrast ratios to ensure readability for users with 
-                                visual impairments:
-                            </p>
-                            <ul>
-                                <li><strong>Normal Text:</strong> Contrast ratio of at least 4.5:1</li>
-                                <li><strong>Large Text:</strong> Contrast ratio of at least 3:1</li>
-                                <li><strong>Interactive Elements:</strong> Clear visual distinction for buttons and links</li>
-                                <li><strong>Focus Indicators:</strong> Visible focus states for keyboard navigation</li>
-                            </ul>
-                            <p>
-                                We use contrast checking tools during development to ensure all text meets 
-                                accessibility standards.
-                            </p>
-                        </div>
-
-                        <!-- Section 5 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-5">5. Font and Text Options</h2>
-                            <p>
-                                We provide several features to ensure text readability:
-                            </p>
-                            <ul>
-                                <li><strong>Font Size:</strong> Users can resize text using browser zoom functionality</li>
-                                <li><strong>Font Family:</strong> Clean, readable fonts (Inter and Poppins) for optimal legibility</li>
-                                <li><strong>Line Height:</strong> Generous line spacing for improved readability</li>
-                                <li><strong>Paragraph Width:</strong> Optimal reading width for comfortable reading</li>
-                                <li><strong>Text Alignment:</strong> Left-aligned text for easier reading</li>
-                            </ul>
-                            <p>
-                                You can adjust text size using your browser's zoom feature (<kbd>Ctrl</kbd> + <kbd>+</kbd> 
-                                or <kbd>Ctrl</kbd> + <kbd>-</kbd> on Windows, or <kbd>Cmd</kbd> + <kbd>+</kbd> 
-                                and <kbd>Cmd</kbd> + <kbd>-</kbd> on Mac).
-                            </p>
-                        </div>
-
-                        <!-- Section 6 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-6">6. Images and Multimedia</h2>
-                            <p>
-                                We ensure that all visual content is accessible:
-                            </p>
-                            <ul>
-                                <li><strong>Images:</strong> All meaningful images have descriptive alternative text</li>
-                                <li><strong>Decorative Images:</strong> Decorative images are marked for screen readers to skip</li>
-                                <li><strong>Icons:</strong> Icons include aria-hidden attributes when decorative</li>
-                                <li><strong>Videos:</strong> All video content includes closed captions</li>
-                                <li><strong>Audio:</strong> Transcripts are available for audio content</li>
-                            </ul>
-                        </div>
-
-                        <!-- Section 7 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-7">7. Forms and Input</h2>
-                            <p>
-                                All forms on Ace Varsity JAMB are designed with accessibility in mind:
-                            </p>
-                            <ul>
-                                <li><strong>Labels:</strong> All form fields have associated labels</li>
-                                <li><strong>Placeholders:</strong> Placeholder text is used appropriately</li>
-                                <li><strong>Error Messages:</strong> Clear error messages with instructions for correction</li>
-                                <li><strong>Required Fields:</strong> Required fields are clearly marked</li>
-                                <li><strong>Validation:</strong> Real-time validation with accessible feedback</li>
-                            </ul>
-                        </div>
-
-                        <!-- Section 8 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-8">8. Practice Questions Accessibility</h2>
-                            <p>
-                                Our practice question system is designed to be accessible to all users:
-                            </p>
-                            <ul>
-                                <li><strong>Question Text:</strong> Clear and readable question text</li>
-                                <li><strong>Options:</strong> Radio buttons and checkboxes are keyboard accessible</li>
-                                <li><strong>Navigation:</strong> Clear navigation between questions</li>
-                                <li><strong>Feedback:</strong> Immediate and clear feedback on answers</li>
-                                <li><strong>Timing:</strong> No time limits on practice sessions</li>
-                                <li><strong>Progress:</strong> Clear progress indicators</li>
-                            </ul>
-                            <div class="accessibility-highlight">
-                                <i class="fas fa-book-open"></i>
-                                <div>
-                                    <strong>Practice Accessibility:</strong> We ensure that our practice sessions 
-                                    are accessible to all students, with clear instructions and feedback at every step.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 9 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-9">9. Mobile Accessibility</h2>
-                            <p>
-                                Ace Varsity JAMB is fully responsive and accessible on mobile devices:
-                            </p>
-                            <ul>
-                                <li><strong>Touch Targets:</strong> Minimum 44px touch targets for all interactive elements</li>
-                                <li><strong>Responsive Design:</strong> Content adapts to all screen sizes</li>
-                                <li><strong>Screen Orientation:</strong> Works in both portrait and landscape modes</li>
-                                <li><strong>Zoom:</strong> Supports pinch-to-zoom and text scaling</li>
-                                <li><strong>Mobile Navigation:</strong> Accessible hamburger menu with ARIA support</li>
-                            </ul>
-                            <p>
-                                Our platform is designed to work seamlessly on both desktop and mobile devices, 
-                                including lower-end Android phones commonly used by Nigerian students.
-                            </p>
-                        </div>
-
-                        <!-- Section 10 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-10">10. Assistive Technology Support</h2>
-                            <p>
-                                Ace Varsity JAMB is compatible with the following assistive technologies:
-                            </p>
-                            <ul>
-                                <li><strong>Screen Readers:</strong> JAWS, NVDA, VoiceOver, TalkBack</li>
-                                <li><strong>Text-to-Speech:</strong> Browser-based text-to-speech tools</li>
-                                <li><strong>Speech Recognition:</strong> Voice control and dictation tools</li>
-                                <li><strong>Screen Magnifiers:</strong> Built-in browser zoom and magnifiers</li>
-                                <li><strong>Braille Displays:</strong> Compatible with standard braille display technology</li>
-                            </ul>
-                        </div>
-
-                        <!-- Section 11 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-11">11. Testing and Evaluation</h2>
-                            <p>
-                                We conduct regular accessibility testing using:
-                            </p>
-                            <ul>
-                                <li><strong>Automated Tools:</strong> WAVE, axe DevTools, Lighthouse</li>
-                                <li><strong>Manual Testing:</strong> Keyboard-only navigation testing</li>
-                                <li><strong>Screen Reader Testing:</strong> Testing with JAWS, NVDA, and VoiceOver</li>
-                                <li><strong>User Testing:</strong> Feedback from users with disabilities</li>
-                                <li><strong>Regular Audits:</strong> Quarterly accessibility audits</li>
-                            </ul>
-                            <p>
-                                We are committed to continuously improving accessibility based on test results 
-                                and user feedback.
-                            </p>
-                        </div>
-
-                        <!-- Section 12 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-12">12. Known Limitations</h2>
-                            <p>
-                                While we strive for full accessibility, there may be some limitations:
-                            </p>
-                            <ul>
-                                <li>Some third-party content may not be fully accessible</li>
-                                <li>Older browser versions may not support all accessibility features</li>
-                                <li>Some interactive features may have limited assistive technology support</li>
-                                <li>Complex diagrams or infographics may require alternative text descriptions</li>
-                            </ul>
-                            <p>
-                                We are actively working to address these limitations and improve accessibility 
-                                across our platform.
-                            </p>
-                        </div>
-
-                        <!-- Section 13 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-13">13. Feedback and Support</h2>
-                            <p>
-                                We value your feedback and are committed to improving our accessibility. If you 
-                                encounter any accessibility barriers while using Ace Varsity JAMB, please let us know:
-                            </p>
-                            <ul>
-                                <li>Describe the accessibility issue you encountered</li>
-                                <li>Provide the page URL where you experienced the issue</li>
-                                <li>Tell us about the assistive technology you are using</li>
-                                <li>Suggest any improvements you would like to see</li>
-                            </ul>
-                            <div class="accessibility-contact">
-                                <div class="contact-item">
-                                    <i class="fas fa-envelope"></i>
-                                    <a href="mailto:acevarsityng@gmail.com">acevarsityng@gmail.com</a>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fab fa-whatsapp"></i>
-                                    <a href="https://wa.me/2349034363005" target="_blank">+234 903 436 3005</a>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fas fa-phone"></i>
-                                    <a href="tel:09034363005">+234 903 436 3005</a>
-                                </div>
-                            </div>
-                            <p>
-                                We strive to respond to all accessibility inquiries within 48 hours and resolve 
-                                issues as quickly as possible.
-                            </p>
-                        </div>
-
-                        <!-- Section 14 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-14">14. Accessibility Statement</h2>
-                            <p>
-                                Ace Varsity JAMB is committed to ensuring digital accessibility for people with 
-                                disabilities. We are continually improving the user experience for everyone and 
-                                applying relevant accessibility standards to achieve this goal.
-                            </p>
-                            <p>
-                                We view accessibility as an ongoing commitment and an essential part of our 
-                                mission to provide quality education to all Nigerian students.
-                            </p>
-                        </div>
-
-                        <!-- Section 15 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-15">15. Future Accessibility Goals</h2>
-                            <p>
-                                We are committed to continuing our accessibility journey with the following goals:
-                            </p>
-                            <ul>
-                                <li>Achieve WCAG 2.2 AA compliance</li>
-                                <li>Implement more advanced accessibility features</li>
-                                <li>Provide more accessibility training for our team</li>
-                                <li>Expand accessibility testing with diverse users</li>
-                                <li>Regularly update our accessibility statement</li>
-                            </ul>
-                            <div class="accessibility-highlight">
-                                <i class="fas fa-chart-line"></i>
-                                <div>
-                                    <strong>Our Journey:</strong> We are committed to continuously improving 
-                                    accessibility and ensuring that Ace Varsity JAMB is a platform where every 
-                                    student can learn and succeed.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 16 -->
-                        <div class="accessibility-section">
-                            <h2 id="section-16">16. Acknowledgment</h2>
-                            <p>
-                                Thank you for choosing Ace Varsity JAMB. We are committed to providing an 
-                                accessible learning experience for all students. Your feedback helps us improve 
-                                and ensure that our platform serves everyone effectively.
-                            </p>
-                            <p>
-                                <strong>Inclusive education for all. Prepare Smart. Score Higher.</strong>
-                            </p>
-                            <div class="accessibility-acknowledgment">
-                                <i class="fas fa-check-circle"></i>
-                                <span>Accessible Learning. Equal Opportunity. Prepare Smart. Score Higher.</span>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- ======================================== -->
-                    <!-- RELATED LEGAL PAGES -->
-                    <!-- ======================================== -->
                     <div class="accessibility-related">
-                        <h3>Other Legal Pages</h3>
-                        <div class="related-links">
-                            <a href="/privacy.html" class="related-link">
-                                <i class="fas fa-shield-alt"></i>
-                                Privacy Policy
-                            </a>
-                            <a href="/terms.html" class="related-link">
-                                <i class="fas fa-file-contract"></i>
-                                Terms of Service
-                            </a>
-                            <a href="/disclaimer.html" class="related-link">
-                                <i class="fas fa-exclamation-triangle"></i>
-                                Disclaimer
-                            </a>
-                            <a href="/copyright.html" class="related-link">
-                                <i class="fas fa-copyright"></i>
-                                Copyright Policy
-                            </a>
-                        </div>
+                        <h3>Other Legal &amp; Help Pages</h3>
+                        <div class="related-links"><a href="/privacy.html" class="related-link"><i class="fas fa-shield-alt" aria-hidden="true"></i>Privacy Policy</a><a href="/terms.html" class="related-link"><i class="fas fa-file-contract" aria-hidden="true"></i>Terms of Service</a><a href="/disclaimer.html" class="related-link"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Disclaimer</a><a href="/copyright.html" class="related-link"><i class="fas fa-copyright" aria-hidden="true"></i>Copyright Policy</a><a href="/contact.html" class="related-link"><i class="fas fa-headset" aria-hidden="true"></i>Contact Us</a></div>
                     </div>
 
-                    <!-- ======================================== -->
-                    <!-- ACCESSIBILITY ACTIONS -->
-                    <!-- ======================================== -->
-                    <div class="accessibility-actions">
-                        <button class="btn btn-outline" id="printAccessibility">
-                            <i class="fas fa-print"></i> Print Statement
-                        </button>
-                        <button class="btn btn-outline" id="downloadAccessibility">
-                            <i class="fas fa-file-pdf"></i> Download PDF
-                        </button>
+                    <div class="legal-actions">
+                        <button type="button" class="btn btn-outline" data-legal-action="print"><i class="fas fa-print" aria-hidden="true"></i> Print this page</button>
+                        <button type="button" class="btn btn-outline" data-legal-action="pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i> Save as PDF</button>
                     </div>
+                    <p class="legal-actions-status" id="legalActionStatus" role="status"></p>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ======================================== -->
     <!-- FOOTER - dynamic placeholder -->
-    <!-- ======================================== -->
     <div id="footer-placeholder"></div>
 
-
-
-    <!-- ======================================== -->
-    <!-- SCRIPTS -->
-    <!-- ======================================== -->
     <script>
         // Load navbar
         fetch("/components/navbar.html")
@@ -560,7 +249,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase-client.js"></script>
     <script src="/js/auth.js"></script>
-    <script src="/js/pages/accessibility.js"></script>
+    <script src="/js/pages/legal.js"></script>
     <script src="/js/pwa.js"></script>
 </body>
 </html>
