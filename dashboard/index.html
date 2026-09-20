@@ -74,6 +74,24 @@
             </div>
 
 
+            <!-- REFERRAL CODE: shown only to signed-in users who were not referred at sign-up (js/referral.js) -->
+            <section class="referral-claim" id="referralClaimCard" data-referral-claim data-dismissible aria-labelledby="referralClaimTitle" hidden>
+                <div class="referral-claim-icon" aria-hidden="true"><i class="fas fa-user-group"></i></div>
+                <div class="referral-claim-body">
+                    <h2 id="referralClaimTitle">Did a friend invite you?</h2>
+                    <p>Enter their username so they get credit for referring you. You can only do this once.</p>
+                    <form class="referral-claim-form" data-referral-form novalidate>
+                        <label for="referralClaimInput" class="sr-only">Your friend's username</label>
+                        <input type="text" id="referralClaimInput" data-referral-input placeholder="Friend's username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" aria-describedby="referralClaimStatus" />
+                        <button type="submit" class="btn btn-primary" data-referral-submit>Apply</button>
+                    </form>
+                    <p class="referral-claim-status" id="referralClaimStatus" data-referral-status role="status" aria-live="polite"></p>
+                </div>
+        <button type="button" class="referral-claim-dismiss" data-referral-dismiss aria-label="Not now: hide this card">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+            </section>
+
             <!-- ======================================== -->
             <!-- JAMB COUNTDOWN + MOTIVATION -->
             <!-- ======================================== -->
@@ -340,6 +358,7 @@
     <script src="/js/supabase-client.js"></script>
     <script src="/js/auth.js"></script>
     <script src="/js/reviews.js"></script>
+    <script src="/js/referral.js"></script>
     <script src="/js/pages/dashboard.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
