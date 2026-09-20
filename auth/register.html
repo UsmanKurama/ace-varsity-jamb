@@ -192,6 +192,29 @@
                             <div class="form-error" id="confirmError">Passwords do not match</div>
                         </div>
 
+                        <!-- Referral code (optional) -->
+                        <div class="form-group" id="referralGroup">
+                            <label class="form-label" for="registerReferral">
+                                Referral Code <span class="optional-label">(optional)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user-group input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="text"
+                                    id="registerReferral"
+                                    placeholder="A friend's username, e.g. ada_obi"
+                                    autocomplete="off"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    maxlength="21"
+                                    aria-describedby="referralHelp referralStatus referralError"
+                                />
+                            </div>
+                            <div class="form-help" id="referralHelp" role="status">Did a friend invite you? Enter their username so they get credit. You can skip this and add it later from your dashboard.</div>
+                            <div class="referral-status-line" id="referralStatus" role="status" aria-live="polite"></div>
+                            <div class="form-error" id="referralError" role="alert"></div>
+                        </div>
+
                         <!-- Terms -->
                         <div class="form-group terms-group">
                             <div class="checkbox-group">
@@ -215,7 +238,7 @@
                         <div class="form-status" id="formStatus"></div>
                     </form>
 
-                    <details class="guide" id="page-help"><summary><i class="fas fa-circle-question" aria-hidden="true"></i>Need help signing up?</summary><div class="guide-body"><ol class="guide-steps"><li>Enter your <strong>full name</strong>, your <strong>parent or guardian's phone number</strong> and your <strong>email</strong>.</li><li>Create a password. The checklist under the box shows what it needs.</li><li>Read our <a href='/terms.html'>Terms of Service</a> and <a href='/privacy.html'>Privacy Policy</a>, then tick the box to accept them.</li><li>Select the sign-up button. Or use <strong>Google</strong> or <strong>Facebook</strong> instead.</li></ol><p class="guide-tip">Why a parent or guardian's number? Many JAMB candidates are under 18. See our <a href='/privacy.html'>Privacy Policy</a> for how it is used. Already registered? <a href='/auth/login.html'>Log in</a>.</p></div></details>
+                    <details class="guide" id="page-help"><summary><i class="fas fa-circle-question" aria-hidden="true"></i>Need help signing up?</summary><div class="guide-body"><ol class="guide-steps"><li>Enter your <strong>full name</strong>, your <strong>parent or guardian's phone number</strong> and your <strong>email</strong>.</li><li>Create a password. The checklist under the box shows what it needs.</li><li>Did a friend invite you? Enter their username under <strong>Referral Code</strong>. You can skip this and add it later from your dashboard.</li><li>Read our <a href='/terms.html'>Terms of Service</a> and <a href='/privacy.html'>Privacy Policy</a>, then tick the box to accept them.</li><li>Select the sign-up button.</li></ol><p class="guide-tip">Why a parent or guardian's number? Many JAMB candidates are under 18. See our <a href='/privacy.html'>Privacy Policy</a> for how it is used. Already registered? <a href='/auth/login.html'>Log in</a>.</p></div></details>
 
                     <!-- Divider -->
                     <div class="auth-divider">
@@ -273,6 +296,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase-client.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/referral.js"></script>
     <script src="/js/pages/register.js"></script>
     <script src="/js/pwa.js"></script>
 </body>
