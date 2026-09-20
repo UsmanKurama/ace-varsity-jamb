@@ -108,9 +108,14 @@
                     </div>
                 </div>
 
-                <div class="public-profile-section">
-                    <h3><i class="fas fa-trophy"></i> Achievements</h3>
-                    <p class="public-profile-section-note">Achievement badges are coming soon — this section will show every badge this student has earned.</p>
+                <div class="public-profile-section" id="publicAchievements" aria-labelledby="publicAchievementsHeading">
+                    <h3 id="publicAchievementsHeading"><i class="fas fa-trophy" aria-hidden="true"></i> Achievements</h3>
+                    <p class="public-profile-section-note" id="publicBadgesNote" role="status">Loading badges…</p>
+                    <ul class="public-badges-grid" id="publicBadgesGrid" hidden></ul>
+                    <div class="public-badges-actions">
+                        <button type="button" class="btn btn-outline" id="publicBadgesToggle" aria-expanded="false" aria-controls="publicBadgesGrid" hidden>Show all badges</button>
+                        <button type="button" class="btn btn-outline" id="publicBadgesRetry" hidden><i class="fas fa-rotate-right" aria-hidden="true"></i> Try again</button>
+                    </div>
                 </div>
             </div>
 
