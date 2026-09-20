@@ -200,3 +200,129 @@ a.public-profile-stat:hover {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
+/* ======================================== */
+/* ACHIEVEMENTS (live badges) */
+/* Same look as the Rewards page badge cards. Text uses the secondary
+   colour so it keeps AA contrast in both light and dark themes. */
+/* ======================================== */
+.public-badges-grid {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-3);
+}
+
+.public-badge {
+    text-align: center;
+    padding: var(--space-4) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    background: var(--bg-light);
+    transition: transform var(--transition-fast);
+}
+
+.public-badge:hover { transform: translateY(-3px); }
+
+.public-badge.is-new {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 1px var(--primary-gold);
+}
+
+.public-badge-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 auto var(--space-2);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary-blue);
+    color: var(--primary-gold-light);
+    font-size: 1.15rem;
+}
+
+.public-badge-name {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.public-badge-new {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0 0.4rem;
+    border-radius: var(--radius-full, 999px);
+    background: var(--primary-gold);
+    color: var(--primary-blue-dark);
+    font-size: 0.65rem;
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+}
+
+.public-badge-desc {
+    margin: 0 0 var(--space-2);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.public-badge-earned {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.public-badge-earned i { color: var(--success-green, #10B981); }
+
+.public-badges-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+/* .btn and the grid set their own display, which would otherwise override [hidden] */
+.public-badges-grid[hidden],
+.public-badges-actions[hidden],
+.public-badges-actions .btn[hidden] { display: none !important; }
+
+.public-profile-section :focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] .public-profile-section :focus-visible { outline-color: var(--primary-gold-light); }
+
+[data-theme="dark"] .public-badge-icon {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid var(--primary-gold);
+}
+
+/* The section note used muted text, which is under 4.5:1 on dark; lift it. */
+[data-theme="dark"] .public-profile-section-note { color: var(--text-secondary); }
+
+@media (max-width: 560px) {
+    .public-badges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .public-badge { transition: none; }
+    .public-badge:hover { transform: none; }
+}
+
+/* The shared .btn-outline is blue text with no dark-mode override (~1.7:1). */
+[data-theme="dark"] .public-badges-actions .btn-outline {
+    color: var(--primary-gold-light);
+    border-color: var(--primary-gold);
+}
