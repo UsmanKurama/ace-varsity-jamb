@@ -1,0 +1,415 @@
+/* ======================================== */
+/* LEGAL PAGES — SHARED ENHANCEMENTS */
+/* Used by: terms.html, disclaimer.html, copyright.html, accessibility.html */
+/* Load AFTER the page's own stylesheet. All rules are scoped to
+   .legal-page (the <main> element) so nothing leaks to other pages. */
+/* ======================================== */
+
+/* ---------------------------------------- */
+/* SKIP LINK                                */
+/* Hidden until it receives keyboard focus. */
+/* ---------------------------------------- */
+.skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -120px;
+    z-index: 10000;
+    padding: 0.75rem 1.25rem;
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--primary-blue-dark), var(--shadow-lg);
+}
+
+/* The skip link moves focus to <main>; no visible outline needed there. */
+.legal-page:focus { outline: none; }
+
+/* ---------------------------------------- */
+/* ANCHOR OFFSET + SMOOTH SCROLL            */
+/* Keeps headings clear of the sticky navbar, with no JavaScript. */
+/* ---------------------------------------- */
+.legal-page [id] { scroll-margin-top: 96px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* ---------------------------------------- */
+/* CONTRAST + FOCUS FIXES                   */
+/* ---------------------------------------- */
+
+/* Muted text on the dark theme was ~3.1:1; lift it to pass AA (4.5:1). */
+[data-theme="dark"] .legal-page { --text-muted: #94A3B8; }
+
+/* Focus ring: the site-wide gold ring is only ~2.2:1 on white. */
+.legal-page :focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.legal-page .page-hero :focus-visible { outline-color: #fff; }
+
+[data-theme="dark"] .legal-page :focus-visible { outline-color: var(--primary-gold-light); }
+
+/* Links must not rely on colour alone (link vs body text is only ~1.4:1). */
+.legal-page .legal-section a,
+.legal-page .legal-summary a,
+.legal-page .legal-toc a,
+.legal-page .legal-note a {
+    color: var(--primary-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.legal-page .legal-section a:hover,
+.legal-page .legal-summary a:hover,
+.legal-page .legal-toc a:hover,
+.legal-page .legal-note a:hover {
+    color: var(--primary-blue-dark);
+    text-decoration-thickness: 2px;
+}
+
+[data-theme="dark"] .legal-page .legal-section a,
+[data-theme="dark"] .legal-page .legal-summary a,
+[data-theme="dark"] .legal-page .legal-toc a,
+[data-theme="dark"] .legal-page .legal-note a {
+    color: var(--primary-gold-light);
+}
+
+[data-theme="dark"] .legal-page .legal-section a:hover,
+[data-theme="dark"] .legal-page .legal-summary a:hover,
+[data-theme="dark"] .legal-page .legal-toc a:hover,
+[data-theme="dark"] .legal-page .legal-note a:hover {
+    color: #fff;
+}
+
+/* Contact chips are boxed, so they don't need the underline. */
+.legal-page .legal-section .contact-item a {
+    text-decoration: none;
+    color: var(--text-secondary);
+}
+
+.legal-page .legal-section .contact-item a:hover {
+    color: var(--primary-blue-dark);
+    text-decoration: underline;
+}
+
+[data-theme="dark"] .legal-page .legal-section .contact-item a { color: var(--text-muted); }
+[data-theme="dark"] .legal-page .legal-section .contact-item a:hover { color: var(--primary-gold-light); }
+
+/* ---------------------------------------- */
+/* "THE SHORT VERSION" SUMMARY CARD         */
+/* ---------------------------------------- */
+.legal-summary {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), rgba(245, 158, 11, 0.03));
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-left: 4px solid var(--primary-gold);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.legal-summary h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-3);
+    color: var(--text-primary);
+}
+
+.legal-summary h2 i { color: var(--primary-gold-dark); }
+
+.legal-summary ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.legal-summary li {
+    position: relative;
+    padding: var(--space-2) 0 var(--space-2) var(--space-6);
+    color: var(--text-secondary);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+}
+
+.legal-summary li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: var(--space-2);
+    font-weight: var(--font-bold);
+    color: var(--primary-blue);
+}
+
+[data-theme="dark"] .legal-summary li::before { color: var(--primary-gold-light); }
+
+.legal-summary li strong { color: var(--text-primary); }
+
+.legal-summary .legal-summary-note {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* ---------------------------------------- */
+/* "ON THIS PAGE" NAVIGATION                */
+/* Static HTML — works without JavaScript.  */
+/* ---------------------------------------- */
+.legal-toc {
+    margin-bottom: var(--space-8);
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+[data-theme="dark"] .legal-toc { background: rgba(255, 255, 255, 0.03); }
+
+.legal-toc > details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-heading);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+}
+
+.legal-toc > details > summary::-webkit-details-marker { display: none; }
+
+.legal-toc > details > summary i { color: var(--primary-gold-dark); }
+
+.legal-toc-count {
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-weight: var(--font-normal);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.legal-toc > details > summary::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--transition-fast);
+}
+
+.legal-toc > details[open] > summary::after { transform: rotate(-135deg); }
+
+.legal-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--space-3) var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-4);
+}
+
+.legal-toc li { margin: 0; }
+
+.legal-toc li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px; /* touch target */
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    text-decoration: none;
+}
+
+.legal-page .legal-toc li a { text-decoration: none; }
+.legal-page .legal-toc li a:hover { text-decoration: underline; background: rgba(245, 158, 11, 0.10); }
+
+/* ---------------------------------------- */
+/* QUICK FACTS (definition list)            */
+/* ---------------------------------------- */
+.legal-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+}
+
+.legal-fact {
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+[data-theme="dark"] .legal-fact { background: rgba(255, 255, 255, 0.03); }
+
+.legal-fact dt {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-1);
+}
+
+.legal-fact dd {
+    margin: 0;
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+}
+
+/* ---------------------------------------- */
+/* OWNERSHIP / TOPIC CARDS                  */
+/* ---------------------------------------- */
+.legal-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-4) 0;
+}
+
+.legal-card {
+    padding: var(--space-4) var(--space-5);
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--primary-gold);
+    border-radius: var(--radius-md);
+}
+
+[data-theme="dark"] .legal-card { background: rgba(255, 255, 255, 0.03); }
+
+.legal-page .legal-card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    margin: 0 0 var(--space-2);
+    color: var(--text-primary);
+}
+
+.legal-card h3 i { color: var(--primary-gold-dark); }
+
+.legal-page .legal-card p,
+.legal-page .legal-card li { font-size: var(--text-sm); }
+
+/* ---------------------------------------- */
+/* ✓ / ! STATUS LISTS (accessibility page)  */
+/* Override the page's default ▸ bullet.    */
+/* ---------------------------------------- */
+.legal-page .legal-section ul.legal-check li::before,
+.legal-page .legal-section ul.legal-warn li::before {
+    font-weight: var(--font-bold);
+}
+
+.legal-page .legal-section ul.legal-check li::before {
+    content: '✓';
+    color: var(--success-dark);
+}
+
+.legal-page .legal-section ul.legal-warn li::before {
+    content: '!';
+    color: #B45309; /* 5.0:1 on white */
+}
+
+[data-theme="dark"] .legal-page .legal-section ul.legal-check li::before { color: var(--success-light); }
+[data-theme="dark"] .legal-page .legal-section ul.legal-warn li::before { color: var(--primary-gold-light); }
+
+/* ---------------------------------------- */
+/* NOTES + ACTION STATUS                    */
+/* ---------------------------------------- */
+.legal-note {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-4);
+}
+
+.legal-actions-status {
+    text-align: center;
+    min-height: 1.5em;
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+/* Legal pages carry their own guide spacing */
+.legal-page .legal-section .guide { margin: var(--space-3) 0; background: var(--bg-light); }
+[data-theme="dark"] .legal-page .legal-section .guide { background: rgba(255, 255, 255, 0.03); }
+
+.legal-page .legal-section .guide-body ul,
+.legal-page .legal-section .guide-body ol { margin: var(--space-2) 0; }
+
+/* Neutralise the page-level "▸" list styling inside guides (they use their own markers) */
+.legal-page .legal-section .guide-body ul li::before { content: none; }
+.legal-page .legal-section .guide-body ul li { padding-left: 0; }
+.legal-page .legal-section .guide-body ul.guide-bullets li { padding-left: 0; }
+
+/* ---------------------------------------- */
+/* RESPONSIVE                               */
+/* ---------------------------------------- */
+@media (max-width: 768px) {
+    .legal-summary { padding: var(--space-4); }
+    .legal-toc ol { grid-template-columns: 1fr; }
+    .legal-toc > details > summary { padding: var(--space-3) var(--space-4); }
+    .legal-cards { grid-template-columns: 1fr; }
+    .legal-facts { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 380px) {
+    .legal-facts { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link,
+    .legal-toc > details > summary::after { transition: none; }
+}
+
+/* ---------------------------------------- */
+/* PRINT                                    */
+/* ---------------------------------------- */
+@media print {
+    .skip-link,
+    .legal-toc,
+    .legal-actions-status { display: none !important; }
+
+    .legal-summary,
+    .legal-card,
+    .legal-fact { break-inside: avoid; background: #f5f5f5 !important; }
+
+    .legal-page .legal-section a { color: #000 !important; text-decoration: underline; }
+}
+
+/* ---------------------------------------- */
+/* ACTION BUTTONS (print / save as PDF)     */
+/* ---------------------------------------- */
+.legal-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-light);
+}
+
+.legal-actions .btn { min-width: 160px; justify-content: center; }
+
+@media (max-width: 768px) {
+    .legal-actions { flex-direction: column; align-items: center; }
+    .legal-actions .btn { width: 100%; max-width: 280px; }
+}
+
+@media print { .legal-actions { display: none !important; } }
