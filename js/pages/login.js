@@ -176,6 +176,11 @@
 
             showStatus('success', 'Login successful! Redirecting to dashboard...');
 
+            // Award the daily login bonus (capped at once per day server-side).
+            if (typeof window.recordPointEvent === 'function') {
+                window.recordPointEvent('login_bonus');
+            }
+
             const params = new URLSearchParams(window.location.search);
             const redirectTo = params.get('redirect') || '/dashboard/';
 
