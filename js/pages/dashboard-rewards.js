@@ -70,17 +70,30 @@
 
     function renderMilestones(referralsCount) {
         const grid = document.getElementById('milestonesGrid');
-        grid.innerHTML = REFERRAL_MILESTONES.map(target => {
-            const unlocked = referralsCount >= target;
+
+        // Build the milestones from the real referral badges (name + XP reward come from the
+        // database). Fall back to the fixed list only if the badges could not be loaded.
+        const fromBadges = allAchievements
+            .filter(a => a.category === 'referral' && a.criteria_type === 'referrals_count')
+            .sort((a, b) => a.criteria_value - b.criteria_value)
+            .map(a => ({ target: a.criteria_value, name: a.name, xp: a.xp_reward, earned: !!earnedMap[a.id] }));
+        const milestones = fromBadges.length
+            ? fromBadges
+            : REFERRAL_MILESTONES.map(target => ({ target, name: null, xp: null, earned: false }));
+
+        grid.innerHTML = milestones.map(m => {
+            const target = m.target;
+            const unlocked = m.earned || referralsCount >= target;
             const progress = Math.min(100, Math.round((referralsCount / target) * 100));
             return `
                 <div class="milestone-card ${unlocked ? 'unlocked' : ''}">
-                    <div class="milestone-icon"><i class="fas ${unlocked ? 'fa-gift' : 'fa-lock'}"></i></div>
+                    <div class="milestone-icon"><i class="fas ${unlocked ? 'fa-gift' : 'fa-lock'}" aria-hidden="true"></i></div>
                     <p class="milestone-title">Invite ${target} friend${target === 1 ? '' : 's'}</p>
                     <div class="milestone-progress-track">
                         <div class="milestone-progress-fill" style="width:${progress}%"></div>
                     </div>
-                    <p class="milestone-progress-label">${Math.min(referralsCount, target)}/${target}</p>
+                    <p class="milestone-progress-label">${Math.min(referralsCount, target)}/${target}${unlocked ? ' · Unlocked' : ''}</p>
+                    ${m.name ? `<p class="milestone-reward">${escapeHtml(m.name)}${m.xp ? ' · +' + m.xp + ' XP' : ''}</p>` : ''}
                 </div>`;
         }).join('');
     }
@@ -137,6 +150,23 @@
             return match ? `Unlocked "${match.name}"` : 'Achievement unlocked';
         }
         if (reason.startsWith('daily_challenge')) return 'Daily challenge completed';
+
+        // Reasons are like "login_bonus:2026-09-20"; the part before ":" names the event.
+        const key = reason.split(':')[0];
+        const labels = {
+            referral_bonus_referrer: 'Referral bonus: a friend joined with your username',
+            referral_bonus_referred: "Referral bonus: you joined with a friend's username",
+            practice_session_completed: 'Completed a practice session',
+            mock_session_completed: 'Completed a mock exam',
+            login_bonus: 'Daily login bonus',
+            practice_page_view: 'Visited the practice page',
+            subjects_overview_view: 'Visited the subjects page',
+            syllabus_overview_view: 'Visited the syllabus page',
+            referral_link_click: 'Shared your referral link',
+            legal_page_view: 'Read a policy page',
+            legal_page_engaged: 'Read a policy page carefully'
+        };
+        if (labels[key]) return labels[key];
         return reason.charAt(0).toUpperCase() + reason.slice(1);
     }
 
