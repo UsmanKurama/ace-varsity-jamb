@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/about.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -26,37 +26,37 @@
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/faq.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/disclaimer.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/privacy.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/terms.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/copyright.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://jamb.acevarsity.com.ng/accessibility.html</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -111,6 +111,12 @@
   <url>
     <loc>https://jamb.acevarsity.com.ng/practice/</loc>
     <lastmod>2026-09-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jamb.acevarsity.com.ng/practice/mock.html</loc>
+    <lastmod>2026-09-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
