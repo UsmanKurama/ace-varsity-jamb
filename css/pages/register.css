@@ -669,7 +669,7 @@
 
 /* Reserved single line for "Checking…" / "Invited by @name" so the layout never shifts */
 .referral-status-line {
-    min-height: 1.5em;
+    min-height: 3.2em; /* room for two lines, so confirming a code never moves the button */
     margin-top: var(--space-2);
     font-size: var(--text-xs);
     color: var(--text-secondary);
