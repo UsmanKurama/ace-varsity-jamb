@@ -18,6 +18,11 @@
 
     const FORMAT = /^[A-Za-z][A-Za-z0-9_]{2,19}$/;
     const DISMISS_KEY = 'acevarsity_referral_card_dismissed';
+    // Shown in messages. The database (referral_bonus_xp()) is what actually pays; on a
+    // successful claim we show the number it reports.
+    const BONUS_XP = 2000;
+
+    function formatXp(n) { return Number(n).toLocaleString('en-US'); }
 
     const MESSAGES = {
         empty: "Enter your friend's username first.",
@@ -128,7 +133,7 @@
             if (result.ok) {
                 form.hidden = true;
                 if (dismissBtn) dismissBtn.hidden = true;
-                say("You're all set! " + '@' + (result.referrer_username || code) + ' has been credited for inviting you.', 'success');
+                say("You're all set! You and @" + (result.referrer_username || code) + ' each earned ' + formatXp(result.bonus_xp || BONUS_XP) + ' XP.', 'success');
                 setTimeout(function () { card.hidden = true; }, 6000);
                 return;
             }
@@ -184,6 +189,8 @@
         normalize: normalize,
         looksValid: looksValid,
         messageFor: messageFor,
+        BONUS_XP: BONUS_XP,
+        formatXp: formatXp,
         check: check,
         claim: claim,
         alreadyReferred: alreadyReferred
