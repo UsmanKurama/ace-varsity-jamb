@@ -94,7 +94,9 @@
         }
 
         state.secondsRemaining = status.seconds_remaining;
-        els.examTitle.textContent = `${status.difficulty.charAt(0).toUpperCase() + status.difficulty.slice(1)} Practice`;
+        els.examTitle.textContent = status.session_type === 'mock'
+            ? 'JAMB Mock Exam'
+            : `${status.difficulty.charAt(0).toUpperCase() + status.difficulty.slice(1)} Practice`;
 
         // 2. Load questions (no correct answers included)
         const { data: qRows, error: qErr } = await window.sb.rpc('get_session_questions', { p_session_id: sessionId });
