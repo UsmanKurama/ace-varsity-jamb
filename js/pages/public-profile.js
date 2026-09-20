@@ -26,6 +26,148 @@
             .replace(/>/g, '&gt;');
     }
 
+    // ------------------------------------------------------------------
+    // ACHIEVEMENTS - live from the database
+    // Reads the student's earned badges (user_achievements joined to
+    // achievements). Both tables are publicly readable by design (see the
+    // Privacy Policy), so this works for logged-out visitors too.
+    // The list refreshes itself every minute while the tab is open, and
+    // straight away when you come back to the tab, so new badges appear
+    // without reloading the page.
+    // ------------------------------------------------------------------
+    const BADGES_COLLAPSED_COUNT = 12;
+    const BADGES_REFRESH_MS = 60 * 1000;
+    const BADGE_NEW_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+    const badgeState = { profile: null, rows: [], total: 0, showAll: false, lastFetch: 0, loading: false, timer: null };
+
+    function safeBadgeIcon(icon) {
+        // Icons come from the database as Font Awesome class names.
+        return /^fa-[a-z0-9-]+$/.test(icon || '') ? icon : 'fa-award';
+    }
+
+    function timeAgo(dateStr) {
+        const seconds = Math.max(0, Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000));
+        if (seconds < 60) return 'just now';
+        const minutes = Math.floor(seconds / 60);
+        if (minutes < 60) return `${minutes} min${minutes === 1 ? '' : 's'} ago`;
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+        const days = Math.floor(hours / 24);
+        if (days < 30) return `${days} day${days === 1 ? '' : 's'} ago`;
+        const months = Math.floor(days / 30);
+        if (months < 12) return `${months} month${months === 1 ? '' : 's'} ago`;
+        const years = Math.floor(days / 365);
+        return `${years} year${years === 1 ? '' : 's'} ago`;
+    }
+
+    function setBadgeNote(text) {
+        const note = document.getElementById('publicBadgesNote');
+        // Only write when it changed, so screen readers are not re-announcing
+        // the same text on every background refresh.
+        if (note && note.textContent !== text) note.textContent = text;
+    }
+
+    function renderBadges() {
+        const grid = document.getElementById('publicBadgesGrid');
+        const toggle = document.getElementById('publicBadgesToggle');
+        const retry = document.getElementById('publicBadgesRetry');
+        const rows = badgeState.rows;
+        retry.hidden = true;
+
+        if (!rows.length) {
+            grid.hidden = true;
+            grid.innerHTML = '';
+            toggle.hidden = true;
+            setBadgeNote('No badges earned yet.');
+            return;
+        }
+
+        const xp = rows.reduce((sum, r) => sum + (r.xp_reward || 0), 0);
+        setBadgeNote(`${rows.length} of ${badgeState.total} badges earned · ${xp.toLocaleString()} XP from badges`);
+
+        const visible = badgeState.showAll ? rows : rows.slice(0, BADGES_COLLAPSED_COUNT);
+        grid.innerHTML = visible.map(r => {
+            const isNew = (Date.now() - new Date(r.earned_at).getTime()) < BADGE_NEW_WINDOW_MS;
+            return `
+                <li class="public-badge${isNew ? ' is-new' : ''}" data-category="${escapeHtml(r.category || '')}">
+                    <div class="public-badge-icon"><i class="fas ${safeBadgeIcon(r.icon)}" aria-hidden="true"></i></div>
+                    <p class="public-badge-name">${escapeHtml(r.name)}${isNew ? ' <span class="public-badge-new">New</span>' : ''}</p>
+                    <p class="public-badge-desc">${escapeHtml(r.description || '')}</p>
+                    <p class="public-badge-earned"><i class="fas fa-check-circle" aria-hidden="true"></i> <time datetime="${escapeHtml(r.earned_at)}">${timeAgo(r.earned_at)}</time></p>
+                </li>`;
+        }).join('');
+        grid.hidden = false;
+
+        if (rows.length > BADGES_COLLAPSED_COUNT) {
+            toggle.hidden = false;
+            toggle.setAttribute('aria-expanded', String(badgeState.showAll));
+            toggle.textContent = badgeState.showAll ? 'Show fewer badges' : `Show all ${rows.length} badges`;
+        } else {
+            toggle.hidden = true;
+        }
+    }
+
+    async function loadBadges(quiet) {
+        if (badgeState.loading || !badgeState.profile) return;
+        badgeState.loading = true;
+        try {
+            const [earnedRes, totalRes] = await Promise.all([
+                window.sb
+                    .from('user_achievements')
+                    .select('earned_at, achievements ( id, name, description, icon, category, xp_reward )')
+                    .eq('user_id', badgeState.profile.id)
+                    .order('earned_at', { ascending: false }),
+                window.sb.from('achievements').select('id', { count: 'exact', head: true })
+            ]);
+            if (earnedRes.error) throw earnedRes.error;
+
+            badgeState.rows = (earnedRes.data || [])
+                .filter(r => r.achievements)
+                .map(r => Object.assign({ earned_at: r.earned_at }, r.achievements))
+                .sort((a, b) => new Date(b.earned_at) - new Date(a.earned_at));
+            if (!totalRes.error && typeof totalRes.count === 'number') badgeState.total = totalRes.count;
+            if (!badgeState.total) badgeState.total = Math.max(badgeState.rows.length, 72);
+            badgeState.lastFetch = Date.now();
+            renderBadges();
+        } catch (err) {
+            console.error('Could not load achievements:', err);
+            // A failed background refresh keeps what is already on screen.
+            if (!quiet || !badgeState.lastFetch) {
+                document.getElementById('publicBadgesGrid').hidden = true;
+                document.getElementById('publicBadgesToggle').hidden = true;
+                setBadgeNote('We could not load this student\'s badges right now.');
+                document.getElementById('publicBadgesRetry').hidden = false;
+            }
+        } finally {
+            badgeState.loading = false;
+        }
+    }
+
+    function startAchievements(profile) {
+        badgeState.profile = profile;
+
+        document.getElementById('publicBadgesToggle').addEventListener('click', function () {
+            badgeState.showAll = !badgeState.showAll;
+            renderBadges();
+        });
+        document.getElementById('publicBadgesRetry').addEventListener('click', function () {
+            setBadgeNote('Loading badges…');
+            loadBadges(false);
+        });
+
+        loadBadges(false);
+
+        // Keep it live: refresh every minute while the tab is visible ...
+        badgeState.timer = setInterval(function () {
+            if (!document.hidden) loadBadges(true);
+        }, BADGES_REFRESH_MS);
+        // ... and right away when the student comes back to the tab.
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && Date.now() - badgeState.lastFetch > 30 * 1000) loadBadges(true);
+        });
+    }
+
     async function init() {
         const username = getUsernameFromURL();
         const loadingEl = document.getElementById('profileLoading');
@@ -52,6 +194,7 @@
         const { user: viewer } = await window.getCurrentUser();
 
         renderProfile(profile);
+        startAchievements(profile);
         await renderFollowArea(profile, viewer);
 
         loadingEl.hidden = true;
