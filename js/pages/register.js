@@ -13,19 +13,123 @@
     }
 
     // ======================================== */
-    // REFERRAL CAPTURE (?ref=username)
-    // Recorded right after signup via record_referral() — see
-    // supabase/phase-e-referrals.sql. An invalid/missing code is simply
-    // ignored there; it never blocks account creation.
+    // REFERRAL CODE (optional)
+    // The code is a friend's username. It can arrive pre-filled from a
+    // referral link (?ref=username) or be typed in. It is checked live
+    // (check_referral_code) and sent to Supabase together with the new
+    // account (user metadata "referral_code"); a database trigger links the
+    // two accounts, which also works when email confirmation is required.
+    // See supabase/phase-i-referral-entry.sql. If someone skips it here they
+    // can add it later from their dashboard.
     // ======================================== */
-    const referralCode = new URLSearchParams(window.location.search).get('ref');
-    if (referralCode) {
-        const banner = document.getElementById('referralBanner');
-        const nameEl = document.getElementById('referralBannerUsername');
-        if (banner && nameEl) {
-            nameEl.textContent = referralCode;
-            banner.hidden = false;
+    const referralInput = document.getElementById('registerReferral');
+    const referralGroup = document.getElementById('referralGroup');
+    const referralStatusEl = document.getElementById('referralStatus');
+    const referralErrorEl = document.getElementById('referralError');
+    const referralBanner = document.getElementById('referralBanner');
+    const referralBannerName = document.getElementById('referralBannerUsername');
+
+    // The "Invited by" banner sits above the form, so it is only used for people who arrive through
+    // a referral link (it appears at page load). Typed codes use the reserved status line instead,
+    // because a banner appearing mid-tap would move the submit button.
+    const referralLinkCode = (new URLSearchParams(window.location.search).get('ref') || '').replace(/^@/, '').slice(0, 21).toLowerCase();
+
+    // valid: true (exists) | false (does not exist / wrong format) | null (not checked / could not check)
+    const referralState = { valid: null, username: null, checkedFor: '', timer: null, run: 0 };
+
+    function referralCodeValue() {
+        return window.AceReferral ? window.AceReferral.normalize(referralInput ? referralInput.value : '') : '';
+    }
+
+    function showReferralState(kind, text) {
+        if (!referralGroup) return;
+        referralGroup.classList.toggle('error', kind === 'error');
+        referralGroup.classList.toggle('referral-ok', kind === 'ok');
+        if (referralErrorEl) referralErrorEl.textContent = kind === 'error' ? text : '';
+        // The hint under the box never changes, and this status line always keeps its
+        // space, so nothing on the page moves while the user is tapping "Create account".
+        if (referralStatusEl) {
+            referralStatusEl.textContent = kind === 'ok' || kind === 'checking' ? text : '';
         }
+        if (referralInput) referralInput.setAttribute('aria-invalid', kind === 'error' ? 'true' : 'false');
+        if (referralBanner && referralBannerName) {
+            const show = kind === 'ok' && referralState.username && referralLinkCode &&
+                referralCodeValue().toLowerCase() === referralLinkCode;
+            referralBanner.hidden = !show;
+            if (show) referralBannerName.textContent = referralState.username;
+        }
+    }
+
+    // Checks the current value. Resolves to true/false/null like referralState.valid.
+    async function verifyReferral() {
+        const code = referralCodeValue();
+        const myRun = ++referralState.run;
+
+        if (!code) {
+            referralState.valid = null; referralState.username = null; referralState.checkedFor = '';
+            showReferralState('idle');
+            return null;
+        }
+        if (!window.AceReferral || !window.AceReferral.looksValid(code)) {
+            referralState.valid = false; referralState.username = null; referralState.checkedFor = code;
+            showReferralState('error', window.AceReferral ? window.AceReferral.messageFor('format') : 'Please check the username.');
+            return false;
+        }
+
+        showReferralState('checking', 'Checking username…');
+        try {
+            const result = await window.AceReferral.check(code);
+            if (myRun !== referralState.run) return referralState.valid; // a newer check superseded this one
+            referralState.checkedFor = code;
+            if (result.valid) {
+                referralState.valid = true; referralState.username = result.username;
+                showReferralState('ok', 'Great! You were invited by @' + result.username + '.');
+                return true;
+            }
+            referralState.valid = false; referralState.username = null;
+            showReferralState('error', "We couldn't find that username. Check the spelling, or clear the box to skip.");
+            return false;
+        } catch (err) {
+            // Could not check (offline etc.). Do not block sign-up; the server ignores unknown codes.
+            if (myRun !== referralState.run) return referralState.valid;
+            console.warn('Referral code check failed:', err);
+            referralState.valid = null; referralState.username = null; referralState.checkedFor = code;
+            showReferralState('idle');
+            return null;
+        }
+    }
+
+    if (referralInput) {
+        const fromLink = new URLSearchParams(window.location.search).get('ref');
+        if (fromLink) {
+            referralInput.value = fromLink.replace(/^@/, '').slice(0, 21);
+            verifyReferral();
+        }
+        referralInput.addEventListener('input', function () {
+            referralState.valid = null;
+            clearTimeout(referralState.timer);
+            if (!referralCodeValue()) { verifyReferral(); return; }
+            showReferralState('idle');
+            referralState.timer = setTimeout(verifyReferral, 500);
+        });
+    }
+
+    // Called on submit. Returns false (and shows why) if a code was entered but does not exist.
+    async function referralGate() {
+        const code = referralCodeValue();
+        if (!code) return true;
+        clearTimeout(referralState.timer);
+        const verdict = referralState.checkedFor === code && referralState.valid !== null
+            ? referralState.valid
+            : await verifyReferral();
+        if (verdict === false) {
+            if (referralInput) {
+                referralGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                referralInput.focus();
+            }
+            return false;
+        }
+        return true;
     }
 
     // ======================================== */
@@ -341,8 +445,10 @@
                 return;
             }
 
-            // Submit form
-            submitRegistration();
+            // Submit form (a code that was entered but does not exist stops here)
+            referralGate().then(function (allowed) {
+                if (allowed) submitRegistration();
+            });
         });
     }
 
@@ -359,13 +465,18 @@
         const parentContact = parentContactInput.value.trim();
         const email = emailInput.value.trim();
         const password = passwordInput.value.trim();
+        // Exact spelling from the check if we have it, otherwise what was typed
+        const referralCode = referralState.username || referralCodeValue();
 
         try {
             const { data, error } = await window.sb.auth.signUp({
                 email: email,
                 password: password,
                 options: {
-                    data: { full_name: name, parent_contact: parentContact }
+                    data: Object.assign(
+                        { full_name: name, parent_contact: parentContact },
+                        referralCode ? { referral_code: referralCode } : {}
+                    )
                 }
             });
 
@@ -379,11 +490,10 @@
 
             const needsEmailConfirmation = data?.user && !data.session;
 
-            if (data && data.user && referralCode) {
-                // Best-effort: record_referral() never throws in a way that
-                // should block account creation (see its exception handler),
-                // and we don't want a referral hiccup to interrupt the
-                // success flow the user is already seeing below.
+            if (data && data.user && data.session && referralCode) {
+                // Safety net only: the database trigger has already applied the
+                // code from the sign-up metadata. record_referral() is idempotent
+                // and now only works for the signed-in user's own account.
                 try {
                     await window.sb.rpc('record_referral', {
                         p_referred_id: data.user.id,
