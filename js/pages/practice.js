@@ -10,6 +10,12 @@
     // ======================================== */
     const levelCards = document.querySelectorAll('.practice-level-card');
 
+    // Award XP for viewing the practice page (signed-in users only,
+    // capped at once per day server-side — see recordPointEvent).
+    if (typeof window.recordPointEvent === 'function') {
+        window.recordPointEvent('practice_page_view');
+    }
+
     levelCards.forEach(card => {
         // Add subtle entrance animation
         card.style.opacity = '0';
