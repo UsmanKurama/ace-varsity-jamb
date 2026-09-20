@@ -10,6 +10,12 @@
     // ======================================== */
     let mockPracticeData = [];
 
+    // A session's "level" is really its difficulty, except mock exams store
+    // 'mixed' (they pull from every difficulty tier) — label those as "Mock Exam".
+    function levelLabel(level) {
+        return level === 'mixed' ? 'Mock Exam' : level.charAt(0).toUpperCase() + level.slice(1);
+    }
+
     async function loadPracticeHistory() {
         const { user } = await window.getCurrentUser();
         if (!user) {
@@ -212,7 +218,7 @@
                 <tr>
                     <td>${formattedDate}</td>
                     <td>${item.subject}</td>
-                    <td><span class="level-badge level-${levelClass}">${item.level.charAt(0).toUpperCase() + item.level.slice(1)}</span></td>
+                    <td><span class="level-badge level-${levelClass}">${levelLabel(item.level)}</span></td>
                     <td class="score-cell">${item.score}%</td>
                     <td>${item.totalQuestions}</td>
                     <td>${item.correct}</td>
@@ -339,7 +345,7 @@
                         <div class="session-detail-header">
                             <div class="session-detail-info">
                                 <p><strong>Subject:</strong> ${session.subject}</p>
-                                <p><strong>Level:</strong> ${session.level.charAt(0).toUpperCase() + session.level.slice(1)}</p>
+                                <p><strong>Level:</strong> ${levelLabel(session.level)}</p>
                                 <p><strong>Date:</strong> ${formattedDate}</p>
                                 <p><strong>Duration:</strong> ${session.duration} minutes</p>
                             </div>
@@ -383,8 +389,8 @@
                         </div>
 
                         <div class="session-detail-actions">
-                            <a href="/practice/configure.html?difficulty=${session.level}" class="btn btn-primary">
-                                <i class="fas fa-redo"></i> Retry Practice
+                            <a href="${session.level === 'mixed' ? '/practice/mock.html' : `/practice/configure.html?difficulty=${session.level}`}" class="btn btn-primary">
+                                <i class="fas fa-redo"></i> ${session.level === 'mixed' ? 'Retry Mock Exam' : 'Retry Practice'}
                             </a>
                             <button class="btn btn-outline close-modal-btn">
                                 <i class="fas fa-times"></i> Close
