@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- SEO Meta -->
+    <title>JAMB Mock Exam - Ace Varsity JAMB | Full 4-Subject Mock</title>
+    <meta name="description" content="Take a full JAMB Mock Exam on Ace Varsity JAMB. Choose 3 subjects, Use of English is added automatically, and sit a randomised 180-question mock under real exam timing." />
+    <meta name="keywords" content="JAMB mock exam, JAMB CBT mock, UTME mock exam, JAMB practice, full JAMB simulation" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng/practice/mock.html" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/configure.css" />
+    <link rel="stylesheet" href="/css/pages/mock.css" />
+</head>
+<body>
+
+    <!-- ======================================== -->
+    <!-- NAVBAR - dynamic placeholder -->
+    <!-- ======================================== -->
+    <div id="nav-bar"></div>
+
+    <script>
+        // Safety net: if the reveal engine (components.js) never loads for any
+        // reason (network hiccup, blocked script, etc.), make sure .reveal
+        // content never stays invisible forever.
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================== -->
+    <main>
+        <!-- ======================================== -->
+        <!-- MOCK HERO -->
+        <!-- ======================================== -->
+        <header class="page-hero mock-hero" aria-labelledby="page-hero-heading">
+            <div class="container">
+                <div class="exam-breadcrumb">
+                    <a href="/" class="breadcrumb-home-link">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/practice/">Practice</a>
+                    <span class="separator">/</span>
+                    <span class="current">JAMB Mock Exam</span>
+                </div>
+                <span class="mock-hero-tag"><i class="fas fa-flag-checkered"></i> Full Exam Simulation</span>
+                <h1 id="page-hero-heading">JAMB Mock Exam</h1>
+                <p class="page-hero-subtitle">
+                    The closest thing to sitting the real JAMB. Pick 3 subjects, Use of English joins
+                    automatically, and you'll get a fresh, randomly reshuffled 180-question paper every
+                    single attempt.
+                </p>
+                <div class="mock-hero-stats">
+                    <div class="mock-hero-stat">
+                        <span class="mock-hero-stat-number">4</span>
+                        <span class="mock-hero-stat-label">Subjects</span>
+                    </div>
+                    <div class="mock-hero-stat">
+                        <span class="mock-hero-stat-number">180</span>
+                        <span class="mock-hero-stat-label">Questions</span>
+                    </div>
+                    <div class="mock-hero-stat">
+                        <span class="mock-hero-stat-number">1&ndash;2</span>
+                        <span class="mock-hero-stat-label">Hours</span>
+                    </div>
+                </div>
+
+                <!-- Steer anyone who only wants 1-3 subjects back to normal practice -->
+                <div class="mock-alt-hint">
+                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                    <span>
+                        Only want to practice one, two, or three subjects at a time? Head to the
+                        <a href="/practice/">regular Practice page</a> instead &mdash; the Mock Exam is
+                        specifically the full 4-subject JAMB experience.
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="configure-section" aria-labelledby="configure-heading">
+            <div class="container">
+
+                <!-- Step indicator -->
+                <div class="config-steps" id="configSteps" role="list" aria-label="Setup steps">
+                    <div class="config-step active" data-step="1" role="listitem"><span class="step-num">1</span><span class="step-label">Subjects</span></div>
+                    <div class="config-step" data-step="2" role="listitem"><span class="step-num">2</span><span class="step-label">Duration</span></div>
+                    <div class="config-step" data-step="3" role="listitem"><span class="step-num">3</span><span class="step-label">Review</span></div>
+                </div>
+
+                <!-- STEP 1: SUBJECTS -->
+                <div class="config-panel" id="panel-1" data-panel="1">
+                    <h2>Choose your 3 subjects</h2>
+                    <p class="config-hint">Use of English is compulsory and is added for you automatically &mdash; making 4 subjects in total.</p>
+
+                    <div class="mock-english-locked">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <div>
+                            <strong>Use of English</strong>
+                            <span>Always included &middot; 60 questions</span>
+                        </div>
+                        <span class="mock-included-badge"><i class="fas fa-check"></i> Included</span>
+                    </div>
+
+                    <p class="config-selected-count">Selected: <span id="subjectCount">0</span>/3</p>
+                    <div id="subjectError" class="config-error" role="alert" hidden></div>
+                    <div id="subjectGrid" class="subject-grid mock-subject-grid" role="group" aria-label="Elective subjects">
+                        <p>Loading subjects...</p>
+                    </div>
+                    <div class="config-nav">
+                        <span></span>
+                        <button type="button" class="btn btn-primary" id="toStep2" disabled>Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: DURATION -->
+                <div class="config-panel" id="panel-2" data-panel="2" hidden>
+                    <h2>Choose your duration</h2>
+                    <p class="config-hint">A full mock runs either 1 hour or 2 hours &mdash; pick whichever suits your schedule.</p>
+                    <div class="duration-grid" id="durationGrid" role="radiogroup" aria-label="Duration">
+                        <button type="button" class="duration-option hover-lift" data-minutes="60" aria-checked="false">
+                            <i class="fas fa-hourglass-half"></i>
+                            1 Hour
+                        </button>
+                        <button type="button" class="duration-option hover-lift" data-minutes="120" aria-checked="false">
+                            <i class="fas fa-hourglass"></i>
+                            2 Hours
+                        </button>
+                    </div>
+                    <div class="config-nav">
+                        <button type="button" class="btn btn-outline" id="backToStep1"><i class="fas fa-chevron-left"></i> Back</button>
+                        <button type="button" class="btn btn-primary" id="toStep3" disabled>Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: REVIEW -->
+                <div class="config-panel" id="panel-3" data-panel="3" hidden>
+                    <h2>Review your mock exam</h2>
+                    <div class="review-card">
+                        <div class="review-row"><span>Subjects</span><strong id="reviewSubjects">-</strong></div>
+                        <div class="review-row"><span>Questions</span><strong id="reviewQuestions">-</strong></div>
+                        <div class="review-row"><span>Duration</span><strong id="reviewDuration">-</strong></div>
+                    </div>
+                    <div id="createError" class="config-error" role="alert" hidden></div>
+                    <div class="config-nav">
+                        <button type="button" class="btn btn-outline" id="backToStep2"><i class="fas fa-chevron-left"></i> Back</button>
+                        <button type="button" class="btn btn-success btn-lg" id="createSessionBtn">
+                            <i class="fas fa-play-circle"></i> Start Mock Exam
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/data/subjects-data.js"></script>
+    <script src="/js/pages/mock.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>
