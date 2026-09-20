@@ -645,3 +645,39 @@
     content: '\f05a'; /* fa-circle-info */
     color: var(--primary-blue);
 }
+
+
+/* ======================================== */
+/* REFERRAL CODE FIELD (optional) */
+/* ======================================== */
+.optional-label {
+    font-weight: normal;
+    color: var(--text-secondary);
+    font-size: 0.85em;
+}
+
+/* the site's red is ~3.8:1 on white for small text; use a darker red here */
+#referralError { color: #B91C1C; }
+[data-theme="dark"] #referralError { color: #FCA5A5; }
+
+.form-group.referral-ok input { border-color: #047857; }
+[data-theme="dark"] .form-group.referral-ok input { border-color: #6EE7B7; }
+
+/* .referral-banner sets display:flex, which overrides the [hidden] attribute, so the
+   "Invited by @" banner showed (with an empty name) to every visitor. */
+.referral-banner[hidden] { display: none; }
+
+/* Reserved single line for "Checking…" / "Invited by @name" so the layout never shifts */
+.referral-status-line {
+    min-height: 1.5em;
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+.form-group.referral-ok .referral-status-line { color: var(--text-primary); font-weight: 500; }
+.form-group.referral-ok .referral-status-line::before { content: '✓ '; color: #047857; font-weight: 700; }
+[data-theme="dark"] .form-group.referral-ok .referral-status-line::before { color: #6EE7B7; }
+
+/* The site's .form-help uses the muted colour, which is under 4.5:1 in dark mode */
+#referralHelp { color: var(--text-secondary); }
