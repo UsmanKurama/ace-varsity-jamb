@@ -61,11 +61,20 @@
                     <p class="dashboard-subtitle">Track your JAMB practice sessions and monitor your progress over time.</p>
                 </div>
                 <div class="dashboard-header-right">
+                    <a href="/practice/mock.html" class="btn btn-outline btn-sm">
+                        <i class="fas fa-flag-checkered"></i> Mock Exam
+                    </a>
                     <button class="btn btn-primary btn-sm" id="startPracticeBtn">
                         <i class="fas fa-play"></i> New Practice
                     </button>
                 </div>
             </div>
+
+            <div class="page-guideline reveal-up" id="page-help">
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                <p>Every practice session you complete is listed here. Filter the list by level, subject or date, and use the <strong>Action</strong> button on a row to see its details. Select <strong>New Practice</strong> to start another.</p>
+            </div>
+
 
             <!-- ======================================== -->
             <!-- STATS CARDS -->
@@ -123,6 +132,7 @@
                             <option value="easy">Easy</option>
                             <option value="moderate">Moderate</option>
                             <option value="advanced">Advanced</option>
+                            <option value="mixed">Mock Exam</option>
                         </select>
                     </div>
                     <div class="filter-group">
