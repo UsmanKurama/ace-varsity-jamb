@@ -139,8 +139,9 @@
             const category = this.getAttribute('data-category');
             
             // Update active button
-            categoryBtns.forEach(b => b.classList.remove('active'));
+            categoryBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             this.classList.add('active');
+            this.setAttribute('aria-pressed', 'true');
             
             // Filter items
             const allItems = faqAccordion.querySelectorAll('.faq-item');
@@ -220,6 +221,28 @@
             searchInput.blur();
         }
     });
+
+    // ========================================
+    // DEEP LINKS: faq.html#some-question-id opens that answer
+    // ========================================
+    function openFromHash() {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) return;
+        const item = document.getElementById(id);
+        if (!item || !item.classList.contains('faq-item')) return;
+
+        // Make sure it is not hidden by a search or category filter
+        item.style.display = '';
+        const group = item.closest('.faq-category-group');
+        if (group) group.style.display = '';
+
+        item.classList.add('active');
+        const q = item.querySelector('.faq-question');
+        if (q) q.setAttribute('aria-expanded', 'true');
+        setTimeout(function () { item.scrollIntoView({ block: 'start' }); }, 60);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
 
     // ========================================
     // CONSOLE BRANDING
