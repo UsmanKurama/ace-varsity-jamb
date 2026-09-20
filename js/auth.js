@@ -63,7 +63,7 @@
       try {
         const { data, error } = await window.sb
           .from('profiles')
-          .select('id, full_name, phone, jamb_year, school_name, streak_days, avatar_url, parent_contact, created_at, username, username_updated_at, bio, bio_updated_at, is_premium, xp_points, followers_count, following_count')
+          .select('id, full_name, phone, jamb_year, school_name, streak_days, avatar_url, parent_contact, created_at, username, username_updated_at, bio, bio_updated_at, is_premium, xp_points, followers_count, following_count, referrals_count')
           .eq('id', userId)
           .single();
         if (error) return { profile: null, error };
@@ -130,42 +130,10 @@
     return null;
   }
 
-  // ----------------------------------------------------------------------
-  // POINTS / XP
-  // Thin wrapper around the record_point_event RPC (see
-  // supabase/phase-i-points-system.sql) for the point events that have no
-  // natural backing row (page views, login, referral-link clicks, legal
-  // page engagement). The actual XP amount and once-per-day de-dupe both
-  // live server-side, so this is safe to call speculatively — a repeat
-  // call on the same day for the same code/target is simply a no-op.
-  // Silently no-ops if nobody is signed in, so it's safe to sprinkle on
-  // public pages without gating every call behind an auth check first.
-  // ----------------------------------------------------------------------
-  async function recordPointEvent(code, target) {
-    try {
-      const { user } = await getCurrentUser();
-      if (!user) return { awarded: false };
-      const { data, error } = await window.sb.rpc('record_point_event', {
-        p_code: code,
-        p_target: target || null
-      });
-      if (error) {
-        console.error('recordPointEvent error:', error);
-        return { awarded: false, error };
-      }
-      const row = Array.isArray(data) ? data[0] : data;
-      return row || { awarded: false };
-    } catch (err) {
-      console.error('recordPointEvent error:', err);
-      return { awarded: false, error: err };
-    }
-  }
-
   window.getCurrentUser = getCurrentUser;
   window.getUserProfile = getUserProfile;
   window.updateUserProfile = updateUserProfile;
   window.signOut = signOut;
   window.requireAuth = requireAuth;
   window.redirectIfAuthenticated = redirectIfAuthenticated;
-  window.recordPointEvent = recordPointEvent;
 })();
