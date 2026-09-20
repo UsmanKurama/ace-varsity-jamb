@@ -413,3 +413,12 @@
 }
 
 @media print { .legal-actions { display: none !important; } }
+
+/* ---------------------------------------- */
+/* OUTLINE BUTTONS IN DARK MODE             */
+/* The shared .btn-outline is blue text with no dark override (~1.7:1). */
+/* ---------------------------------------- */
+[data-theme="dark"] .legal-page .btn-outline {
+    color: var(--primary-gold-light);
+    border-color: var(--primary-gold);
+}
