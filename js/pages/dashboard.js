@@ -189,9 +189,12 @@
         mockUserData.recentActivities = allSessions.slice(0, 6).map(s => {
             const subjNames = (s.practice_subject_results || []).map(sr => sr.subjects ? sr.subjects.name : null).filter(Boolean);
             const difficulty = s.practice_sessions ? s.practice_sessions.difficulty : '';
+            const activityTitle = difficulty === 'mixed'
+                ? 'Completed JAMB Mock Exam'
+                : `Completed ${difficulty ? difficulty.charAt(0).toUpperCase() + difficulty.slice(1) : ''} Practice`;
             return {
                 type: 'completed',
-                title: `Completed ${difficulty ? difficulty.charAt(0).toUpperCase() + difficulty.slice(1) : ''} Practice`,
+                title: activityTitle,
                 subtitle: `${subjNames.join(', ') || 'Subject'} - ${s.total_questions} questions - ${Math.round(s.score)}%`,
                 time: timeAgo(s.created_at)
             };
