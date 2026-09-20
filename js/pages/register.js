@@ -83,7 +83,7 @@
             referralState.checkedFor = code;
             if (result.valid) {
                 referralState.valid = true; referralState.username = result.username;
-                showReferralState('ok', 'Great! You were invited by @' + result.username + '.');
+                showReferralState('ok', 'Great! You were invited by @' + result.username + '. You will both earn ' + window.AceReferral.formatXp(window.AceReferral.BONUS_XP) + ' XP.');
                 return true;
             }
             referralState.valid = false; referralState.username = null;
@@ -504,9 +504,12 @@
                 }
             }
 
-            showStatus('success', needsEmailConfirmation
+            const bonusNote = referralState.valid === true && window.AceReferral
+                ? ' Your ' + window.AceReferral.formatXp(window.AceReferral.BONUS_XP) + ' XP referral bonus will be waiting on your Rewards page.'
+                : '';
+            showStatus('success', (needsEmailConfirmation
                 ? 'Account created! Please check your email to confirm your account before signing in.'
-                : 'Account created successfully! Welcome to Ace Varsity JAMB!');
+                : 'Account created successfully! Welcome to Ace Varsity JAMB!') + bonusNote);
 
             registerBtn.innerHTML = originalText;
             registerBtn.disabled = false;
