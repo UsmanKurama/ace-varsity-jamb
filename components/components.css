@@ -2391,6 +2391,29 @@
   color: var(--error-red);
 }
 
+/* 7 tabs: keep every label on one line on narrow phones */
+.bottom-nav-link span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 400px) {
+  .bottom-nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .bottom-nav-link {
+    padding: 0.4rem 0.05rem;
+    font-size: 0.58rem;
+  }
+
+  .bottom-nav-link i {
+    font-size: 1.05rem;
+  }
+}
+
 .bottom-nav-link.bottom-nav-logout:hover {
   color: #DC2626;
 }
