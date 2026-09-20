@@ -35,13 +35,14 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="/css/main-style.css" />
     <link rel="stylesheet" href="/components/components.css" />
     <link rel="stylesheet" href="/css/animations.css" />
     <link rel="stylesheet" href="/css/pages/index.css" />
     <link rel="stylesheet" href="/css/pages/leaderboard.css" />
     <link rel="stylesheet" href="/css/reviews.css" />
+    <link rel="stylesheet" href="/css/pages/index-modern.css" />
 
     <!-- Structured Data: Organization + WebSite -->
     <script type="application/ld+json">
@@ -78,12 +79,69 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Ace Varsity JAMB really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can start practising for free. Create a free account to save your scores, track your progress and appear on the leaderboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take a full JAMB mock exam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick 3 subjects, Use of English is added automatically, and you sit a randomised 180-question paper under real exam timing (1 or 2 hours)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Easy, Moderate and Advanced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Easy is beginner-friendly with explanations during the test. Moderate adds randomised, timed practice. Advanced uses difficult questions and simulates the full exam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which subjects can I practise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every JAMB subject on the platform, each with practice questions, a syllabus and study materials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The whole site is built for mobile, so you can practise anytime, anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I get help or talk to other students?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Join the free WhatsApp community for daily tips, live tutorials and study groups, or reach us from the Contact page."
+      }
+    }
+  ]
+}
+    </script>
 </head>
 <body>
 
     <!-- ======================================== -->
     <!-- NAVBAR - dynamic placeholder -->
     <!-- ======================================== -->
+    <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
     <div id="nav-bar"></div>
 
     <script>
@@ -104,58 +162,88 @@
         <!-- HERO SECTION -->
         <!-- ======================================== -->
         <section class="hero-section" aria-labelledby="hero-heading">
+            <span class="hero-orb orb-1" aria-hidden="true"></span><span class="hero-orb orb-2" aria-hidden="true"></span>
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-content">
                         <div class="hero-badge hero-entrance-1">
-                            <span class="badge"><i class="fas fa-graduation-cap" aria-hidden="true"></i> JAMB 2026/2027</span>
+                            <span class="badge"><i class="fas fa-graduation-cap" aria-hidden="true"></i> JAMB 2026/2027 &bull; Free to start</span>
                         </div>
                         <h1 id="hero-heading" class="hero-entrance-2">
                             Prepare Smart. <br /><span class="text-gold">Score Higher.</span>
                         </h1>
                         <p class="hero-subtitle hero-entrance-2">
-                            Ace your JAMB with practice questions, syllabus, study materials, 
-                            and a supportive WhatsApp community.
+                            Free JAMB practice questions, timed mock exams, clear explanations and study materials &mdash; everything you need to walk into the exam hall confident.
                         </p>
                         <div class="hero-actions hero-entrance-3">
-                            <a href="/practice/" class="btn btn-primary btn-lg">
-                                Start Practice <i class="fas fa-arrow-right"></i>
-                            </a>
-                            <a href="/subjects/" class="btn btn-outline-light btn-lg">
-                                Browse Subjects
-                            </a>
+                            <a href="/practice/" class="btn btn-primary btn-lg"><i class="fas fa-play"></i> Start Free Practice</a>
+                            <a href="/practice/mock.html" class="btn btn-outline-light btn-lg"><i class="fas fa-flag-checkered"></i> Take a Mock Exam</a>
                         </div>
+                        <ul class="hero-trust hero-entrance-3">
+                            <li><i class="fas fa-circle-check"></i> No payment needed</li>
+                            <li><i class="fas fa-mobile-screen"></i> Works on any phone</li>
+                            <li><i class="fas fa-bolt"></i> Instant feedback</li>
+                        </ul>
                         <div class="hero-stats hero-entrance-4">
-                            <div class="stat-item">
-                                <span class="stat-number" id="heroQuestionsStat">0</span>
-                                <span class="stat-label">Practice Questions</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number" id="heroSubjectsStat">0</span>
-                                <span class="stat-label">JAMB Subjects</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">3</span>
-                                <span class="stat-label">Practice Levels</span>
-                            </div>
+                            <div class="stat-item"><span class="stat-number" id="heroQuestionsStat">0</span><span class="stat-label">Practice Questions</span></div>
+                            <div class="stat-item"><span class="stat-number" id="heroSubjectsStat">0</span><span class="stat-label">JAMB Subjects</span></div>
+                            <div class="stat-item"><span class="stat-number">180</span><span class="stat-label">Question Mock Exam</span></div>
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <div class="hero-illustration">
-                            <div class="floating-card practice-card">
-                                <i class="fas fa-book-open"></i>
-                                <span>JAMB Practice</span>
+                        <div class="demo-card" id="demoCard" aria-live="polite">
+                            <div class="demo-top">
+                                <span class="demo-subject"><i class="fas fa-calculator" id="demoIcon"></i> <span id="demoSubject">Mathematics</span></span>
+                                <span class="demo-live"><i class="fas fa-stopwatch"></i> Try it live</span>
                             </div>
-                            <div class="floating-card syllabus-card">
-                                <i class="fas fa-list-check"></i>
-                                <span>Syllabus</span>
-                            </div>
-                            <div class="floating-card community-card">
-                                <i class="fab fa-whatsapp"></i>
-                                <span>Community</span>
-                            </div>
+                            <div class="demo-bar"><span id="demoBar"></span></div>
+                            <p class="demo-q" id="demoQ"></p>
+                            <div class="demo-opts" id="demoOpts"></div>
+                            <div class="demo-foot"><span id="demoMsg">Tap an answer to test yourself.</span><a href="/practice/" class="demo-more">Practise more <i class="fas fa-arrow-right"></i></a></div>
                         </div>
+                        <a class="hero-chip chip-1" href="/practice/"><i class="fas fa-book-open"></i> Practice</a>
+                        <a class="hero-chip chip-2" href="/syllabus/"><i class="fas fa-list-check"></i> Syllabus</a>
+                        <a class="hero-chip chip-3" href="/whatsapp/"><i class="fab fa-whatsapp"></i> Community</a>
+                        <a class="hero-chip chip-4" href="/leaderboard/"><i class="fas fa-trophy"></i> Leaderboard</a>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBJECT MARQUEE -->
+        <section class="marquee-section" aria-label="JAMB subjects you can practise">
+            <p class="marquee-title">Practise every subject you&rsquo;ll write on exam day</p>
+            <div class="marquee" data-marquee>
+                <div class="marquee-track">
+                    <a href="/subjects/english.html" class="m-chip"><i class="fas fa-book"></i>Use of English</a>
+                    <a href="/subjects/mathematics.html" class="m-chip"><i class="fas fa-calculator"></i>Mathematics</a>
+                    <a href="/subjects/physics.html" class="m-chip"><i class="fas fa-atom"></i>Physics</a>
+                    <a href="/subjects/chemistry.html" class="m-chip"><i class="fas fa-flask"></i>Chemistry</a>
+                    <a href="/subjects/biology.html" class="m-chip"><i class="fas fa-dna"></i>Biology</a>
+                    <a href="/subjects/economics.html" class="m-chip"><i class="fas fa-chart-column"></i>Economics</a>
+                    <a href="/subjects/government.html" class="m-chip"><i class="fas fa-gavel"></i>Government</a>
+                    <a href="/subjects/geography.html" class="m-chip"><i class="fas fa-earth-africa"></i>Geography</a>
+                    <a href="/subjects/commerce.html" class="m-chip"><i class="fas fa-store"></i>Commerce</a>
+                    <a href="/subjects/accounts.html" class="m-chip"><i class="fas fa-coins"></i>Accounts</a>
+                    <a href="/subjects/literature-in-english.html" class="m-chip"><i class="fas fa-feather-pointed"></i>Literature</a>
+                    <a href="/subjects/crs.html" class="m-chip"><i class="fas fa-church"></i>CRS</a>
+                    <a href="/subjects/irs.html" class="m-chip"><i class="fas fa-mosque"></i>IRS</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section steps-section" aria-labelledby="steps-heading">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">How it works</span>
+                    <h2 class="section-title" id="steps-heading">From sign-up to exam-ready in 3 steps</h2>
+                    <p class="section-subtitle">No long setup. Pick a subject and you&rsquo;re practising in under a minute.</p>
+                </div>
+                <div class="steps-grid reveal-stagger">
+                    <div class="step-card spot reveal-up"><span class="step-num">1</span><div class="step-icon"><i class="fas fa-user-plus"></i></div><h4>Create a free account</h4><p>Sign up in seconds to save your scores and progress.</p></div>
+                    <div class="step-card spot reveal-up"><span class="step-num">2</span><div class="step-icon"><i class="fas fa-sliders"></i></div><h4>Choose how to practise</h4><p>Easy, Moderate, Advanced &mdash; or a full timed mock exam.</p></div>
+                    <div class="step-card spot reveal-up"><span class="step-num">3</span><div class="step-icon"><i class="fas fa-chart-line"></i></div><h4>Learn, track and climb</h4><p>Review explanations, watch your score grow and rank on the leaderboard.</p></div>
                 </div>
             </div>
         </section>
@@ -167,12 +255,12 @@
             <div class="container">
                 <div class="section-header text-center">
                     <span class="section-tag">Practice</span>
-                    <h2 class="section-title" id="practice-heading">Choose Your Practice Level</h2>
-                    <p class="section-subtitle">Whether you're just starting or aiming for the top.</p>
+                    <h2 class="section-title" id="practice-heading">Pick your level. Start scoring higher.</h2>
+                    <p class="section-subtitle">From first-timers to top scorers &mdash; there&rsquo;s a level built for where you are today.</p>
                 </div>
                 <div class="practice-grid">
                     <!-- Easy -->
-                    <div class="practice-card level-easy">
+                    <div class="practice-card spot reveal-up level-easy">
                         <div class="level-badge"><span class="badge badge-green">Beginner</span></div>
                         <div class="level-icon"><i class="fas fa-seedling"></i></div>
                         <h3>Easy</h3>
@@ -186,7 +274,7 @@
                     </div>
 
                     <!-- Moderate -->
-                    <div class="practice-card level-moderate featured">
+                    <div class="practice-card spot reveal-up level-moderate featured">
                         <div class="level-badge"><span class="badge badge-gold">Recommended</span></div>
                         <div class="level-icon"><i class="fas fa-chart-line"></i></div>
                         <h3>Moderate</h3>
@@ -200,7 +288,7 @@
                     </div>
 
                     <!-- Advanced -->
-                    <div class="practice-card level-advanced">
+                    <div class="practice-card spot reveal-up level-advanced">
                         <div class="level-badge"><span class="badge badge-purple">Challenging</span></div>
                         <div class="level-icon"><i class="fas fa-rocket"></i></div>
                         <h3>Advanced</h3>
@@ -223,7 +311,7 @@
             <div class="container">
                 <div class="section-header text-center">
                     <span class="section-tag">Leaderboard</span>
-                    <h2 class="section-title" id="leaderboard-preview-heading">Top Performers Right Now</h2>
+                    <h2 class="section-title" id="leaderboard-preview-heading">Students already climbing the board</h2>
                     <p class="section-subtitle">See how students are ranking on Ace Varsity JAMB — sign up and get on the board.</p>
                 </div>
                 <div class="top-performers-grid" id="homeTopPerformers">
@@ -251,46 +339,47 @@
                     <p class="section-subtitle">Access practice questions, syllabus, and study materials for every subject.</p>
                 </div>
                 <div class="subjects-grid reveal-stagger">
-                    <a href="/subjects/english.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/english.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-book"></i></div>
                         <h4>Use of English</h4>
                         <span class="subject-questions" data-subject-stat="english">0 Questions</span>
                     </a>
-                    <a href="/subjects/mathematics.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/mathematics.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-calculator"></i></div>
                         <h4>Mathematics</h4>
                         <span class="subject-questions" data-subject-stat="mathematics">0 Questions</span>
                     </a>
-                    <a href="/subjects/physics.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/physics.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-atom"></i></div>
                         <h4>Physics</h4>
                         <span class="subject-questions" data-subject-stat="physics">0 Questions</span>
                     </a>
-                    <a href="/subjects/chemistry.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/chemistry.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-flask"></i></div>
                         <h4>Chemistry</h4>
                         <span class="subject-questions" data-subject-stat="chemistry">0 Questions</span>
                     </a>
-                    <a href="/subjects/biology.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/biology.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-dna"></i></div>
                         <h4>Biology</h4>
                         <span class="subject-questions" data-subject-stat="biology">0 Questions</span>
                     </a>
-                    <a href="/subjects/economics.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/economics.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-chart-bar"></i></div>
                         <h4>Economics</h4>
                         <span class="subject-questions" data-subject-stat="economics">0 Questions</span>
                     </a>
-                    <a href="/subjects/government.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/government.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-gavel"></i></div>
                         <h4>Government</h4>
                         <span class="subject-questions" data-subject-stat="government">0 Questions</span>
                     </a>
-                    <a href="/subjects/crs.html" class="subject-card reveal-up hover-lift">
+                    <a href="/subjects/crs.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-church"></i></div>
                         <h4>CRS</h4>
                         <span class="subject-questions" data-subject-stat="crs">0 Questions</span>
-                         <a href="/subjects/irs.html" class="subject-card reveal-up hover-lift">
+                    </a>
+                    <a href="/subjects/irs.html" class="subject-card spot reveal-up">
                         <div class="subject-icon"><i class="fas fa-mosque"></i></div>
                         <h4>IRS</h4>
                         <span class="subject-questions" data-subject-stat="irs">0 Questions</span>
@@ -327,7 +416,12 @@
                         </p>
                     </div>
                     <div class="whatsapp-visual">
-                        <i class="fab fa-whatsapp"></i>
+                        <div class="chat-mock" aria-hidden="true">
+                            <div class="bubble b1"><i class="fas fa-book-open"></i> Daily JAMB tips</div>
+                            <div class="bubble b2"><i class="fas fa-video"></i> Live tutorial sessions</div>
+                            <div class="bubble b3"><i class="fas fa-user-group"></i> Study groups</div>
+                            <span class="chat-logo"><i class="fab fa-whatsapp"></i></span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -340,23 +434,23 @@
             <div class="container">
                 <div class="section-header text-center">
                     <span class="section-tag">Study Materials</span>
-                    <h2 class="section-title" id="materials-heading">Everything You Need to Study</h2>
+                    <h2 class="section-title" id="materials-heading">Everything you need, in one place</h2>
                     <p class="section-subtitle">Access Ace Varsity JAMB study materials, JAMB novel resources, and revision guides.</p>
                 </div>
                 <div class="materials-grid reveal-stagger">
-                    <div class="material-card">
+                    <div class="material-card spot reveal-up">
                         <div class="material-icon"><i class="fas fa-file-alt"></i></div>
                         <h4>Study Notes</h4>
                         <p>Comprehensive notes for every JAMB subject.</p>
                         <a href="/materials/" class="btn btn-sm btn-outline">Explore Notes</a>
                     </div>
-                    <div class="material-card">
+                    <div class="material-card spot reveal-up">
                         <div class="material-icon"><i class="fas fa-book-open"></i></div>
                         <h4>JAMB Novels</h4>
                         <p>Summaries, analysis, and practice questions.</p>
                         <a href="/materials/novels.html" class="btn btn-sm btn-outline">Explore Novels</a>
                     </div>
-                    <div class="material-card">
+                    <div class="material-card spot reveal-up">
                         <div class="material-icon"><i class="fas fa-lightbulb"></i></div>
                         <h4>Exam Tips</h4>
                         <p>Proven strategies to maximize your score.</p>
@@ -392,25 +486,25 @@
             <div class="container">
                 <div class="section-header text-center">
                     <span class="section-tag">Why Ace Varsity JAMB</span>
-                    <h2 class="section-title" id="why-heading">Why Students Choose Us</h2>
+                    <h2 class="section-title" id="why-heading">Built to help you actually improve</h2>
                 </div>
                 <div class="benefits-grid">
-                    <div class="benefit-card">
+                    <div class="benefit-card spot reveal-up">
                         <div class="benefit-icon"><i class="fas fa-brain"></i></div>
                         <h4>Smart Learning</h4>
                         <p>Practice with intelligent question selection.</p>
                     </div>
-                    <div class="benefit-card">
+                    <div class="benefit-card spot reveal-up">
                         <div class="benefit-icon"><i class="fas fa-users"></i></div>
                         <h4>Community Support</h4>
                         <p>Learn alongside fellow students.</p>
                     </div>
-                    <div class="benefit-card">
+                    <div class="benefit-card spot reveal-up">
                         <div class="benefit-icon"><i class="fas fa-chart-simple"></i></div>
                         <h4>Track Progress</h4>
                         <p>Monitor your performance over time.</p>
                     </div>
-                    <div class="benefit-card">
+                    <div class="benefit-card spot reveal-up">
                         <div class="benefit-icon"><i class="fas fa-mobile-screen"></i></div>
                         <h4>Mobile Friendly</h4>
                         <p>Practice anytime, anywhere.</p>
@@ -420,17 +514,56 @@
         </section>
 
         <!-- ======================================== -->
+        <!-- FAQ SECTION -->
+        <!-- ======================================== -->
+        <section class="section faq-section" aria-labelledby="faq-heading">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">FAQ</span>
+                    <h2 class="section-title" id="faq-heading">Questions students ask before they start</h2>
+                    <p class="section-subtitle">Quick answers. Need more? <a href="/faq.html">See the full FAQ</a>.</p>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item reveal-up" open>
+                        <summary><span>Is Ace Varsity JAMB really free?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <p>Yes. You can start practising for free. Create a free account to save your scores, track your progress and appear on the leaderboard.</p>
+                    </details>
+                    <details class="faq-item reveal-up">
+                        <summary><span>Can I take a full JAMB mock exam?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <p>Yes. Pick 3 subjects, Use of English is added automatically, and you sit a randomised 180-question paper under real exam timing (1 or 2 hours).</p>
+                    </details>
+                    <details class="faq-item reveal-up">
+                        <summary><span>What is the difference between Easy, Moderate and Advanced?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <p>Easy is beginner-friendly with explanations during the test. Moderate adds randomised, timed practice. Advanced uses difficult questions and simulates the full exam.</p>
+                    </details>
+                    <details class="faq-item reveal-up">
+                        <summary><span>Which subjects can I practise?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <p>Every JAMB subject on the platform &mdash; <span data-stat="subjects">0</span> in total, each with practice questions, a syllabus and study materials.</p>
+                    </details>
+                    <details class="faq-item reveal-up">
+                        <summary><span>Does it work on my phone?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <p>Yes. The whole site is built for mobile, so you can practise anytime, anywhere.</p>
+                    </details>
+                    <details class="faq-item reveal-up">
+                        <summary><span>Where can I get help or talk to other students?</span><i class="fas fa-plus" aria-hidden="true"></i></summary>
+                        <p>Join the free WhatsApp community for daily tips, live tutorials and study groups, or reach us from the Contact page.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
         <!-- CTA SECTION -->
         <!-- ======================================== -->
         <section class="section cta-section" aria-labelledby="cta-heading">
             <div class="container">
-                <div class="cta-card">
+                <div class="cta-card"><span class="cta-glow" aria-hidden="true"></span>
                     <div class="cta-content">
-                        <h2 id="cta-heading">Ready to Ace Your JAMB?</h2>
+                        <h2 id="cta-heading">Your best JAMB score starts with today&rsquo;s practice</h2>
                         <p>Start practicing now with <span data-stat="questions">0</span>+ questions across <span data-stat="subjects">0</span> subjects. It's completely free!</p>
                         <div class="cta-actions">
-                            <a href="/auth/register.html" class="btn btn-primary btn-lg">Create Free Account</a>
-                            <a href="/practice/" class="btn btn-outline-light btn-lg">Practice Now</a>
+                            <a href="/auth/register.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Create Free Account</a>
+                            <a href="/practice/" class="btn btn-outline-light btn-lg"><i class="fas fa-play"></i> Practice Now</a>
                         </div>
                     </div>
                 </div>
@@ -485,6 +618,8 @@
     <script src="/js/reviews.js"></script>
     <script src="/js/data/subjects-data.js"></script>
     <script src="/js/pages/index.js"></script>
+    <script src="/js/pages/index-fx.js"></script>
     <script src="/js/pwa.js"></script>
+    <a href="/auth/register.html" class="sticky-cta" id="stickyCta"><i class="fas fa-rocket"></i> Start free practice</a>
 </body>
 </html>
