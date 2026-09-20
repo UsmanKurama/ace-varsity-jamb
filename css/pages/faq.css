@@ -662,3 +662,93 @@
         display: none;
     }
 }
+
+/* ======================================== */
+/* FAQ ENHANCEMENTS (Sept 2026) */
+/* ======================================== */
+
+/* Question buttons are now wrapped in <h3> for screen-reader navigation */
+.faq-q-heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+/* Collapsed answers were only clipped (max-height: 0), so their links stayed
+   keyboard-focusable and readable by screen readers. Hide them properly. */
+.faq-item:not(.active) .faq-answer {
+    visibility: hidden;
+}
+
+.faq-item.active .faq-answer {
+    visibility: visible;
+    max-height: 4000px; /* was 800px, which could clip longer answers */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-answer { transition: none; }
+}
+
+/* Answer content */
+.faq-answer ul,
+.faq-answer ol {
+    margin: 0 0 var(--space-3);
+    padding-left: 1.4rem;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+}
+
+.faq-answer ul { list-style: disc; }
+.faq-answer ol { list-style: decimal; }
+.faq-answer li { padding: 0.15rem 0; }
+.faq-answer strong { color: var(--text-primary); }
+
+.faq-answer a {
+    color: var(--primary-blue);
+    font-weight: var(--font-medium);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.faq-answer a:hover { color: var(--primary-blue-dark); }
+
+[data-theme="dark"] .faq-answer a { color: var(--primary-gold-light); }
+[data-theme="dark"] .faq-answer a:hover { color: #fff; }
+
+.faq-answer kbd {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--text-primary);
+    background: var(--bg-light);
+    border: 1px solid var(--border-medium);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.faq-updated {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0 0 var(--space-6);
+}
+
+/* 12 categories: one scrollable row on phones instead of five wrapped rows */
+@media (max-width: 768px) {
+    .faq-categories {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: var(--space-2);
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+    .faq-category-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 44px;
+        scroll-snap-align: start;
+    }
+}
