@@ -480,6 +480,7 @@
     let activeKey = null;
     if (path.indexOf('/dashboard/profile.html') === 0) activeKey = 'profile';
     else if (path.indexOf('/dashboard/rewards.html') === 0) activeKey = 'rewards';
+    else if (path.indexOf('/practice/mock.html') === 0) activeKey = 'mock';
     else if (path.indexOf('/practice/') === 0) activeKey = 'practice';
     else if (path.indexOf('/dashboard/') === 0) activeKey = 'dashboard';
     if (activeKey) {
