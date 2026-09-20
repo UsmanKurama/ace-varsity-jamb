@@ -291,3 +291,26 @@
         gap: var(--space-1);
     }
 }
+
+/* Milestone reward line (badge name + XP). Kept at full strength even on locked cards. */
+.milestone-reward {
+    margin: var(--space-2) 0 0;
+    font-size: 0.7rem;
+    font-weight: var(--font-semibold);
+    color: var(--text-secondary);
+}
+
+/* Locked milestones were dimmed with card-wide opacity: 0.7, which dropped their text to ~2.6-3.5:1.
+   Dim only the decorative parts so the text keeps AA contrast. */
+.milestone-card { opacity: 1; }
+
+.milestone-card:not(.unlocked) .milestone-icon,
+.milestone-card:not(.unlocked) .milestone-progress-track { opacity: 0.55; }
+
+.milestone-progress-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+/* The section intro used the muted colour, which is ~3.75:1 on the dark theme */
+[data-theme="dark"] .rewards-section-note { color: var(--text-secondary); }
