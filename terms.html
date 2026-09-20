@@ -2,25 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-    
+    <!-- Pinch-zoom is intentionally NOT restricted on this page (WCAG 1.4.4). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
     <!-- SEO Meta -->
-    <title>Terms of Service - Ace Varsity JAMB | Terms & Conditions</title>
-    <meta name="description" content="Read the Terms of Service for Ace Varsity JAMB. Understand the terms and conditions governing your use of our JAMB preparation platform." />
-    <meta name="keywords" content="Ace Varsity JAMB terms, JAMB terms of service, terms and conditions, legal terms" />
+    <title>Terms of Service - Ace Varsity JAMB</title>
+    <meta name="description" content="The rules for using Ace Varsity JAMB: accounts, acceptable use, leaderboard and rewards, content, plans and refunds, and Nigerian governing law." />
+    <meta name="keywords" content="Ace Varsity JAMB terms of service, JAMB practice terms and conditions, Ace Varsity JAMB rules" />
     <link rel="canonical" href="https://jamb.acevarsity.com.ng/terms.html" />
-    
+
     <!-- Open Graph -->
     <meta property="og:title" content="Terms of Service - Ace Varsity JAMB" />
-    <meta property="og:description" content="Read the Terms of Service governing your use of Ace Varsity JAMB." />
+    <meta property="og:description" content="The rules for using Ace Varsity JAMB, in plain English." />
     <meta property="og:url" content="https://jamb.acevarsity.com.ng/terms.html" />
     <meta property="og:type" content="website" />
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Terms of Service - Ace Varsity JAMB" />
-    <meta name="twitter:description" content="Read the Terms of Service for Ace Varsity JAMB." />
-    
+    <meta name="twitter:description" content="The rules for using Ace Varsity JAMB, in plain English." />
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
@@ -31,7 +32,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
     <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
-    
+
     <!-- Stylesheets -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,6 +42,7 @@
     <link rel="stylesheet" href="/components/components.css" />
     <link rel="stylesheet" href="/css/animations.css" />
     <link rel="stylesheet" href="/css/pages/terms.css" />
+    <link rel="stylesheet" href="/css/pages/legal-shared.css" />
 
     <!-- Structured Data: Breadcrumb -->
     <script type="application/ld+json">
@@ -48,482 +50,211 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://jamb.acevarsity.com.ng/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Terms of Service",
-      "item": "https://jamb.acevarsity.com.ng/terms.html"
-    }
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jamb.acevarsity.com.ng/"},
+    {"@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://jamb.acevarsity.com.ng/terms.html"}
   ]
+}
+    </script>
+    <!-- Structured Data: WebPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms of Service",
+  "url": "https://jamb.acevarsity.com.ng/terms.html",
+  "dateModified": "2026-09-19",
+  "inLanguage": "en-NG",
+  "isPartOf": {"@type": "WebSite", "name": "Ace Varsity JAMB", "url": "https://jamb.acevarsity.com.ng/"}
 }
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- ======================================== -->
     <!-- NAVBAR - dynamic placeholder -->
-    <!-- ======================================== -->
     <div id="nav-bar"></div>
 
     <script>
-        // Safety net: if the reveal engine (components.js) never loads for any
-        // reason (network hiccup, blocked script, etc.), make sure .reveal
-        // content never stays invisible forever.
+        // Safety net: if the reveal engine (components.js) never loads,
+        // make sure .reveal content never stays invisible forever.
         setTimeout(function () {
             document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
                 .forEach(function (el) { el.classList.add('is-visible'); });
         }, 2500);
     </script>
 
-    <!-- ======================================== -->
-    <!-- MAIN CONTENT -->
-    <!-- ======================================== -->
-    <main>
-        <!-- ======================================== -->
+    <main id="main-content" class="legal-page" tabindex="-1">
         <!-- PAGE HERO -->
-        <!-- ======================================== -->
         <section class="page-hero" aria-labelledby="page-hero-heading">
             <div class="container">
                 <div class="page-hero-content">
-                    <div class="breadcrumb" aria-label="Breadcrumb">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
                         <a href="/" class="breadcrumb-home-link">Home</a>
-                        <span class="breadcrumb-separator">/</span>
-                        <span class="breadcrumb-current">Terms of Service</span>
-                    </div>
+                        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                        <span class="breadcrumb-current" aria-current="page">Terms of Service</span>
+                    </nav>
                     <h1 id="page-hero-heading">Terms of Service</h1>
-                    <p class="page-hero-subtitle">
-                        Please read these Terms of Service carefully before using Ace Varsity JAMB. 
-                        By using our platform, you agree to be bound by these terms.
-                    </p>
+                    <p class="page-hero-subtitle">The rules for using Ace Varsity JAMB, written to be read. By creating an account or using the Platform, you agree to them.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ======================================== -->
-        <!-- TERMS OF SERVICE CONTENT -->
-        <!-- ======================================== -->
-        <section class="terms-content-section" aria-labelledby="terms-heading">
+        <!-- CONTENT -->
+        <section class="terms-content-section" aria-label="Terms of Service text">
             <div class="container">
                 <div class="terms-wrapper">
-                    <!-- Last Updated & Quick Stats -->
-                    <div class="terms-header-info">
-                        <div class="terms-last-updated">
-                            <i class="fas fa-clock"></i>
-                            <span>Last Updated: <strong id="lastUpdatedDate">August 30, 2026</strong></span>
-                        </div>
-                        <div class="terms-quick-stats">
-                            <div class="quick-stat">
-                                <span class="quick-stat-number">14</span>
-                                <span class="quick-stat-label">Sections</span>
-                            </div>
-                            <div class="quick-stat">
-                                <span class="quick-stat-number">24/7</span>
-                                <span class="quick-stat-label">Support</span>
-                            </div>
-                            <div class="quick-stat">
-                                <span class="quick-stat-number">100%</span>
-                                <span class="quick-stat-label">Transparency</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Terms Content -->
+                    <div class="terms-header-info"><div class="terms-last-updated"><i class="fas fa-clock" aria-hidden="true"></i><span>Last updated: <time datetime="2026-09-19"><strong>September 19, 2026</strong></time></span></div><div class="terms-quick-stats"><div class="quick-stat"><span class="quick-stat-number">Nigeria</span><span class="quick-stat-label">Governing law</span></div><div class="quick-stat"><span class="quick-stat-number">Free</span><span class="quick-stat-label">Starter plan</span></div><div class="quick-stat"><span class="quick-stat-number">19</span><span class="quick-stat-label">Sections</span></div></div></div>
+                    <aside class="legal-summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading"><i class="fas fa-bolt" aria-hidden="true"></i>The short version</h2>
+    <ul><li><strong>We are independent.</strong> Not JAMB, and not connected to any university. We cannot promise a score or admission.</li><li><strong>Keep your account safe</strong> and use it honestly: no scraping, account sharing or fake referrals.</li><li><strong>Your name and average score can appear on the leaderboard,</strong> and your username and bio on your public profile.</li><li><strong>Our original content is ours;</strong> JAMB's syllabus is JAMB's. Please do not copy or resell.</li><li><strong>"Delete Account" deactivates</strong> your account. Ask us if you want your data erased.</li><li><strong>Questions?</strong> Email acevarsityng@gmail.com or message us on WhatsApp.</li></ul>
+    <p class="legal-summary-note">This summary is for convenience only. The full text below is what applies.</p>
+</aside>
+                    
+                    <nav class="legal-toc" aria-label="On this page">
+    <details>
+        <summary><i class="fas fa-list-ul" aria-hidden="true"></i>On this page<span class="legal-toc-count">19 sections</span></summary>
+        <ol><li><a href="#section-1">1. About these Terms</a></li><li><a href="#section-2">2. What the Platform is (and is not)</a></li><li><a href="#section-3">3. Who can use the Platform</a></li><li><a href="#section-4">4. Your account</a></li><li><a href="#section-5">5. Acceptable use</a></li><li><a href="#section-6">6. Practice, scores, leaderboard and rewards</a></li><li><a href="#section-7">7. Our content and your licence</a></li><li><a href="#section-8">8. Content you provide</a></li><li><a href="#section-9">9. The WhatsApp community</a></li><li><a href="#section-10">10. Plans, payments and refunds</a></li><li><a href="#section-11">11. Privacy</a></li><li><a href="#section-12">12. Third-party services and links</a></li><li><a href="#section-13">13. Availability and changes to the Platform</a></li><li><a href="#section-14">14. Disclaimers</a></li><li><a href="#section-15">15. Limitation of liability</a></li><li><a href="#section-16">16. Changes to these Terms</a></li><li><a href="#section-17">17. Governing law and general terms</a></li><li><a href="#section-18">18. Contact us</a></li><li><a href="#section-19">19. How do I…?</a></li></ol>
+    </details>
+</nav>
                     <div class="terms-content">
-                        <!-- Section 1 -->
-                        <div class="terms-section">
-                            <h2 id="section-1">1. Acceptance of Terms</h2>
-                            <p>
-                                By accessing and using Ace Varsity JAMB ("the Platform"), you agree to comply with 
-                                and be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, 
-                                please do not use the Platform.
-                            </p>
-                            <p>
-                                We reserve the right to update or modify these Terms at any time without prior notice. 
-                                Your continued use of the Platform after any changes constitutes acceptance of the 
-                                updated Terms.
-                            </p>
-                        </div>
+<div class="terms-section legal-section"><h2 id="section-1">1. About these Terms</h2>
+<p>Ace Varsity JAMB ("we", "us", "our") runs the website at jamb.acevarsity.com.ng, its installable web app, and our WhatsApp community (together, the "Platform"). These Terms are an agreement between you and us. They apply whether or not you have an account.</p>
+<p>If you do not agree with them, please do not use the Platform. Please read them together with our <a href="/privacy.html">Privacy Policy</a>, <a href="/disclaimer.html">Disclaimer</a> and <a href="/copyright.html">Copyright Policy</a>.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-2">2. What the Platform is (and is not)</h2>
+<p>Ace Varsity JAMB is a free-to-start study platform for students preparing for JAMB. It includes:</p>
+<ul>
+<li>Practice questions across 25 JAMB subjects at three levels: Easy, Moderate and Advanced.</li>
+<li>Practice sessions and a full JAMB Mock Exam, with results, saved questions and progress tracking.</li>
+<li>The JAMB syllabus, study materials, novel resources and recommended reading lists.</li>
+<li>Streaks, XP, badges, referrals and a leaderboard.</li>
+<li>The University Finder and What to Study tools.</li>
+<li>A WhatsApp community.</li>
+</ul>
+<div class="terms-highlight"><i class="fas fa-info-circle" aria-hidden="true"></i><div><p><strong>We are independent.</strong> Ace Varsity JAMB is not JAMB, is not a government body, and is not connected to any university, polytechnic or other institution. We can help you practise, but we cannot register you for JAMB, change your result, or secure admission. See our <a href='/disclaimer.html'>Disclaimer</a>.</p></div></div>
+</div>
+<div class="terms-section legal-section"><h2 id="section-3">3. Who can use the Platform</h2>
+<p>Anyone preparing for JAMB may use the Platform, subject to these Terms. Some pages can be viewed without an account.</p>
+<ul>
+<li><strong>Under 18:</strong> please use the Platform with the knowledge of a parent or guardian. This is why sign-up asks for a parent or guardian's phone number.</li>
+<li><strong>Under 13:</strong> please do not use the Platform without a parent or guardian's consent (see our <a href="/privacy.html">Privacy Policy</a>).</li>
+</ul>
+</div>
+<div class="terms-section legal-section"><h2 id="section-4">4. Your account</h2>
+<h3>Creating an account</h3>
+<p>Give us accurate information (your name, email and a parent or guardian phone number) and keep it up to date. One person should have one account. You can also sign up with Google or Facebook, which is subject to their own terms.</p>
+<h3>Keeping it secure</h3>
+<p>You are responsible for your password and for what happens under your account. Do not share your login. If you think someone else has used your account, change your password and <a href="/contact.html">tell us</a> straight away. We are not responsible for loss caused by you not keeping your login details safe.</p>
+<h3>Deleting your account</h3>
+<p>The <strong>Delete Account</strong> button on your Profile page <strong>deactivates</strong> your account: you are signed out and can no longer log in with those details, but your data is kept, not erased. If you want your personal data erased, ask us (see "How do I…?" below and our <a href="/privacy.html">Privacy Policy</a>).</p>
+<h3>Suspension</h3>
+<p>We may suspend or close an account that breaks these Terms. Where reasonable we will warn you first. We may act immediately for serious cases such as fraud, abuse, or threats to the security of the Platform or other users.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-5">5. Acceptable use</h2>
+<p>Please use the Platform honestly and respectfully. You must not:</p>
+<ul>
+<li>Break any law, including Nigerian cybercrime and data laws.</li>
+<li>Pretend to be someone else or use another person's name or photo.</li>
+<li>Harass, threaten or abuse anyone, or share other people's personal information.</li>
+<li>Try to get into other people's accounts, probe or bypass our security, or disrupt the Platform.</li>
+<li>Upload viruses or harmful code.</li>
+<li>Use bots, scrapers or other automated tools to copy or bulk-download content.</li>
+<li>Share your account, or create extra accounts, to inflate leaderboard rank, XP or referrals.</li>
+<li>Cheat in practice sessions to gain rank, or use the Platform to support exam malpractice.</li>
+<li>Copy, resell or republish our content (see the <a href="/copyright.html">Copyright Policy</a>).</li>
+</ul>
+</div>
+<div class="terms-section legal-section"><h2 id="section-6">6. Practice, scores, leaderboard and rewards</h2>
+<h3>Practice sessions</h3>
+<p>Every practice session is timed, at all three levels, to feel like the JAMB computer-based test. You choose the duration before you start (the JAMB Mock Exam is always 1 or 2 hours), and a session is submitted automatically when time runs out. The clock is kept on our servers, so closing or refreshing the page does not pause it, and answers sent after time is up are not accepted. Your score is a practice result. It is not a prediction of your JAMB score.</p>
+<h3>Leaderboard and public profile</h3>
+<p>The leaderboard ranks students by average practice score. <strong>Your name (as it appears on your profile) and your score can be seen by other people on the leaderboard.</strong> Your public profile shows your name, username, bio, photo, plan status, streak, number of practices, average score and follower counts to anyone with the link. It does not show your email, phone number or individual answers. Choose a name and username you are comfortable sharing.</p>
+<h3>XP, streaks and badges</h3>
+<p>These are there to keep you motivated. They have no cash value and cannot be exchanged for money or prizes unless we clearly announce otherwise. We may correct or remove them if they were earned by mistake or through misuse.</p>
+<h3>Referrals</h3>
+<p>A referral counts when someone creates an account through your link. Fake accounts and self-referrals are not allowed, and we may remove any credit earned that way.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-7">7. Our content and your licence</h2>
+<p>We own the original content we create: the questions and explanations we write, our notes and summaries, and the design, code and branding of the Platform. We give you a personal, non-exclusive, non-transferable licence to view and use it for your own study.</p>
+<p>Not everything on the Platform is ours. The JAMB syllabus and recommended-text lists belong to JAMB, the novels belong to their authors and publishers, and some tools are open-source. We do not claim ownership of those. The <a href="/copyright.html">Copyright Policy</a> explains who owns what, and what you may and may not do.</p>
+<p>If you send us ideas or feedback, we may use them without owing you anything.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-8">8. Content you provide</h2>
+<p>You keep ownership of what you post or submit, such as your bio, profile photo, messages and feedback. You give us a non-exclusive, worldwide, royalty-free licence to host and display it as needed to run and improve the Platform, for as long as it is on the Platform. Anything you make public can be seen by others: for example your public profile, and any review you publish, which can be shown with your name and profile photo.</p>
+<p>Only post things you have the right to share, and nothing unlawful, abusive or infringing. We may remove content that breaks these Terms.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-9">9. The WhatsApp community</h2>
+<p>Joining our WhatsApp community is optional. It runs on WhatsApp, so WhatsApp's own terms also apply. Please be respectful, and do not spam or promote unrelated things. We may remove members or close groups that break these rules. Members' messages are their own views, not ours, and we do not check them for accuracy. Do not share your personal details in the groups.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-10">10. Plans, payments and refunds</h2>
+<h3>Free plan</h3>
+<p>Core features are free. The features included are listed on our <a href="/pricing.html">Pricing page</a>.</p>
+<h3>Paid plans</h3>
+<p>We may offer paid plans (currently shown on the Pricing page as Premium and Pro). If and when a paid plan is available to buy, the price, billing period and features shown on the Pricing page at the time you buy apply to you. Prices are in Naira. Payments are handled by third-party payment providers, whose terms also apply. We will tell you before changing the price of an existing subscription.</p>
+<h3>Refunds</h3>
+<ul>
+<li>You can ask for a refund of a paid plan within <strong>7 days</strong> of purchase.</li>
+<li>We may also refund you if a serious fault on our side stopped you using something you paid for.</li>
+<li>Approved refunds are usually processed within <strong>5 to 10 business days</strong>.</li>
+<li>Free features cannot be refunded because nothing was paid.</li>
+</ul>
+<p>To request a refund, follow the steps under "How do I…?" below.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-11">11. Privacy</h2>
+<p>How we collect, use and protect your personal information is explained in our <a href="/privacy.html">Privacy Policy</a>, which forms part of these Terms. We do not sell your personal information.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-12">12. Third-party services and links</h2>
+<p>The Platform links to and works with other services, such as JAMB's website, university websites, WhatsApp, and Google or Facebook sign-in. We use other providers to run the Platform (for example hosting and authentication). We do not control those services and are not responsible for their content or practices. Their own terms apply when you use them.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-13">13. Availability and changes to the Platform</h2>
+<p>We try to keep the Platform running, but we cannot promise it will always be available or error-free. We may carry out maintenance, and we may change, add or remove features, questions and content (for example when JAMB updates its syllabus). If you use the app offline, some pages may show saved, older content until you reconnect.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-14">14. Disclaimers</h2>
+<div class="terms-highlight"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i><div><p><strong>No guarantees.</strong> The Platform is provided "as is" and "as available". We work hard on accuracy, but we do not promise that content is error-free, that the Platform will meet your needs, or that using it will lead to any particular JAMB score or admission.</p></div></div>
+<p>Please read the full <a href="/disclaimer.html">Disclaimer</a>, especially the parts about the University Finder and always checking with JAMB.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-15">15. Limitation of liability</h2>
+<p>To the extent the law allows, we are not liable for indirect or consequential loss, loss of opportunity (such as a missed admission), or loss caused by errors in content, downtime, or third-party services. If we are found liable to you, our total liability is limited to the amount you paid us in the 12 months before the claim (if you paid nothing, this is nil).</p>
+<p>Nothing in these Terms limits any liability that cannot be limited by law, or takes away any rights you have under Nigerian law that cannot be excluded.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-16">16. Changes to these Terms</h2>
+<p>We may update these Terms from time to time. For important changes we will give notice before they take effect where practical, for example with a notice on the Platform or an email to account holders. The "Last updated" date at the top shows the current version. If you keep using the Platform after a change takes effect, you accept the updated Terms. If you do not agree, stop using the Platform and deactivate your account.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-17">17. Governing law and general terms</h2>
+<p>These Terms are governed by the laws of the Federal Republic of Nigeria, and the courts of Nigeria with proper jurisdiction can hear any dispute. We would like to fix problems informally first, so please <a href="/contact.html">contact us</a> before taking other steps.</p>
+<p>If part of these Terms is found to be unenforceable, the rest still applies. If we do not enforce a right straight away, we have not given it up. You may not transfer your account or these Terms to someone else. These Terms, with the Privacy Policy, Disclaimer and Copyright Policy, are our whole agreement with you about the Platform.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-18">18. Contact us</h2>
+<p>Questions about these Terms? Get in touch:</p>
+<div class="terms-contact">
+    <div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:acevarsityng@gmail.com">acevarsityng@gmail.com</a></div>
+    <div class="contact-item"><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/2349034363005" target="_blank" rel="noopener">WhatsApp: +234 903 436 3005</a></div>
+    <div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+2349034363005">Call: +234 903 436 3005</a></div>
+</div>
+<p class="legal-note">Support hours: Monday to Friday, 9:00 am to 6:00 pm (WAT). Email is usually answered within one business day. You can also use our <a href="/contact.html">contact form</a>.</p>
+</div>
+<div class="terms-section legal-section"><h2 id="section-19">19. How do I…?</h2><p>Quick, step-by-step help for common requests. Tap a question to open it.</p><details class="guide"><summary><i class="fas fa-user-slash" aria-hidden="true"></i>Deactivate my account</summary><div class="guide-body"><ol class="guide-steps"><li>Log in and open the <strong>Account</strong> menu at the top of the page, then choose <strong>Profile</strong>.</li><li>Scroll down to the <strong>Danger Zone</strong> and select <strong>Delete Account</strong>.</li><li>Confirm when asked. You will be signed out straight away.</li></ol><p class="guide-tip">This deactivates your account but does <strong>not</strong> erase your data. To have your data erased, use the next guide.</p></div></details><details class="guide"><summary><i class="fas fa-eraser" aria-hidden="true"></i>Ask for my personal data to be erased</summary><div class="guide-body"><ol class="guide-steps"><li>Email <a href="mailto:acevarsityng@gmail.com?subject=Data%20erasure%20request">acevarsityng@gmail.com</a> from the email address on your account.</li><li>Put <strong>Data erasure request</strong> in the subject and include your full name and account email.</li><li>We will confirm your request and reply within 30 days.</li></ol></div></details><details class="guide"><summary><i class="fas fa-money-bill-wave" aria-hidden="true"></i>Request a refund</summary><div class="guide-body"><ol class="guide-steps"><li>Within 7 days of purchase, email <a href="mailto:acevarsityng@gmail.com?subject=Refund%20request">acevarsityng@gmail.com</a> or message us on <a href='https://wa.me/2349034363005' target='_blank' rel='noopener'>WhatsApp</a>.</li><li>Include your account email, the plan you bought, the purchase date and your reason.</li><li>We will reply with our decision. Approved refunds usually take 5 to 10 business days.</li></ol></div></details><details class="guide"><summary><i class="fas fa-bug" aria-hidden="true"></i>Report a wrong question or a problem</summary><div class="guide-body"><ol class="guide-steps"><li>Open the <a href='/contact.html'>Contact page</a>.</li><li>Choose the closest subject, for example <strong>Practice Questions</strong> or <strong>Technical Support</strong>.</li><li>Tell us the subject, the question (or page link) and what looks wrong. A screenshot helps.</li></ol></div></details><details class="guide"><summary><i class="fas fa-user-shield" aria-hidden="true"></i>Control what other people can see about me</summary><div class="guide-body"><ol class="guide-steps"><li>Open <strong>Account → Profile</strong>.</li><li>Set a username and bio you are comfortable sharing. Your username can be changed once every 30 days and your bio once every 7 days.</li><li>Remember that your name and average score can appear on the leaderboard.</li></ol></div></details></div>
 
-                        <!-- Section 2 -->
-                        <div class="terms-section">
-                            <h2 id="section-2">2. Description of Service</h2>
-                            <p>
-                                Ace Varsity JAMB is an online educational platform that provides:
-                            </p>
-                            <ul>
-                                <li>Practice questions for all 25 JAMB subjects</li>
-                                <li>JAMB syllabus and study materials</li>
-                                <li>Practice levels: Easy, Moderate, and Advanced</li>
-                                <li>Progress tracking and performance analytics</li>
-                                <li>WhatsApp community support</li>
-                                <li>Study resources and exam tips</li>
-                            </ul>
-                            <p>
-                                The Platform is intended for educational purposes and is not affiliated with 
-                                the Joint Admissions and Matriculation Board (JAMB).
-                            </p>
-                        </div>
-
-                        <!-- Section 3 -->
-                        <div class="terms-section">
-                            <h2 id="section-3">3. User Accounts</h2>
-                            <h3>3.1 Account Creation</h3>
-                            <p>
-                                To access certain features, you may need to create an account. You must provide 
-                                accurate and complete information and keep your account information updated.
-                            </p>
-                            
-                            <h3>3.2 Account Security</h3>
-                            <ul>
-                                <li>You are responsible for maintaining the confidentiality of your password</li>
-                                <li>You are responsible for all activities that occur under your account</li>
-                                <li>You must notify us immediately of any unauthorized use of your account</li>
-                                <li>We are not liable for any loss or damage arising from unauthorized account use</li>
-                            </ul>
-
-                            <h3>3.3 Account Termination</h3>
-                            <p>
-                                We reserve the right to suspend or terminate accounts that violate these Terms, 
-                                including but not limited to:
-                            </p>
-                            <ul>
-                                <li>Providing false or misleading information</li>
-                                <li>Engaging in fraudulent or illegal activities</li>
-                                <li>Violating intellectual property rights</li>
-                                <li>Harassing or abusing other users</li>
-                            </ul>
-                            
-                            <div class="terms-highlight">
-                                <i class="fas fa-shield-alt"></i>
-                                <div>
-                                    <strong>Account Security:</strong> Always use a strong, unique password for your 
-                                    Ace Varsity JAMB account. Never share your password with anyone.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 4 -->
-                        <div class="terms-section">
-                            <h2 id="section-4">4. User Conduct</h2>
-                            <p>
-                                You agree to use the Platform responsibly and in accordance with all applicable laws 
-                                and regulations. You agree not to:
-                            </p>
-                            <ul>
-                                <li>Use the Platform for any unlawful purpose</li>
-                                <li>Harass, threaten, or abuse other users</li>
-                                <li>Impersonate any person or entity</li>
-                                <li>Interfere with the operation of the Platform</li>
-                                <li>Attempt to gain unauthorized access to the Platform</li>
-                                <li>Upload or transmit harmful code or viruses</li>
-                                <li>Use automated systems to access the Platform</li>
-                                <li>Share answers or cheat during practice sessions</li>
-                            </ul>
-                        </div>
-
-                        <!-- Section 5 -->
-                        <div class="terms-section">
-                            <h2 id="section-5">5. Intellectual Property</h2>
-                            <p>
-                                All content on Ace Varsity JAMB, including but not limited to:
-                            </p>
-                            <ul>
-                                <li>Practice questions and answers</li>
-                                <li>Study materials and notes</li>
-                                <li>Syllabus content and structure</li>
-                                <li>User interface design and layout</li>
-                                <li>Logo, brand name, and trademarks</li>
-                                <li>Code and software</li>
-                            </ul>
-                            <p>
-                                is the <strong>intellectual property</strong> of Ace Varsity JAMB and is protected by 
-                                copyright, trademark, and other intellectual property laws.
-                            </p>
-                            <div class="terms-highlight">
-                                <i class="fas fa-copyright"></i>
-                                <div>
-                                    <strong>Copyright Notice:</strong> All content is &copy; 2026 Ace Varsity JAMB. 
-                                    Unauthorized reproduction, distribution, or use of our content is strictly prohibited.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 6 -->
-                        <div class="terms-section">
-                            <h2 id="section-6">6. User Content</h2>
-                            <p>
-                                By submitting content to Ace Varsity JAMB, you grant us a non-exclusive, 
-                                royalty-free, worldwide license to use, reproduce, modify, and distribute your 
-                                content in connection with the Platform.
-                            </p>
-                            <p>
-                                You retain ownership of your content. However, we may use your content to:
-                            </p>
-                            <ul>
-                                <li>Improve our services and content</li>
-                                <li>Provide personalized recommendations</li>
-                                <li>Analyze usage patterns and trends</li>
-                                <li>Share with other users (anonymized)</li>
-                            </ul>
-                            <p>
-                                You are responsible for the content you submit and must ensure it does not 
-                                violate any third-party rights.
-                            </p>
-                        </div>
-
-                        <!-- Section 7 -->
-                        <div class="terms-section">
-                            <h2 id="section-7">7. Privacy and Data Protection</h2>
-                            <p>
-                                Your privacy is important to us. Our <a href="/privacy.html">Privacy Policy</a> 
-                                explains how we collect, use, and protect your personal information. By using 
-                                the Platform, you consent to the collection and use of your data as described 
-                                in the Privacy Policy.
-                            </p>
-                            <p>
-                                Key privacy commitments:
-                            </p>
-                            <ul>
-                                <li>We never sell your personal information to third parties</li>
-                                <li>Your data is encrypted and stored securely</li>
-                                <li>You have the right to access and delete your data</li>
-                                <li>We comply with applicable data protection laws</li>
-                            </ul>
-                        </div>
-
-                        <!-- Section 8 -->
-                        <div class="terms-section">
-                            <h2 id="section-8">8. Payment and Subscriptions</h2>
-                            <p>
-                                Ace Varsity JAMB offers both free and premium features:
-                            </p>
-                            <h3>8.1 Free Features</h3>
-                            <ul>
-                                <li>Access to all 25 JAMB subjects</li>
-                                <li>Easy practice level</li>
-                                <li>Basic syllabus access</li>
-                                <li>Limited study materials</li>
-                                <li>WhatsApp community access</li>
-                            </ul>
-                            
-                            <h3>8.2 Premium Features</h3>
-                            <ul>
-                                <li>All practice levels (Easy, Moderate, Advanced)</li>
-                                <li>Unlimited practice questions</li>
-                                <li>Complete syllabus and study materials</li>
-                                <li>Performance analytics and progress tracking</li>
-                                <li>Saved questions and personalized recommendations</li>
-                                <li>Priority support</li>
-                            </ul>
-                            <p>
-                                Payment for premium features will be processed securely through our payment 
-                                partners. Subscription fees are subject to change with prior notice.
-                            </p>
-                        </div>
-
-                        <!-- Section 9 -->
-                        <div class="terms-section">
-                            <h2 id="section-9">9. Refund Policy</h2>
-                            <p>
-                                We strive to ensure your satisfaction with Ace Varsity JAMB. Our refund policy:
-                            </p>
-                            <ul>
-                                <li><strong>Free Users:</strong> No refunds apply as services are free</li>
-                                <li><strong>Premium Subscribers:</strong> Refunds are available within 7 days of purchase</li>
-                                <li><strong>Technical Issues:</strong> Refunds may be issued for service disruptions</li>
-                                <li><strong>Processing Time:</strong> Refunds are processed within 5-10 business days</li>
-                            </ul>
-                            <p>
-                                For refund requests, please contact our support team with your account details 
-                                and reason for the request.
-                            </p>
-                        </div>
-
-                        <!-- Section 10 -->
-                        <div class="terms-section">
-                            <h2 id="section-10">10. Limitation of Liability</h2>
-                            <p>
-                                To the maximum extent permitted by law, Ace Varsity JAMB and its team shall not be 
-                                liable for:
-                            </p>
-                            <ul>
-                                <li>Any direct, indirect, incidental, or consequential damages</li>
-                                <li>Loss of data, revenue, or opportunities</li>
-                                <li>Errors or omissions in content</li>
-                                <li>Third-party actions or content</li>
-                                <li>Service interruptions or downtime</li>
-                            </ul>
-                            <p>
-                                Our total liability shall not exceed the amount paid by you, if any, for using 
-                                the Platform in the preceding 12 months.
-                            </p>
-                            <div class="terms-highlight liability-highlight">
-                                <i class="fas fa-gavel"></i>
-                                <div>
-                                    <strong>Legal Notice:</strong> Ace Varsity JAMB is an educational platform 
-                                    providing practice and study resources. We do not guarantee JAMB exam success 
-                                    or admission to any institution.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 11 -->
-                        <div class="terms-section">
-                            <h2 id="section-11">11. Disclaimers</h2>
-                            <p>
-                                Ace Varsity JAMB is provided on an "AS IS" and "AS AVAILABLE" basis. We make no 
-                                warranties or representations about the Platform, including:
-                            </p>
-                            <ul>
-                                <li>Accuracy or reliability of content</li>
-                                <li>Availability or uninterrupted access</li>
-                                <li>Suitability for a particular purpose</li>
-                                <li>Freedom from errors or bugs</li>
-                            </ul>
-                            <p>
-                                We do not guarantee that the Platform will meet your specific requirements or 
-                                that results from using the Platform will be accurate or reliable.
-                            </p>
-                        </div>
-
-                        <!-- Section 12 -->
-                        <div class="terms-section">
-                            <h2 id="section-12">12. Third-Party Links and Services</h2>
-                            <p>
-                                The Platform may contain links to third-party websites or services. We do not 
-                                endorse or assume responsibility for:
-                            </p>
-                            <ul>
-                                <li>Content on third-party sites</li>
-                                <li>Products or services offered by third parties</li>
-                                <li>Privacy practices of third-party sites</li>
-                                <li>Security of third-party platforms</li>
-                            </ul>
-                            <p>
-                                Your interactions with third-party services are governed by their own terms and 
-                                policies. We recommend reviewing their terms before using their services.
-                            </p>
-                        </div>
-
-                        <!-- Section 13 -->
-                        <div class="terms-section">
-                            <h2 id="section-13">13. Changes to Terms</h2>
-                            <p>
-                                We reserve the right to update, modify, or replace these Terms at any time. 
-                                Changes will be effective immediately upon posting. We will notify you of 
-                                significant changes through:
-                            </p>
-                            <ul>
-                                <li>Email notification (if you have an account)</li>
-                                <li>Notice on the Platform</li>
-                                <li>Updated "Last Updated" date</li>
-                            </ul>
-                            <p>
-                                Your continued use of the Platform after changes constitutes acceptance of 
-                                the updated Terms. If you do not agree to the changes, you must stop using 
-                                the Platform.
-                            </p>
-                        </div>
-
-                        <!-- Section 14 -->
-                        <div class="terms-section">
-                            <h2 id="section-14">14. Contact Information</h2>
-                            <p>
-                                If you have any questions, concerns, or comments about these Terms of Service, 
-                                please contact us:
-                            </p>
-                            <div class="terms-contact">
-                                <div class="contact-item">
-                                    <i class="fas fa-envelope"></i>
-                                    <a href="mailto:acevarsityng@gmail.com">acevarsityng@gmail.com</a>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fab fa-whatsapp"></i>
-                                    <a href="https://wa.me/2349034363005" target="_blank">+234 903 436 3005</a>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fas fa-phone"></i>
-                                    <a href="tel:09034363005">+234 903 436 3005</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Section 15 -->
-                        <div class="terms-section">
-                            <h2 id="section-15">15. Acknowledgment</h2>
-                            <p>
-                                By using Ace Varsity JAMB, you acknowledge that you have read, understood, and 
-                                agreed to these Terms of Service. You consent to the collection and use of your 
-                                information as described in these Terms and our Privacy Policy.
-                            </p>
-                            <p>
-                                <strong>Thank you for choosing Ace Varsity JAMB. We wish you success in your JAMB 
-                                preparation!</strong>
-                            </p>
-                            <div class="terms-acknowledgment">
-                                <i class="fas fa-check-circle"></i>
-                                <span>Prepare Smart. Score Higher.</span>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- ======================================== -->
-                    <!-- RELATED LEGAL PAGES -->
-                    <!-- ======================================== -->
                     <div class="terms-related">
-                        <h3>Other Legal Pages</h3>
-                        <div class="related-links">
-                            <a href="/privacy.html" class="related-link">
-                                <i class="fas fa-shield-alt"></i>
-                                Privacy Policy
-                            </a>
-                            <a href="/disclaimer.html" class="related-link">
-                                <i class="fas fa-exclamation-triangle"></i>
-                                Disclaimer
-                            </a>
-                            <a href="/accessibility.html" class="related-link">
-                                <i class="fas fa-universal-access"></i>
-                                Accessibility
-                            </a>
-                            <a href="/copyright.html" class="related-link">
-                                <i class="fas fa-copyright"></i>
-                                Copyright Policy
-                            </a>
-                        </div>
+                        <h3>Other Legal &amp; Help Pages</h3>
+                        <div class="related-links"><a href="/privacy.html" class="related-link"><i class="fas fa-shield-alt" aria-hidden="true"></i>Privacy Policy</a><a href="/disclaimer.html" class="related-link"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Disclaimer</a><a href="/accessibility.html" class="related-link"><i class="fas fa-universal-access" aria-hidden="true"></i>Accessibility</a><a href="/copyright.html" class="related-link"><i class="fas fa-copyright" aria-hidden="true"></i>Copyright Policy</a><a href="/contact.html" class="related-link"><i class="fas fa-headset" aria-hidden="true"></i>Contact Us</a></div>
                     </div>
 
-                    <!-- ======================================== -->
-                    <!-- TERMS ACTIONS -->
-                    <!-- ======================================== -->
-                    <div class="terms-actions">
-                        <button class="btn btn-outline" id="printTerms">
-                            <i class="fas fa-print"></i> Print Terms
-                        </button>
-                        <button class="btn btn-outline" id="downloadTerms">
-                            <i class="fas fa-file-pdf"></i> Download PDF
-                        </button>
+                    <div class="legal-actions">
+                        <button type="button" class="btn btn-outline" data-legal-action="print"><i class="fas fa-print" aria-hidden="true"></i> Print this page</button>
+                        <button type="button" class="btn btn-outline" data-legal-action="pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i> Save as PDF</button>
                     </div>
+                    <p class="legal-actions-status" id="legalActionStatus" role="status"></p>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ======================================== -->
     <!-- FOOTER - dynamic placeholder -->
-    <!-- ======================================== -->
     <div id="footer-placeholder"></div>
 
-
-
-    <!-- ======================================== -->
-    <!-- SCRIPTS -->
-    <!-- ======================================== -->
     <script>
         // Load navbar
         fetch("/components/navbar.html")
@@ -560,7 +291,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase-client.js"></script>
     <script src="/js/auth.js"></script>
-    <script src="/js/pages/terms.js"></script>
+    <script src="/js/pages/legal.js"></script>
     <script src="/js/pwa.js"></script>
 </body>
 </html>
