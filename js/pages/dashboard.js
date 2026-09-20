@@ -721,15 +721,11 @@
             .limit(1);
 
         if (!existing || !existing.length) {
-            await window.sb.rpc('award_xp', {
-                p_user_id: currentUserId,
-                p_amount: challenge.xp,
-                p_reason: reason,
-                p_reference_type: 'daily_challenge',
-                p_reference_id: null
-            });
-            if (typeof window.showToast === 'function') {
-                window.showToast(`🎯 Challenge complete! +${challenge.xp} XP`, 'success');
+            // The server checks that the practice really happened today and decides the
+            // amount (it used to be sent from here, which anyone could fake).
+            const { data: claim } = await window.sb.rpc('claim_daily_challenge', { p_challenge_id: challenge.id });
+            if (claim && claim.awarded && typeof window.showToast === 'function') {
+                window.showToast(`🎯 Challenge complete! +${claim.xp} XP`, 'success');
             }
         }
     }
