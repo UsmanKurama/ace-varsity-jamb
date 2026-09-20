@@ -10,6 +10,12 @@
     // ======================================== */
     const subjects = window.SUBJECTS_DATA || [];
 
+    // Award XP for viewing the subjects overview page (signed-in users
+    // only, capped at once per day server-side — see recordPointEvent).
+    if (typeof window.recordPointEvent === 'function') {
+        window.recordPointEvent('subjects_overview_view');
+    }
+
     // ======================================== */
     // RENDER SUBJECTS
     // ======================================== */
