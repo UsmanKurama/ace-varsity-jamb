@@ -64,11 +64,13 @@
         try {
             await navigator.clipboard.writeText(referralLink);
             flashButton('copyReferralLinkBtn', '<i class="fas fa-check"></i> Copied!');
+            recordReferralLinkClick();
         } catch (err) {
             const input = document.getElementById('referralLinkInput');
             input.select();
             document.execCommand('copy');
             flashButton('copyReferralLinkBtn', '<i class="fas fa-check"></i> Copied!');
+            recordReferralLinkClick();
         }
     });
 
@@ -78,6 +80,14 @@
         const original = btn.innerHTML;
         btn.innerHTML = html;
         setTimeout(() => { btn.innerHTML = original; }, 1800);
+    }
+
+    // Award XP for clicking/sharing the referral link (capped at once
+    // per day server-side — see recordPointEvent).
+    function recordReferralLinkClick() {
+        if (typeof window.recordPointEvent === 'function') {
+            window.recordPointEvent('referral_link_click');
+        }
     }
 
     // ---------- QR code ---------- */
@@ -114,11 +124,16 @@
         document.getElementById('shareX').href = `https://twitter.com/intent/tweet?text=${encodedMsg}&url=${encodedLink}`;
         document.getElementById('shareTelegram').href = `https://t.me/share/url?url=${encodedLink}&text=${encodedMsg}`;
 
+        ['shareWhatsApp', 'shareFacebook', 'shareX', 'shareTelegram'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('click', recordReferralLinkClick);
+        });
+
         const handleNativeShareFallback = async (e) => {
             e.preventDefault();
             if (navigator.share) {
                 try {
                     await navigator.share({ title: 'Ace Varsity JAMB', text: shareMessage, url: referralLink });
+                    recordReferralLinkClick();
                     return;
                 } catch (err) {
                     // user cancelled the share sheet — fall through to the note below
@@ -126,6 +141,7 @@
             }
             try {
                 await navigator.clipboard.writeText(referralLink);
+                recordReferralLinkClick();
             } catch (err) { /* clipboard unavailable — note still explains what to do */ }
             document.getElementById('instagramTikTokNote').hidden = false;
         };
