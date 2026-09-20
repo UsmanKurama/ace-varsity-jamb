@@ -337,6 +337,15 @@
     color: var(--cbt-purple);
 }
 
+.level-mixed {
+    background: rgba(30, 58, 138, 0.12);
+    color: var(--primary-blue);
+}
+
+[data-theme="dark"] .level-mixed {
+    color: var(--primary-gold-light);
+}
+
 /* Status Badges */
 .status-badge {
     display: inline-block;
