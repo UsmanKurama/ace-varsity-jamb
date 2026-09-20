@@ -49,8 +49,25 @@
                     Share your link below — anyone who signs up through it counts as your referral. You'll earn XP
                     and unlock referral badges automatically as your count grows (see the Rewards page for milestones).
                     Referrals are counted the moment someone creates an account using your link, not when they start practicing.
+                    Were you invited by a friend? If you have not added their username yet, a card below lets you do it once.
                 </p>
             </div>
+
+            <!-- REFERRAL CODE: shown only to signed-in users who were not referred at sign-up (js/referral.js) -->
+            <section class="referral-claim" id="referralClaimCard" data-referral-claim aria-labelledby="referralClaimTitle" hidden>
+                <div class="referral-claim-icon" aria-hidden="true"><i class="fas fa-user-group"></i></div>
+                <div class="referral-claim-body">
+                    <h2 id="referralClaimTitle">Did a friend invite you?</h2>
+                    <p>Enter their username so they get credit for referring you. You can only do this once.</p>
+                    <form class="referral-claim-form" data-referral-form novalidate>
+                        <label for="referralClaimInput" class="sr-only">Your friend's username</label>
+                        <input type="text" id="referralClaimInput" data-referral-input placeholder="Friend's username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" aria-describedby="referralClaimStatus" />
+                        <button type="submit" class="btn btn-primary" data-referral-submit>Apply</button>
+                    </form>
+                    <p class="referral-claim-status" id="referralClaimStatus" data-referral-status role="status" aria-live="polite"></p>
+                </div>
+            </section>
+
 
             <!-- ======================================== -->
             <!-- NO USERNAME YET -->
@@ -181,6 +198,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase-client.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/referral.js"></script>
     <script src="/js/pages/dashboard-referrals.js"></script>
     <script src="/js/pwa.js"></script>
 </body>
