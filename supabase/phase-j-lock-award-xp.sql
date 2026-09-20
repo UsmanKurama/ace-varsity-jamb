@@ -1,0 +1,16 @@
+-- =====================================================================
+-- PHASE J (STEP 2): LOCK award_xp()  -- RUN THIS ONLY AFTER DEPLOYING THE NEW SITE
+--
+-- award_xp(user, amount, reason, ...) is SECURITY DEFINER and is currently
+-- executable by anonymous visitors and every logged-in user, so anyone can
+-- give any user any amount of XP straight from the API.
+--
+-- Do NOT run this until the updated js/pages/dashboard.js is live. The OLD
+-- dashboard calls award_xp() directly for the daily challenge, and would
+-- silently stop paying daily-challenge XP if this ran first.
+--
+-- The database's own functions (practice completion XP, badges, referral
+-- bonus, point events, daily challenge) run as the function owner and are
+-- not affected.
+-- =====================================================================
+revoke execute on function public.award_xp(uuid, integer, text, text, uuid) from public, anon, authenticated;
