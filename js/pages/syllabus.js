@@ -10,6 +10,12 @@
     // ======================================== */
     const syllabusData = window.SYLLABUS_DATA || {};
 
+    // Award XP for viewing the syllabus overview page (signed-in users
+    // only, capped at once per day server-side — see recordPointEvent).
+    if (typeof window.recordPointEvent === 'function') {
+        window.recordPointEvent('syllabus_overview_view');
+    }
+
     // ======================================== */
     // RENDER SYLLABUS
     // ======================================== */
