@@ -9,6 +9,21 @@
 (function () {
     'use strict';
 
+    // ======================================== */
+    // POINTS: 3 XP for visiting a legal page, +5 XP more for spending
+    // 40+ seconds on it. Both are capped at once per page per day
+    // server-side (see recordPointEvent / record_point_event RPC).
+    // ======================================== */
+    var legalPageSlug = (window.location.pathname.split('/').pop() || 'legal').replace(/\.html?$/i, '') || 'index';
+    if (typeof window.recordPointEvent === 'function') {
+        window.recordPointEvent('legal_page_view', legalPageSlug);
+        setTimeout(function () {
+            if (document.visibilityState === 'visible') {
+                window.recordPointEvent('legal_page_engaged', legalPageSlug);
+            }
+        }, 40000);
+    }
+
     // "On this page" starts open on wide screens, closed on phones.
     var toc = document.querySelector('.legal-toc details');
     var wide = window.matchMedia && window.matchMedia('(min-width: 769px)');
