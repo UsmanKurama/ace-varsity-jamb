@@ -1,0 +1,29 @@
+/* ======================================== */
+/* AC COIN — micro-animation & glow          */
+/* Loaded only on pages that render <AceCoinIcon> (currently: wallet). */
+/* ======================================== */
+
+.ace-coin {
+    display: inline-flex;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(180, 83, 9, 0.35));
+}
+
+.ace-coin svg {
+    display: block;
+}
+
+.ace-coin--float {
+    animation: aceCoinFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes aceCoinFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ace-coin--float {
+        animation: none;
+    }
+}
