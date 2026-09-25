@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- SEO Meta -->
+    <title>Wallet - Ace Varsity JAMB | AC Balance &amp; Transactions</title>
+    <meta name="description" content="Manage your Ace Varsity Coin (AC) balance — send, receive, buy, withdraw and convert points to AC." />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ace Varsity JAMB" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard.css" />
+    <link rel="stylesheet" href="/css/ace-coin.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-wallet.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">My Wallet</h1>
+                    <p class="dashboard-subtitle">Your Ace Varsity Coin (AC) balance, transfers and purchases.</p>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- BALANCE CARD -->
+            <!-- ======================================== -->
+            <div class="wallet-balance-card reveal-up" id="walletBalanceCard">
+                <div class="wallet-balance-top">
+                    <div class="wallet-balance-coin" id="walletHeroCoin"></div>
+                    <button type="button" class="wallet-hide-btn" id="walletHideBtn" aria-label="Hide balance">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="wallet-balance-label">Available Balance</div>
+                <div class="wallet-balance-amount" id="walletBalanceAmount" aria-busy="true">
+                    <span class="wallet-skel wallet-skel-amount"></span>
+                </div>
+                <div class="wallet-balance-ngn" id="walletBalanceNgn"></div>
+                <div class="wallet-balance-sub" id="walletPendingRow" hidden>
+                    <i class="fas fa-clock"></i> <span id="walletPendingAmount">0.00</span> AC pending
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- ACTIONS -->
+            <!-- ======================================== -->
+            <div class="wallet-actions-grid reveal-up">
+                <button type="button" class="wallet-action-btn" data-action="send">
+                    <span class="wallet-action-icon"><i class="fas fa-paper-plane"></i></span>
+                    <span>Send</span>
+                </button>
+                <button type="button" class="wallet-action-btn" data-action="deposit">
+                    <span class="wallet-action-icon"><i class="fas fa-qrcode"></i></span>
+                    <span>Deposit</span>
+                </button>
+                <button type="button" class="wallet-action-btn" data-action="convert">
+                    <span class="wallet-action-icon"><i class="fas fa-right-left"></i></span>
+                    <span>Convert</span>
+                </button>
+                <button type="button" class="wallet-action-btn" data-action="buy">
+                    <span class="wallet-action-icon"><i class="fas fa-cart-shopping"></i></span>
+                    <span>Buy AC</span>
+                </button>
+                <button type="button" class="wallet-action-btn" data-action="withdraw">
+                    <span class="wallet-action-icon"><i class="fas fa-building-columns"></i></span>
+                    <span>Withdraw</span>
+                </button>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- TRANSACTION HISTORY -->
+            <!-- ======================================== -->
+            <div class="dashboard-card reveal-up">
+                <div class="dashboard-card-header">
+                    <div class="dashboard-card-header-left">
+                        <h3 class="dashboard-card-title">Recent Transactions</h3>
+                    </div>
+                    <button type="button" class="btn btn-outline" id="walletViewAllBtn" style="display:none;">View All</button>
+                </div>
+                <div class="dashboard-card-body">
+                    <div id="walletTxList" aria-busy="true">
+                        <div class="wallet-skel wallet-skel-row"></div>
+                        <div class="wallet-skel wallet-skel-row"></div>
+                        <div class="wallet-skel wallet-skel-row"></div>
+                    </div>
+                    <div class="wallet-empty" id="walletTxEmpty" hidden>
+                        <i class="fas fa-receipt"></i>
+                        <p>No transactions yet</p>
+                        <span>Your wallet activity will appear here.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================== -->
+    <!-- SHARED MODAL SHELL (content swapped per action) -->
+    <!-- ======================================== -->
+    <div class="modal-overlay" id="walletModalOverlay">
+        <div class="modal wallet-modal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+            <div class="modal-header">
+                <span class="modal-title" id="walletModalTitle">Wallet</span>
+                <button type="button" class="modal-close" id="walletModalClose" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="walletModalBody"></div>
+            <div class="modal-footer" id="walletModalFooter"></div>
+        </div>
+    </div>
+
+    <!-- Transaction detail modal -->
+    <div class="modal-overlay" id="walletDetailOverlay">
+        <div class="modal wallet-modal" role="dialog" aria-modal="true" aria-labelledby="walletDetailTitle">
+            <div class="modal-header">
+                <span class="modal-title" id="walletDetailTitle">Transaction</span>
+                <button type="button" class="modal-close" id="walletDetailClose" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="walletDetailBody"></div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() { if (window.initAceJAMBNavbar) window.initAceJAMBNavbar(); }
+                if (window.initAceJAMBNavbar) { initNav(); }
+                else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <!-- QR generation, used by the Deposit modal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/components/ace-coin-icon.js"></script>
+    <script src="/js/lib/wallet-service.js"></script>
+    <script src="/js/pages/dashboard-wallet.js"></script>
+    <script src="/js/pwa.js"></script>
+</body>
+</html>
