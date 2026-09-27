@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const REFERRAL_MILESTONES = [1, 3, 5, 10, 20, 30];
+    const REFERRAL_MILESTONES = [1, 3, 5, 10, 20, 30, 50];
 
     let currentUserId = null;
     let allAchievements = [];
@@ -65,7 +65,7 @@
         document.getElementById('walletXP').textContent = ((profile && profile.xp_points) || 0).toLocaleString();
         document.getElementById('rewardsStreak').textContent = (profile && profile.streak_days) || 0;
         document.getElementById('rewardsReferrals').textContent = (profile && profile.referrals_count) || 0;
-        document.getElementById('rewardsBadgeCount').textContent = `${badgeCount}/${allAchievements.length || 72}`;
+        document.getElementById('rewardsBadgeCount').textContent = `${badgeCount}/${allAchievements.length || 79}`;
     }
 
     function renderMilestones(referralsCount) {
