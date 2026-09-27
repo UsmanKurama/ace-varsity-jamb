@@ -80,12 +80,15 @@
         const pendingAmt = document.getElementById('walletPendingAmount');
 
         amountEl.setAttribute('aria-busy', 'false');
+        const pointsEl = document.getElementById('walletPointsAmount');
         if (balanceHidden) {
             amountEl.textContent = '••••••';
             ngnEl.textContent = '••••••';
+            pointsEl.textContent = '••••';
         } else {
             amountEl.textContent = fmtAC(wallet.available_ac) + ' AC';
             ngnEl.textContent = '≈ ' + fmtNGN(wallet.available_ac * (config ? config.ac_to_ngn_rate : 1));
+            pointsEl.textContent = ((profile && profile.xp_points) || 0).toLocaleString();
         }
         if (wallet.pending_ac > 0) {
             pendingRow.hidden = false;
@@ -544,6 +547,8 @@
             loadBalance();
             loadTransactions(true);
         });
+
+        document.getElementById('walletPointsConvertLink').addEventListener('click', () => openConvertModal());
 
         document.getElementById('walletHideBtn').addEventListener('click', () => {
             balanceHidden = !balanceHidden;
