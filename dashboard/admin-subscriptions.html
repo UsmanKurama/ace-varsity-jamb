@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Subscriptions - Ace Varsity JAMB Admin</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico" />
+    <meta name="theme-color" content="#1E3A8A" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard.css" />
+    <link rel="stylesheet" href="/css/pages/dashboard-wallet.css" />
+    <link rel="stylesheet" href="/css/subscription.css" />
+</head>
+<body>
+
+    <div id="nav-bar"></div>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <h1 class="dashboard-title">Subscriptions</h1>
+                    <p class="dashboard-subtitle">Admin-only: view and manage every user's plan.</p>
+                </div>
+            </div>
+
+            <div id="adminGate" hidden>
+                <div class="wallet-empty"><i class="fas fa-lock"></i><p>Admin access required</p><span>This page is restricted to Ace Varsity staff.</span></div>
+            </div>
+
+            <div class="dashboard-card" id="adminContent">
+                <div class="dashboard-card-header">
+                    <div class="dashboard-card-header-left">
+                        <h3 class="dashboard-card-title">All Users</h3>
+                    </div>
+                    <div class="dashboard-card-header-right">
+                        <input type="search" id="adminSubSearch" class="form-input" placeholder="Search name, email or username\u2026" style="max-width:260px;" />
+                    </div>
+                </div>
+                <div class="dashboard-card-body">
+                    <div id="adminSubList" aria-busy="true">
+                        <div class="wallet-skel wallet-skel-row"></div>
+                        <div class="wallet-skel wallet-skel-row"></div>
+                        <div class="wallet-skel wallet-skel-row"></div>
+                    </div>
+                    <div class="wallet-empty" id="adminSubEmpty" hidden>
+                        <i class="fas fa-inbox"></i><p>No users found</p><span>Try a different search.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="adminSubModalOverlay">
+        <div class="modal wallet-modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <span class="modal-title">Update Subscription</span>
+                <button type="button" class="modal-close" id="adminSubModalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="adminSubModalBody"></div>
+            <div class="modal-footer" id="adminSubModalFooter"></div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script>
+        fetch("/components/navbar.html").then(r => r.text()).then(html => {
+            document.getElementById("nav-bar").innerHTML = html;
+            if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+            else { const s = document.createElement('script'); s.src = "/components/components.js"; s.onload = () => window.initAceJAMBNavbar && window.initAceJAMBNavbar(); document.body.appendChild(s); }
+        });
+        fetch("/components/footer.html").then(r => r.text()).then(html => {
+            document.getElementById("footer-placeholder").innerHTML = html;
+            const s = document.createElement('script'); s.src = "/components/footer.js"; document.body.appendChild(s);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/lib/entitlements.js"></script>
+    <script src="/js/lib/subscription-service.js"></script>
+    <script src="/js/pages/dashboard-admin-subscriptions.js"></script>
+</body>
+</html>
