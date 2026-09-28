@@ -1,0 +1,68 @@
+/* ======================================== */
+/* SUBSCRIPTION UI — lock badges, plan badges, upgrade modal tweaks   */
+/* Reuses existing tokens (--radius-*, --space-*, .badge-*, .modal-*) */
+/* rather than introducing a separate design system.                 */
+/* ======================================== */
+
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-left: 0.4em;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  font-size: 0.7em;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.lock-badge:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.upgrade-modal .modal-body p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Nav plan badge, sits next to the account name in the navbar dropdown */
+.nav-plan-badge {
+  margin-left: 0.5em;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15em 0.55em;
+}
+
+/* Locked nav / feature card state: dim slightly and show a lock icon */
+.feature-locked {
+  opacity: 0.65;
+  position: relative;
+}
+
+.feature-locked .lock-badge {
+  opacity: 1;
+}
+
+/* Dashboard "Current Plan" widget */
+.plan-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4, 1rem);
+  flex-wrap: wrap;
+}
+
+.plan-status-card .plan-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.plan-status-card .plan-status-label {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
