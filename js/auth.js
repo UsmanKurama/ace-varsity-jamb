@@ -63,7 +63,7 @@
       try {
         const { data, error } = await window.sb
           .from('profiles')
-          .select('id, full_name, phone, jamb_year, school_name, streak_days, avatar_url, parent_contact, created_at, username, username_updated_at, bio, bio_updated_at, is_premium, xp_points, followers_count, following_count, referrals_count')
+          .select('id, full_name, phone, jamb_year, school_name, streak_days, avatar_url, parent_contact, created_at, username, username_updated_at, bio, bio_updated_at, is_premium, is_admin, xp_points, followers_count, following_count, referrals_count, subscription_plan, subscription_status, subscription_started_at, subscription_expires_at, subscription_provider, subscription_reference')
           .eq('id', userId)
           .single();
         if (error) return { profile: null, error };
