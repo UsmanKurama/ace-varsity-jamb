@@ -141,6 +141,46 @@
         return `${days} day${days > 1 ? 's' : ''} ago`;
     }
 
+    function waitForGlobal(name, maxWaitMs, intervalMs) {
+        return new Promise(function (resolve) {
+            const start = Date.now();
+            (function poll() {
+                if (window[name]) resolve(true);
+                else if (Date.now() - start >= maxWaitMs) resolve(false);
+                else setTimeout(poll, intervalMs);
+            })();
+        });
+    }
+
+    async function renderPlanStatus(profile) {
+        const card = document.getElementById('planStatusCard');
+        const badge = document.getElementById('planStatusBadge');
+        const cta = document.getElementById('planStatusCta');
+        if (!card || !badge) return;
+
+        if (!window.Entitlements) await waitForGlobal('Entitlements', 2000, 50);
+        if (!window.Entitlements) return; // still not loaded — leave the card hidden rather than show wrong info
+
+        const plan = window.Entitlements.getUserPlan(profile);
+        const BADGE_CLASS = { basic: 'badge-gray', pro: 'badge-blue', premium: 'badge-gold' };
+        badge.classList.remove('badge-gray', 'badge-blue', 'badge-gold');
+        badge.classList.add(BADGE_CLASS[plan] || 'badge-gray');
+        badge.textContent = window.Entitlements.getPlanLabel(plan);
+
+        if (cta) {
+            if (plan === 'premium') {
+                cta.textContent = 'Manage Plan';
+            } else if (plan === 'pro') {
+                cta.textContent = 'Upgrade to Premium';
+                cta.href = '/pricing.html?plan=premium';
+            } else {
+                cta.textContent = 'Upgrade';
+                cta.href = '/pricing.html';
+            }
+        }
+        card.hidden = false;
+    }
+
     async function loadDashboardData() {
         const { user } = await window.getCurrentUser();
         if (!user) {
@@ -151,6 +191,7 @@
 
         const { profile } = await window.getUserProfile(user.id);
         mockUserData.name = (profile && profile.full_name) ? profile.full_name.split(' ')[0] : (user.email ? user.email.split('@')[0] : 'Student');
+        renderPlanStatus(profile);
 
         const { data: sessions, error } = await window.sb
             .from('practice_results')
@@ -415,326 +456,3 @@
                     }
                 ]
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: {
-                    mode: 'index',
-                    intersect: false
-                },
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        labels: {
-                            usePointStyle: true,
-                            pointStyle: 'circle',
-                            padding: 20,
-                            font: {
-                                family: "'Inter', sans-serif",
-                                size: 12
-                            }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                        titleColor: '#1E293B',
-                        bodyColor: '#475569',
-                        borderColor: '#E2E8F0',
-                        borderWidth: 1,
-                        cornerRadius: 8,
-                        padding: 12,
-                        callbacks: {
-                            label: function(context) {
-                                return context.dataset.label + ': ' + context.parsed.y + (context.dataset.label.includes('Score') ? '%' : '');
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 100,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        },
-                        ticks: {
-                            callback: function(value) {
-                                return value + '%';
-                            },
-                            font: {
-                                size: 11
-                            }
-                        }
-                    },
-                    y1: {
-                        position: 'right',
-                        beginAtZero: true,
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            font: {
-                                size: 11
-                            }
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            font: {
-                                size: 11
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-        // Apply dark mode if active
-        updateChartTheme();
-    }
-
-    function getChartData(filter) {
-        switch(filter) {
-            case 'month':
-                return mockUserData.monthlyData;
-            case 'all':
-                return mockUserData.allData;
-            default:
-                return mockUserData.weeklyData;
-        }
-    }
-
-    function updateChartTheme() {
-        if (!performanceChart) return;
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        
-        const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
-        const textColor = isDark ? '#94A3B8' : '#64748B';
-        
-        performanceChart.options.scales.y.grid.color = gridColor;
-        performanceChart.options.scales.y.ticks.color = textColor;
-        performanceChart.options.scales.x.ticks.color = textColor;
-        performanceChart.options.scales.y1.ticks.color = textColor;
-        
-        performanceChart.update();
-    }
-
-    // ======================================== */
-    // CHART FILTER CHANGE
-    // ======================================== */
-    if (chartFilter) {
-        chartFilter.addEventListener('change', function() {
-            const data = getChartData(this.value);
-            if (performanceChart) {
-                performanceChart.data.labels = data.labels;
-                performanceChart.data.datasets[0].data = data.scores;
-                performanceChart.data.datasets[1].data = data.questions;
-                performanceChart.update();
-            }
-        });
-    }
-
-    // ======================================== */
-    // START PRACTICE BUTTON
-    // ======================================== */
-    if (startPracticeBtn) {
-        startPracticeBtn.addEventListener('click', function() {
-            // Navigate to practice page or show toast
-            const toast = document.getElementById('toastMsg');
-            const toastText = document.getElementById('toastText');
-            if (toast && toastText) {
-                toastText.innerText = 'Redirecting to practice page...';
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    window.location.href = '/practice/';
-                }, 1500);
-            } else {
-                window.location.href = '/practice/';
-            }
-        });
-    }
-
-    // ======================================== */
-    // DARK MODE OBSERVER FOR CHART
-    // ======================================== */
-    const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            if (mutation.attributeName === 'data-theme') {
-                updateChartTheme();
-            }
-        });
-    });
-
-    observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-theme']
-    });
-
-    // ======================================== */
-    // KEYBOARD SHORTCUTS
-    // ======================================== */
-    document.addEventListener('keydown', function(e) {
-        // 'p' key to start practice
-        if (e.key === 'p' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-            const activeElement = document.activeElement;
-            if (activeElement && (activeElement.tagName === 'INPUT' || 
-                activeElement.tagName === 'TEXTAREA' || 
-                activeElement.tagName === 'SELECT')) {
-                return;
-            }
-            if (startPracticeBtn) startPracticeBtn.click();
-        }
-    });
-
-    // ======================================== */
-    // CONSOLE BRANDING
-    // ======================================== */
-    console.log('Ace Varsity JAMB - Dashboard');
-    console.log('Welcome back, '+ mockUserData.name + '!');
-    console.log(`Total Practices: ${mockUserData.totalPractices}`);
-    console.log(`Questions Answered: ${mockUserData.totalQuestions.toLocaleString()}`);
-    console.log(`Average Score: ${mockUserData.averageScore}%`);
-    console.log(`Streak: ${mockUserData.streakDays} days`);
-    console.log('Press "p"to start a practice session');
-
-    // ======================================== */
-    // SKELETON LOADERS — shown while loadDashboardData() is in flight
-    // ======================================== */
-    function renderDashboardSkeletons() {
-        if (activityList) {
-            activityList.innerHTML = Array.from({ length: 4 }).map(() => `
-                <div class="activity-item" aria-hidden="true">
-                    <div class="skeleton" style="width:36px;height:36px;border-radius:50%;flex-shrink:0;"></div>
-                    <div class="activity-content" style="flex:1;">
-                        <div class="skeleton" style="width:70%;height:0.9rem;margin-bottom:0.4rem;"></div>
-                        <div class="skeleton" style="width:50%;height:0.8rem;"></div>
-                    </div>
-                    <span class="skeleton" style="width:40px;height:0.8rem;"></span>
-                </div>
-            `).join('');
-        }
-        if (subjectProgressList) {
-            subjectProgressList.innerHTML = Array.from({ length: 4 }).map(() => `
-                <div class="subject-progress-item" aria-hidden="true">
-                    <div class="skeleton" style="width:40%;height:0.9rem;margin-bottom:0.5rem;"></div>
-                    <div class="skeleton" style="width:100%;height:0.6rem;border-radius:1rem;"></div>
-                </div>
-            `).join('');
-        }
-    }
-
-    // ======================================== */
-    // INITIALIZE DASHBOARD
-    // ======================================== */
-    async function initDashboard() {
-        renderGreetingAndCountdown();
-        renderDashboardSkeletons();
-        const ok = await loadDashboardData();
-        if (!ok) return;
-        updateStats();
-        renderActivities();
-        renderSubjectProgress();
-        renderDailyChallenge();
-        // Delay chart initialization to ensure canvas is ready
-        setTimeout(initChart, 100);
-    }
-
-    // ======================================== */
-    // TODAY'S CHALLENGE
-    // A short, achievable prompt picked from the user's own performance —
-    // not random. Rules are checked in priority order (most relevant to
-    // someone just getting started, or currently struggling, first); the
-    // first one that applies is today's challenge. Completion is checked
-    // against sessions actually logged today (WAT), and the small XP bonus
-    // is only ever awarded once per calendar day per user.
-    // ======================================== */
-    const DAILY_CHALLENGES = [
-        { id: 'start_streak', xp: 15, target: 1,
-          test: (u) => u.streakDays === 0,
-          text: 'Complete 1 practice session today to start a new streak.' },
-        { id: 'build_habit', xp: 15, target: 2,
-          test: (u) => u.totalPractices < 3,
-          text: 'Complete 2 practice sessions today to build momentum.' },
-        { id: 'score_50', xp: 20, targetScore: 50,
-          test: (u) => u.averageScore < 50,
-          text: 'Score 50%+ on a session today to boost your average.' },
-        { id: 'score_70', xp: 20, targetScore: 70,
-          test: (u) => u.averageScore < 70,
-          text: 'Score 70%+ on a session today.' },
-        { id: 'explore_subject', xp: 20, target: 1,
-          test: (u) => u.subjectsCovered < 5,
-          text: 'Practice a subject today — variety strengthens your overall score.' },
-        { id: 'keep_streak', xp: 20, target: 1,
-          test: () => true,
-          text: 'Complete a session today to keep your streak alive.' }
-    ];
-
-    function pickTodaysChallenge() {
-        const stats = {
-            streakDays: mockUserData.streakDays,
-            totalPractices: mockUserData.totalPractices,
-            averageScore: mockUserData.averageScore,
-            subjectsCovered: mockUserData.subjectProgress.length
-        };
-        return DAILY_CHALLENGES.find(c => c.test(stats)) || DAILY_CHALLENGES[DAILY_CHALLENGES.length - 1];
-    }
-
-    async function renderDailyChallenge() {
-        const card = document.getElementById('dailyChallengeCard');
-        if (!card) return;
-
-        const challenge = pickTodaysChallenge();
-        const todayKey = watDateKey(nowInWAT());
-        const todaysSessions = (mockUserData.allSessions || []).filter(s => watDateKey(s.created_at) === todayKey);
-
-        const isComplete = challenge.targetScore
-            ? todaysSessions.some(s => (s.score || 0) >= challenge.targetScore)
-            : todaysSessions.length >= challenge.target;
-
-        const textEl = document.getElementById('dailyChallengeText');
-        const xpEl = document.getElementById('dailyChallengeXP');
-        const statusEl = document.getElementById('dailyChallengeStatus');
-        if (textEl) textEl.textContent = challenge.text;
-        if (xpEl) xpEl.textContent = `+${challenge.xp} XP`;
-
-        if (!isComplete) {
-            if (statusEl) statusEl.innerHTML = '<i class="fas fa-circle-notch"></i> In progress';
-            card.classList.remove('challenge-complete');
-            return;
-        }
-
-        card.classList.add('challenge-complete');
-        if (statusEl) statusEl.innerHTML = '<i class="fas fa-circle-check"></i> Completed today';
-
-        // Only award the bonus once per WAT calendar day per user — check
-        // for an existing transaction with today's reason before awarding.
-        const reason = `daily_challenge:${challenge.id}:${todayKey}`;
-        const { data: existing } = await window.sb
-            .from('xp_transactions')
-            .select('id')
-            .eq('user_id', currentUserId)
-            .eq('reason', reason)
-            .limit(1);
-
-        if (!existing || !existing.length) {
-            // The server checks that the practice really happened today and decides the
-            // amount (it used to be sent from here, which anyone could fake).
-            const { data: claim } = await window.sb.rpc('claim_daily_challenge', { p_challenge_id: challenge.id });
-            if (claim && claim.awarded && typeof window.showToast === 'function') {
-                window.showToast(`🎯 Challenge complete! +${claim.xp} XP`, 'success');
-            }
-        }
-    }
-
-    // Wait for DOM to be ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initDashboard);
-    } else {
-        initDashboard();
-    }
-
-})();
