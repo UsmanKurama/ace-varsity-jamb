@@ -144,7 +144,12 @@
                 p_duration_minutes: durationMinutes
             });
             if (sessionErr) {
-                fail(sessionErr.message || 'Could not create your practice session.');
+                if (/UPGRADE_REQUIRED/i.test(sessionErr.message || '') && typeof window.showUpgradePrompt === 'function') {
+                    window.showUpgradePrompt(difficulty === 'moderate' ? 'practice_moderate' : 'practice_advanced');
+                    fail('This difficulty requires an upgrade.');
+                } else {
+                    fail(sessionErr.message || 'Could not create your practice session.');
+                }
                 return;
             }
 
@@ -375,6 +380,9 @@
             });
 
             if (error) {
+                if (/UPGRADE_REQUIRED/i.test(error.message || '') && typeof window.showUpgradePrompt === 'function') {
+                    window.showUpgradePrompt(state.difficulty === 'moderate' ? 'practice_moderate' : (state.difficulty === 'advanced' ? 'practice_advanced' : 'practice_unlimited'));
+                }
                 throw error;
             }
 
