@@ -67,7 +67,8 @@
             username: (profile && profile.username) || '',
             usernameUpdatedAt: (profile && profile.username_updated_at) || null,
             bio: (profile && profile.bio) || '',
-            bioUpdatedAt: (profile && profile.bio_updated_at) || null
+            bioUpdatedAt: (profile && profile.bio_updated_at) || null,
+            rawProfile: profile || null
         };
         return true;
     }
@@ -228,21 +229,24 @@
         // profile page, to other visitors) which plan they're on.
         const premiumBadge = document.getElementById('premiumBadge');
         if (premiumBadge) {
-            if (userData.premium) {
-                premiumBadge.classList.remove('badge-gray');
-                premiumBadge.classList.add('badge-gold');
-                premiumBadge.innerHTML = '<i class="fas fa-crown"></i> Premium';
-            } else {
-                premiumBadge.classList.remove('badge-gold');
-                premiumBadge.classList.add('badge-gray');
-                premiumBadge.innerHTML = '<i class="fas fa-circle-user"></i> Basic';
-            }
+            const plan = window.Entitlements ? window.Entitlements.getUserPlan(userData.rawProfile) : (userData.premium ? 'pro' : 'basic');
+            const BADGE_CLASS = { basic: 'badge-gray', pro: 'badge-blue', premium: 'badge-gold' };
+            const BADGE_ICON = { basic: 'fa-circle-user', pro: 'fa-star', premium: 'fa-crown' };
+            premiumBadge.classList.remove('badge-gray', 'badge-blue', 'badge-gold');
+            premiumBadge.classList.add(BADGE_CLASS[plan] || 'badge-gray');
+            const label = window.Entitlements ? window.Entitlements.getPlanLabel(plan) : (userData.premium ? 'Premium' : 'Basic');
+            premiumBadge.innerHTML = `<i class="fas ${BADGE_ICON[plan] || 'fa-circle-user'}"></i> ${label}`;
         }
         const verifiedBadge = document.getElementById('verifiedBadge');
         if (verifiedBadge) verifiedBadge.hidden = !userData.verified;
 
         const upgradeBanner = document.getElementById('upgradeBanner');
-        if (upgradeBanner) upgradeBanner.hidden = userData.premium;
+        // Still shown for both Basic and Pro (there's always a higher tier
+        // to upgrade to until Premium); hidden only once Premium is reached.
+        if (upgradeBanner) {
+            const plan = window.Entitlements ? window.Entitlements.getUserPlan(userData.rawProfile) : (userData.premium ? 'pro' : 'basic');
+            upgradeBanner.hidden = plan === 'premium';
+        }
 
         // Update form fields
         fullName.value = userData.name;
@@ -442,306 +446,4 @@
         }
 
         const submitBtn = this.querySelector('button[type="submit"]');
-        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying…';
-        }
-
-        // updateUser() alone would change the password using nothing but the
-        // active session — it never actually checks the "current password"
-        // field the form asks for, so a wrong entry there was silently
-        // accepted. Re-authenticating with it first makes that field do
-        // what its label says.
-        const { error: verifyError } = await window.sb.auth.signInWithPassword({
-            email: currentUserEmail,
-            password: current
-        });
-
-        if (verifyError) {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; }
-            showToast('️ Your current password is incorrect.', 'warning');
-            return;
-        }
-
-        const { error } = await window.sb.auth.updateUser({ password: newPwd });
-
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; }
-
-        if (error) {
-            showToast('️ '+ error.message, 'warning');
-            return;
-        }
-
-        showToast('Password updated successfully!', 'success');
-        document.getElementById('securityForm').reset();
-        document.querySelectorAll('#passwordRequirements .req-item').forEach(item => {
-            item.classList.remove('valid', 'invalid');
-            item.querySelector('i').className = 'fas fa-circle';
-        });
-    });
-
-    // Preferences Form
-    document.getElementById('preferencesForm')?.addEventListener('submit', function(e) {
-        e.preventDefault();
-        showToast('️ Preferences saved successfully!', 'success');
-    });
-
-    // Notifications Form
-    document.getElementById('notificationsForm')?.addEventListener('submit', function(e) {
-        e.preventDefault();
-        showToast('Notification settings updated!', 'success');
-    });
-
-    // ======================================== */
-    // ACTION BUTTONS
-    // ======================================== */
-    // Change Avatar
-    document.getElementById('changeAvatar')?.addEventListener('click', function() {
-        if (avatarFileInput) avatarFileInput.click();
-    });
-
-    avatarFileInput?.addEventListener('change', async function() {
-        const file = this.files && this.files[0];
-        if (!file) return;
-
-        const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
-        if (!allowedTypes.includes(file.type)) {
-            showToast('️ Please choose a PNG, JPG, or WEBP image.', 'warning');
-            this.value = '';
-            return;
-        }
-        if (file.size > 3 * 1024 * 1024) {
-            showToast('️ Image must be smaller than 3MB.', 'warning');
-            this.value = '';
-            return;
-        }
-
-        const changeAvatarBtn = document.getElementById('changeAvatar');
-        if (changeAvatarBtn) {
-            changeAvatarBtn.disabled = true;
-            changeAvatarBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Uploading...';
-        }
-
-        try {
-            const ext = file.name.split('.').pop().toLowerCase();
-            const filePath = `${currentUserId}/avatar.${ext}`;
-
-            const { error: uploadError } = await window.sb.storage
-                .from('avatars')
-                .upload(filePath, file, { upsert: true, cacheControl: '3600' });
-
-            if (uploadError) throw uploadError;
-
-            const { data: publicUrlData } = window.sb.storage.from('avatars').getPublicUrl(filePath);
-            // Cache-bust so the new photo shows immediately even if the filename is unchanged
-            const avatarUrl = `${publicUrlData.publicUrl}?t=${Date.now()}`;
-
-            const { error: updateError } = await window.updateUserProfile(currentUserId, { avatar_url: avatarUrl });
-            if (updateError) throw updateError;
-
-            userData.avatarUrl = avatarUrl;
-            updateProfileDisplay();
-            showToast('Profile photo updated!', 'success');
-        } catch (err) {
-            console.error('Avatar upload failed:', err);
-            showToast('️ Could not upload photo: '+ (err.message || 'please try again.'), 'warning');
-        } finally {
-            this.value = '';
-            if (changeAvatarBtn) {
-                changeAvatarBtn.disabled = false;
-                changeAvatarBtn.innerHTML = '<i class="fas fa-camera"></i> Change Photo';
-            }
-        }
-    });
-
-    // Reset Progress
-    document.getElementById('resetProgress')?.addEventListener('click', async function() {
-        if (!confirm('This will permanently clear your practice history, scores, and streak. Your account stays active. Continue?')) {
-            return;
-        }
-        const btn = this;
-        const originalHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Resetting…';
-
-        try {
-            const { error: resultsError } = await window.sb
-                .from('practice_results')
-                .delete()
-                .eq('user_id', currentUserId);
-            if (resultsError) throw resultsError;
-
-            const { error: sessionsError } = await window.sb
-                .from('practice_sessions')
-                .delete()
-                .eq('user_id', currentUserId);
-            if (sessionsError) throw sessionsError;
-
-            await window.sb
-                .from('saved_questions')
-                .delete()
-                .eq('user_id', currentUserId);
-
-            const { error: profileError } = await window.updateUserProfile(currentUserId, {
-                streak_days: 0,
-                last_active_date: null
-            });
-            if (profileError) throw profileError;
-
-            userData.practices = 0;
-            userData.streak = 0;
-            userData.avgScore = 0;
-            updateProfileDisplay();
-            showToast('Your progress has been reset.', 'success');
-        } catch (err) {
-            console.error('Reset progress failed:', err);
-            showToast('️ Could not reset progress: ' + (err.message || 'please try again.'), 'warning');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = originalHtml;
-        }
-    });
-
-    // Delete Account (soft-delete / deactivation — see
-    // supabase/phase-b-profile-upgrades.sql). Their data is kept; they just
-    // can't sign back in with these credentials afterwards.
-    document.getElementById('deleteAccount')?.addEventListener('click', async function() {
-        if (!confirm('️ Are you sure you want to deactivate your account? You will be signed out immediately and won\'t be able to log back in with these details.')) {
-            return;
-        }
-        if (!confirm('This is your last chance to change your mind. Deactivate your account now?')) {
-            return;
-        }
-
-        const btn = this;
-        const originalHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deactivating…';
-
-        const { error } = await window.updateUserProfile(currentUserId, {
-            is_deleted: true,
-            deleted_at: new Date().toISOString()
-        });
-
-        if (error) {
-            btn.disabled = false;
-            btn.innerHTML = originalHtml;
-            showToast('️ Could not deactivate your account: ' + error.message, 'warning');
-            return;
-        }
-
-        showToast('Your account has been deactivated. Signing you out…', 'info');
-        setTimeout(() => { window.signOut(); }, 1200);
-    });
-
-    // Export Data
-    document.getElementById('exportData')?.addEventListener('click', function() {
-        const data = {
-            user: {
-                name: userData.name,
-                username: userData.username,
-                bio: userData.bio,
-                email: userData.email,
-                phone: userData.phone,
-                jambYear: userData.jambYear,
-                memberSince: userData.memberSince,
-                practices: userData.practices,
-                streak: userData.streak,
-                avgScore: userData.avgScore
-            },
-            exportedAt: new Date().toISOString()
-        };
-
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `ace-varsity-jamb-profile-data-${new Date().toISOString().split('T')[0]}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast('Profile data exported successfully!', 'success');
-    });
-
-    // ======================================== */
-    // TOAST NOTIFICATION
-    // ======================================== */
-    const TOAST_ICONS = {
-        success: { icon: 'fa-circle-check', color: '#10B981' },
-        warning: { icon: 'fa-triangle-exclamation', color: '#F59E0B' },
-        error: { icon: 'fa-circle-exclamation', color: '#EF4444' },
-        info: { icon: 'fa-circle-info', color: 'var(--primary-gold, #F59E0B)' }
-    };
-
-    function showToast(message, type = 'info') {
-        const toast = document.getElementById('toastMsg');
-        const toastText = document.getElementById('toastText');
-        const toastIcon = document.getElementById('toastIcon');
-        if (!toast || !toastText) return;
-
-        toastText.textContent = message;
-        if (toastIcon) {
-            const iconInfo = TOAST_ICONS[type] || TOAST_ICONS.info;
-            toastIcon.className = `fas ${iconInfo.icon}`;
-            toastIcon.style.color = iconInfo.color;
-        }
-        toast.className = `newsletter-toast ${type}`;
-        toast.style.display = 'flex';
-
-        if (type === 'success') {
-            toast.style.borderLeftColor = '#10B981';
-            toast.style.background = 'rgba(16, 185, 129, 0.15)';
-        } else if (type === 'warning') {
-            toast.style.borderLeftColor = '#F59E0B';
-            toast.style.background = 'rgba(245, 158, 11, 0.15)';
-        } else {
-            toast.style.borderLeftColor = 'var(--primary-gold)';
-            toast.style.background = 'rgba(15, 25, 45, 0.95)';
-        }
-
-        toast.classList.add('show');
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 300);
-        }, 3000);
-    }
-
-    // ======================================== */
-    // KEYBOARD SHORTCUTS
-    // ======================================== */
-    document.addEventListener('keydown', function(e) {
-        // Ctrl+1-4 for tab switching
-        if (e.ctrlKey && e.key >= '1' && e.key <= '4') {
-            e.preventDefault();
-            const tabIndex = parseInt(e.key) - 1;
-            const tabsList = document.querySelectorAll('.settings-tab');
-            if (tabsList[tabIndex]) {
-                tabsList[tabIndex].click();
-            }
-        }
-    });
-
-    // ======================================== */
-    // CONSOLE BRANDING
-    // ======================================== */
-    console.log('Ace Varsity JAMB - Profile');
-    console.log('Manage your account settings and preferences.');
-    console.log('Ctrl+1-4 to switch between tabs');
-
-    // ======================================== */
-    // INITIALIZE
-    // ======================================== */
-    (async function initProfile() {
-        const ok = await loadProfileData();
-        if (ok) {
-            if (emailAddress) emailAddress.setAttribute('readonly', 'readonly');
-            updateProfileDisplay();
-        }
-    })();
-
-})();
+        const original
