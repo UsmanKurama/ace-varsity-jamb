@@ -11,11 +11,12 @@
     let materialsData = [];
 
     async function loadMaterials() {
-        const { data, error } = await window.sb
-            .from('materials')
-            .select('id, client_key, title, category, subject_name, icon, color, description, content, tags, downloads, created_at')
-            .order('created_at', { ascending: false })
-            .limit(500);
+        // get_materials_list() (see supabase/phase-l-subscriptions.sql)
+        // returns every material row for browsing, but nulls `content`
+        // and `file_url` for anything above the caller's plan and flags
+        // it `locked: true` — the actual gate lives server-side, this is
+        // just consuming it.
+        const { data, error } = await window.sb.rpc('get_materials_list');
 
         if (error) {
             console.error('Failed to load materials:', error);
@@ -37,7 +38,9 @@
             author: 'Ace Varsity JAMB Team',
             date: m.created_at,
             downloads: m.downloads || 0,
-            slug: m.client_key
+            slug: m.client_key,
+            accessLevel: m.access_level || 'basic',
+            locked: !!m.locked
         }));
     }
 
@@ -119,7 +122,7 @@
                     <span class="material-category" style="background: ${categoryColors[material.category]}20; color: ${categoryColors[material.category]};">
                         ${categoryLabels[material.category] || material.category}
                     </span>
-                    <h3 class="material-title">${material.title}</h3>
+                    <h3 class="material-title">${material.title}${material.locked ? ` <span class="lock-badge" data-upgrade-feature="${material.accessLevel === 'premium' ? 'materials_premium' : 'materials_full'}" title="Requires an upgrade"><i class="fas fa-lock"></i></span>` : ''}</h3>
                     <p class="material-subject"><i class="fas fa-book"></i> ${material.subject}</p>
                     <p class="material-description">${material.description}</p>
                     <div class="material-tags">
@@ -195,7 +198,9 @@
                         
                         <div class="material-detail-section">
                             <h4><i class="fas fa-align-left"></i> Description</h4>
-                            <p>${material.content}</p>
+                            <p>${material.locked
+                                ? `<i class="fas fa-lock"></i> This material requires the ${material.accessLevel === 'premium' ? 'Premium' : 'Pro'} plan. Upgrade to unlock the full description and content.`
+                                : material.content}</p>
                         </div>
 
                         <div class="material-detail-section">
@@ -244,6 +249,10 @@
         const viewBtn = modal.querySelector('.view-material-content');
         if (viewBtn) {
             viewBtn.addEventListener('click', function() {
+                if (material.locked && typeof window.showUpgradePrompt === 'function') {
+                    window.showUpgradePrompt(material.accessLevel === 'premium' ? 'materials_premium' : 'materials_full');
+                    return;
+                }
                 showToast(`"${material.title}"- Content will be available in the full version.`, 'info');
             });
         }
@@ -252,6 +261,10 @@
         const downloadBtn = modal.querySelector('.download-material');
         if (downloadBtn) {
             downloadBtn.addEventListener('click', async function() {
+                if (material.locked && typeof window.showUpgradePrompt === 'function') {
+                    window.showUpgradePrompt(material.accessLevel === 'premium' ? 'materials_premium' : 'materials_full');
+                    return;
+                }
                 showToast(`"${material.title}"- Download will be available in the full version.`, 'info');
                 const newCount = (material.downloads || 0) + 1;
                 material.downloads = newCount;
