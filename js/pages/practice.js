@@ -49,6 +49,64 @@
     }, 300);
 
     // ======================================== */
+    // PLAN GATING (UX layer — server enforces this for real, see
+    // create_practice_session() in supabase/phase-l-subscriptions.sql)
+    // ======================================== */
+    function waitForGlobal(name, maxWaitMs, intervalMs) {
+        return new Promise(function (resolve) {
+            const start = Date.now();
+            (function poll() {
+                if (window[name]) resolve(true);
+                else if (Date.now() - start >= maxWaitMs) resolve(false);
+                else setTimeout(poll, intervalMs);
+            })();
+        });
+    }
+
+    async function applyPlanGating() {
+        if (!window.Entitlements) await waitForGlobal('Entitlements', 2500, 50);
+        if (!window.Entitlements || typeof window.getCurrentUser !== 'function') return;
+
+        const { user } = await window.getCurrentUser();
+        let profile = null;
+        if (user && typeof window.getUserProfile === 'function') {
+            const res = await window.getUserProfile(user.id);
+            profile = res && res.profile;
+        }
+
+        const gates = [
+            { selector: '.level-moderate .level-footer a', feature: 'practice_moderate' },
+            { selector: '.level-advanced .level-footer a', feature: 'practice_advanced' },
+            { selector: '.mock-exam-cta-btn', feature: 'mock_exams' }
+        ];
+
+        gates.forEach(({ selector, feature }) => {
+            document.querySelectorAll(selector).forEach(link => {
+                if (window.Entitlements.hasAccess(profile, feature)) return;
+
+                const card = link.closest('.practice-level-card');
+                if (card) card.classList.add('feature-locked');
+
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-lock';
+                link.insertAdjacentElement('afterbegin', icon);
+                link.insertAdjacentText('beforeend', ' ');
+
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (typeof window.showUpgradePrompt === 'function') {
+                        window.showUpgradePrompt(feature);
+                    } else {
+                        window.location.href = '/pricing.html';
+                    }
+                });
+            });
+        });
+    }
+
+    applyPlanGating();
+
+    // ======================================== */
     // SMOOTH SCROLL FOR ANCHOR LINKS
     // ======================================== */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
