@@ -20,6 +20,20 @@
         }
         currentUserId = user.id;
 
+        // Saved Questions is a Pro/Premium feature (see the
+        // saved_owner_select RLS policy in
+        // supabase/phase-l-subscriptions.sql, which already blocks a
+        // Basic user's SELECT at the database level). Checking here too
+        // means a Basic user sees a clear upgrade message instead of a
+        // silently-empty list.
+        if (typeof window.getUserProfile === 'function') {
+            const { profile } = await window.getUserProfile(user.id);
+            if (window.Entitlements && !window.Entitlements.hasAccess(profile, 'saved_questions')) {
+                showSavedQuestionsLocked();
+                return false;
+            }
+        }
+
         const { data, error } = await window.sb
             .from('saved_questions')
             .select('id, created_at, questions(id, question_text, options, correct_answer, explanation, difficulty, subjects(name))')
@@ -49,6 +63,21 @@
 
         return true;
     }
+
+    function showSavedQuestionsLocked() {
+        const grid = document.getElementById('savedGrid');
+        const main = document.querySelector('.dashboard-main');
+        const target = grid || main;
+        if (!target) return;
+        target.innerHTML = `
+            <div class="dashboard-card" style="text-align:center; padding: var(--space-8, 2rem);">
+                <i class="fas fa-lock" style="font-size:2rem; opacity:0.6;"></i>
+                <h3 style="margin-top: 1rem;">Pro Feature</h3>
+                <p>Saved Questions is available on the Pro plan. Upgrade to Pro to save and review questions, plus get unlimited practice and performance analytics.</p>
+                <a href="/pricing.html?plan=pro" class="btn btn-primary">Upgrade to Pro</a>
+            </div>`;
+    }
+
 
 
     // ======================================== */
