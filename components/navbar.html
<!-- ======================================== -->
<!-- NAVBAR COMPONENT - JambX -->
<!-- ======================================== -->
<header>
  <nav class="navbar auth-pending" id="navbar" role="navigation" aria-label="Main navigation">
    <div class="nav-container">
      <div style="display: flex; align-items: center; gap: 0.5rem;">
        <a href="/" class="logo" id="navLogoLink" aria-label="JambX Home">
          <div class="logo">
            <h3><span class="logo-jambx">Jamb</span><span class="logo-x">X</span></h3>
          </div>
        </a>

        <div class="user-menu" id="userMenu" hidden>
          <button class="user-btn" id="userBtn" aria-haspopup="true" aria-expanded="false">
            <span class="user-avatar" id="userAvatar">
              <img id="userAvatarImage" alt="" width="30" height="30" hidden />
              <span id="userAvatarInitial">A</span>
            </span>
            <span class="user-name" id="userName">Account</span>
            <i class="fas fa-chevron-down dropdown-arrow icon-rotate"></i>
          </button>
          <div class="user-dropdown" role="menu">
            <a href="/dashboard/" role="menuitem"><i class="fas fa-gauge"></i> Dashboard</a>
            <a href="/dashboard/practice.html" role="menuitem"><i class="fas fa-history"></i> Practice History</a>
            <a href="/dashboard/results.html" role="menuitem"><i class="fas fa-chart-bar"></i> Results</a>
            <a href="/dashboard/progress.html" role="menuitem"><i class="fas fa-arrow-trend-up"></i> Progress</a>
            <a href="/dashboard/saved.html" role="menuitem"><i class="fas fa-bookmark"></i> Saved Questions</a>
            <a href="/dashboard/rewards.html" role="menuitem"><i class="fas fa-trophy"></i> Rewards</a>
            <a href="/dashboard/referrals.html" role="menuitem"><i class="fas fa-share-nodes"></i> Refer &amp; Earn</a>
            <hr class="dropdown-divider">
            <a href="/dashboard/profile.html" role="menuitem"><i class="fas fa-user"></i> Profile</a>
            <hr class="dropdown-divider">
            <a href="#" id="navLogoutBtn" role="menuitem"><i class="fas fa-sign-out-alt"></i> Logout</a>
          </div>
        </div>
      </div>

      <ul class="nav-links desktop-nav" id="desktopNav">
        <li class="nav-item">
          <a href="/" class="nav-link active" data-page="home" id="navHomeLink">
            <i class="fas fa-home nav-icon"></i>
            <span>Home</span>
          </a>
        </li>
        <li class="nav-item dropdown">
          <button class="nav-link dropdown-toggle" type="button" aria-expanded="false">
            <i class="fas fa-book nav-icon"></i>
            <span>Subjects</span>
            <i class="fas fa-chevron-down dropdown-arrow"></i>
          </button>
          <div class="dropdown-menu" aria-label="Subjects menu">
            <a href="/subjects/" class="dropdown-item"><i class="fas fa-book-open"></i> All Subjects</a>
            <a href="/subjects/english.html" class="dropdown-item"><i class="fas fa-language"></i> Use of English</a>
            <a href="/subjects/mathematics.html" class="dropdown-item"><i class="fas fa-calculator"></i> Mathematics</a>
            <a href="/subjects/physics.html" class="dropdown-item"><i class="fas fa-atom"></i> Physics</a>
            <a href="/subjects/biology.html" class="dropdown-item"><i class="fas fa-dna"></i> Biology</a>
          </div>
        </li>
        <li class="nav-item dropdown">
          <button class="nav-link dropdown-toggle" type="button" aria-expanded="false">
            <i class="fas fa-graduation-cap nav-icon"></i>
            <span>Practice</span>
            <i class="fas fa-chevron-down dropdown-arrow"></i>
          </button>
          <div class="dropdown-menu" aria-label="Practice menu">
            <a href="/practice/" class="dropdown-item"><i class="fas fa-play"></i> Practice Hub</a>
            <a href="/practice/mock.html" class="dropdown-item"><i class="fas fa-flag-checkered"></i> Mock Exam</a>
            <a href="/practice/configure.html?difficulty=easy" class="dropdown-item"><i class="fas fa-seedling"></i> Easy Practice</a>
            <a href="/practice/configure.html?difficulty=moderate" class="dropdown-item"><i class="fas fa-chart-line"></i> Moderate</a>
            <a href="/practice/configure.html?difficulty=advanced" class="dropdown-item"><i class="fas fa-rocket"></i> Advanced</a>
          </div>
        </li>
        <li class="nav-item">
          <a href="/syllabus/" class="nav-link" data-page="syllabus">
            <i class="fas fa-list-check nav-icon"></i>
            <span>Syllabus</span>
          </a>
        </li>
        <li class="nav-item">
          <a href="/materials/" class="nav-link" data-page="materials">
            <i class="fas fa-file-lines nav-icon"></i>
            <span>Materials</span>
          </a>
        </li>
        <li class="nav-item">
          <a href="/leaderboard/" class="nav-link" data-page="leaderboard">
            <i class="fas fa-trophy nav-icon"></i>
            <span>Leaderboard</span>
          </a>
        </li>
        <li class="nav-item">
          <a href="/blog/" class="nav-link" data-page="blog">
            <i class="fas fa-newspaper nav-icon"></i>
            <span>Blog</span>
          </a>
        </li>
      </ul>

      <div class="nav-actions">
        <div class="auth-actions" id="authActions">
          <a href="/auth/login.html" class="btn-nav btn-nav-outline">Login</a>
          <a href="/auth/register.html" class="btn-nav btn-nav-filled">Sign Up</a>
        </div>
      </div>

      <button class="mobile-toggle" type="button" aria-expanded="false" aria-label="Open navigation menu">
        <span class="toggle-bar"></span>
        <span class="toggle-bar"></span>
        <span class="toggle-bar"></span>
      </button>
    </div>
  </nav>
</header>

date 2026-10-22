@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    
+    <!-- SEO Meta -->
+    <title>JambX - Prepare Smart. Score Higher.</title>
+    <meta name="description" content="JambX helps Nigerian students prepare for JAMB with practice questions, syllabus, study materials, and WhatsApp community support." />
+    <meta name="keywords" content="JAMB, JAMB practice, JAMB syllabus, JAMB preparation, UTME, Nigerian students, JambX" />
+    <link rel="canonical" href="https://jamb.acevarsity.com.ng" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="JambX - Prepare Smart. Score Higher." />
+    <meta property="og:description" content="Prepare for JAMB with practice questions, syllabus, study materials, and community support." />
+    <meta property="og:url" content="https://jamb.acevarsity.com.ng" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://jamb.acevarsity.com.ng/assets/images/og-image.jpg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JambX - Prepare Smart. Score Higher." />
+    <meta name="twitter:description" content="Prepare for JAMB with practice questions, syllabus, study materials, and community support." />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="JambX" />
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="/css/main-style.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/pages/index.css" />
+    <link rel="stylesheet" href="/css/pages/leaderboard.css" />
+    <link rel="stylesheet" href="/css/reviews.css" />
+    <link rel="stylesheet" href="/css/pages/index-modern.css" />
+
+    <!-- Structured Data: Organization + WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://jamb.acevarsity.com.ng/#organization",
+          "name": "JambX",
+          "alternateName": "JambX",
+          "url": "https://jamb.acevarsity.com.ng",
+          "logo": "https://jamb.acevarsity.com.ng/assets/images/favicon/android-chrome-512x512.png",
+          "description": "JambX helps Nigerian students prepare for the JAMB examination with practice questions across 25 subjects, complete syllabus coverage, study materials, and a supportive learning community.",
+          "sameAs": [
+            "https://chat.whatsapp.com/KBeTmBmRIvP0d2Gb14pPn2"
+          ],
+          "email": "acevarsityng@gmail.com",
+          "telephone": "+2349034363005",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Nigeria"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://jamb.acevarsity.com.ng/#website",
+          "url": "https://jamb.acevarsity.com.ng",
+          "name": "JambX",
+          "description": "Prepare Smart. Score Higher.",
+          "publisher": { "@id": "https://jamb.acevarsity.com.ng/#organization" },
+          "inLanguage": "en-NG"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is JambX really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can start practising for free. Create a free account to save your scores, track your progress and appear on the leaderboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take a full JAMB mock exam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick 3 subjects, Use of English is added automatically, and you sit a randomised 180-question paper under real exam timing (1 or 2 hours)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Easy, Moderate and Advanced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Easy is beginner-friendly with explanations during the test. Moderate adds randomised, timed practice. Advanced uses difficult questions and simulates the full exam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which subjects can I practise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every JAMB subject on the platform, each with practice questions, a syllabus and study materials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The whole site is built for mobile, so you can practise anytime, anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I get help or talk to other students?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Join the free WhatsApp community for daily tips, live tutorials and study groups, or reach us from the Contact page."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+    <div id="nav-bar"></div>
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right')
+                .forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+    </script>
+
+    <main>
+        <section class="hero-section" aria-labelledby="hero-heading">
+            <span class="hero-orb orb-1" aria-hidden="true"></span><span class="hero-orb orb-2" aria-hidden="true"></span>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="hero-badge hero-entrance-1">
+                            <span class="badge"><i class="fas fa-graduation-cap" aria-hidden="true"></i> JAMB 2026/2027 &bull; Free to start</span>
+                        </div>
+                        <h1 id="hero-heading" class="hero-entrance-2">
+                            Prepare Smart. <br /><span class="text-gold">Score Higher.</span>
+                        </h1>
+                        <p class="hero-subtitle hero-entrance-2">
+                            Free JAMB practice questions, timed mock exams, clear explanations and study materials &mdash; everything you need to walk into the exam hall confident.
+                        </p>
+                        <div class="hero-actions hero-entrance-3">
+                            <a href="/practice/" class="btn btn-primary btn-lg"><i class="fas fa-play"></i> Start Free Practice</a>
+                            <a href="/practice/mock.html" class="btn btn-outline-light btn-lg"><i class="fas fa-flag-checkered"></i> Take a Mock Exam</a>
+                        </div>
+                        <ul class="hero-trust hero-entrance-3">
+                            <li><i class="fas fa-circle-check"></i> No payment needed</li>
+                            <li><i class="fas fa-mobile-screen"></i> Works on any phone</li>
+                            <li><i class="fas fa-bolt"></i> Instant feedback</li>
+                        </ul>
+                        <div class="hero-stats hero-entrance-4">
+                            <div class="stat-item"><span class="stat-number" id="heroQuestionsStat">0</span><span class="stat-label">Practice Questions</span></div>
+                            <div class="stat-item"><span class="stat-number" id="heroSubjectsStat">0</span><span class="stat-label">JAMB Subjects</span></div>
+                            <div class="stat-item"><span class="stat-number">180</span><span class="stat-label">Question Mock Exam</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="demo-card" id="demoCard" aria-live="polite">
+                            <div class="demo-top">
+                                <span class="demo-subject"><i class="fas fa-calculator" id="demoIcon"></i> <span id="demoSubject">Mathematics</span></span>
+                                <span class="demo-live"><i class="fas fa-stopwatch"></i> Try it live</span>
+                            </div>
+                            <div class="demo-bar"><span id="demoBar"></span></div>
+                            <p class="demo-q" id="demoQ"></p>
+                            <div class="demo-opts" id="demoOpts"></div>
+                            <div class="demo-foot"><span id="demoMsg">Tap an answer to test yourself.</span><a href="/practice/" class="demo-more">Practise more <i class="fas fa-arrow-right"></i></a></div>
+                        </div>
+                        <a class="hero-chip chip-1" href="/practice/"><i class="fas fa-book-open"></i> Practice</a>
+                        <a class="hero-chip chip-2" href="/syllabus/"><i class="fas fa-list-check"></i> Syllabus</a>
+                        <a class="hero-chip chip-3" href="/whatsapp/"><i class="fab fa-whatsapp"></i> Community</a>
+                        <a class="hero-chip chip-4" href="/leaderboard/"><i class="fas fa-trophy"></i> Leaderboard</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("/components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                function initNav() {
+                    if (window.initAceJAMBNavbar) window.initAceJAMBNavbar();
+                }
+                if (window.initAceJAMBNavbar) {
+                    initNav();
+                } else {
+                    const navScript = document.createElement('script');
+                    navScript.src = "/components/components.js";
+                    navScript.onload = initNav;
+                    document.body.appendChild(navScript);
+                }
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+
+        fetch("/components/footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footerScript = document.createElement('script');
+                footerScript.src = "/components/footer.js";
+                document.body.appendChild(footerScript);
+            })
+            .catch(err => console.error("Failed to load footer:", err));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-client.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/reviews.js"></script>
+    <script src="/js/data/subjects-data.js"></script>
+    <script src="/js/pages/index.js"></script>
+    <script src="/js/pages/index-fx.js"></script>
+    <script src="/js/pwa.js"></script>
+    <a href="/auth/register.html" class="sticky-cta" id="stickyCta"><i class="fas fa-rocket"></i> Start free practice</a>
+</body>
+</html>

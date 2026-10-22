@@ -1,2 +1,2 @@
-# ace-varsity-jamb
+# JambX
 Prepare Smart. Score Higher.
