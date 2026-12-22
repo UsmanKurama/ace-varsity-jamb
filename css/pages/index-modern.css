@@ -12,6 +12,7 @@ html{scroll-behavior:smooth}
 
 /* ---------- Hero ---------- */
 .hero-section{background:radial-gradient(1200px 600px at 85% -10%,#3B5FC4 0%,transparent 60%),linear-gradient(135deg,#0B1B4D 0%,#1E3A8A 55%,#2D5B9E 100%)}
+.hero-badge .brand-status-badge--hero{display:flex;width:max-content;margin:0 0 .6rem;color:rgba(255,255,255,.86);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
 .hero-section::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%)}
 .hero-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;animation:orb 14s ease-in-out infinite}
 .orb-1{width:380px;height:380px;background:#F59E0B;top:-120px;left:-100px;opacity:.28}
@@ -163,3 +164,10 @@ html{scroll-behavior:smooth}
 .faq-item p{margin:0;padding:0 1.25rem 1.2rem;color:var(--text-muted);line-height:1.65;animation:faqIn .35s var(--ease-emphasized)}
 .faq-item p a,.faq-section .section-subtitle a{color:#D97706;font-weight:600}
 @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}
+
+.ace-platform-section{background:var(--bg-white)}
+.ace-platform-link{margin:1.5rem 0 0;text-align:center}
+.ace-platform-link a{color:var(--primary-blue);font-weight:700;text-decoration:none}
+.ace-platform-link a:hover{text-decoration:underline;text-underline-offset:3px}
+[data-theme="dark"] .ace-platform-section{background:var(--bg-light)}
+[data-theme="dark"] .ace-platform-link a{color:var(--primary-gold-light)}
