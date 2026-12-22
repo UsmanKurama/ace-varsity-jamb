@@ -354,7 +354,99 @@
   font-family: var(--font-heading);
 }
 
-/* Brand wordmark: ACE (navy) / VARSITY (gold) / JAMB (green) */
+/* Shared Ace Varsity wordmark and status badge. */
+.brand-wordmark {
+  display: block;
+  width: auto;
+  max-width: 140px;
+  height: 38px;
+  flex: none;
+}
+
+.navbar a.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.brand-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-light);
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-status-badge .dot {
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--primary-gold);
+}
+
+.brand-status-badge--inline {
+  margin-left: 2px;
+  transform: translateY(-1px);
+}
+
+.navbar .brand-status-badge {
+  color: var(--nv-muted);
+  border-color: var(--nv-line);
+}
+
+.brand-status-badge--hero {
+  margin-bottom: var(--space-sm);
+}
+
+[data-theme="dark"] .navbar .brand-wordmark {
+  box-sizing: border-box;
+  height: 38px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.main-footer .brand-status-badge {
+  color: rgba(255, 255, 255, 0.76);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-wordmark {
+  display: block;
+  width: 144px;
+  height: auto;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.footer-concise-brand,
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+@media (max-width: 420px) {
+  .navbar .brand-status-badge--inline {
+    display: none;
+  }
+}
+
+/* Legacy text wordmark colors for pages that still use the text variant. */
 .logo-ace {
   color: var(--primary-blue);
 }
@@ -364,7 +456,7 @@
 }
 
 .logo-jamb {
-  color: var(--success-green);
+  color: var(--primary-blue);
 }
 
 [data-theme="dark"] .logo-ace {
